@@ -1,6 +1,9 @@
 # T004: Three benchmark classes, references and isolated datasets
 
-- Progress: In progress
+- Progress: Done
+- Completion: Completed locally; ACCEPT WITH EXPLICIT LIMITATIONS
+- Acceptance date: 2026-10-21
+- Acceptance owner: project owner
 - Requirement IDs: R02, R03, R05, R11, R12
 - Entry: tested initial contracts; source-based scope retained
 
@@ -455,26 +458,240 @@ PASS, 42 Markdown files, 144 local links, nine task cards (document structure,
 not scientific validation). Whitespace: no errors. Final private catalog is
 ignored. Source/report hashes above were inspected with `sha256sum` (exit 0).
 
-### Handoff and remaining acceptance
+### Reusable bounded data infrastructure (2026-10-21)
 
-- Ready for owner review: parameterized Poisson identities and selected ID/OOD
-  convergence; selected native heat extremes/failures and finer budget checks;
-  independent signed transport studies; small grouped catalog/sampler guards
-  and actual bounded solver-backed cost. The three benchmark cards contain
-  detailed numerical results and limits; none is Accepted by this handoff.
-- Proposed counts remain 32/8/8/8/8/8/8 = 80 independent instances per PDE.
-  No such pool was generated. Production exact-count allocation/full nested
-  catalog schema, complete augmentation lineage, hardened reference isolation,
-  actual learned calibration and full-population reference budgets remain
-  pending. Coarse diagnostic success is not reference admission.
-- Run-v1 and existing T002/T003 contracts remain unchanged. New prototype schema
-  has a distinct identity and deliberately bounded scope. Exclusive creation
-  refuses overwrite but is non-crash-atomic. In-process controls are not OS
-  security or genuinely untouched final-test data.
-- No full dataset, neural training, environment change, accepted-ADR change,
-  snapshot overwrite, commit or push. No heterogeneous-media, multi-rank MPI,
-  GPU or remote CI verification. Remote GitHub Actions remains NOT RUN.
-- Next safe action: owner reviews/approves or revises specifications, reference
-  budgets, split/schema/access requirements and the next small release budget;
-  full generation still requires separate authorization.
-- Owner completion acceptance: PENDING; T004 remains In progress.
+Owner explicitly authorized implementation of the remaining bounded data
+infrastructure, without closing T004 or beginning T005. Entry inspection found
+HEAD `7453a8b657e80a53f78f955606a2fd79df963dd4` on main and only unrelated
+untracked `examples/`; it was preserved. Read the original card/acceptance,
+three benchmark definitions, protocol, current numerical reports and generator
+implementations, accepted ADR-0001/0002/0003, status/commands and routed
+coding/evidence/workflow guidance. Existing scientific-solvers Python 3.14.8,
+DOLFINx 0.11.0, NumPy 2.5.4, pytest 9.1.1, mypy 2.4.0 reused. The initial
+metadata probe exited 1 because Ruff has no importlib distribution metadata;
+`command -v ruff` and `ruff --version` exited 0 and confirmed the existing
+environment executable, version 0.17.1. No package operation was needed.
+
+Implemented:
+
+- `src/scientific_solvers/dataset.py`: standard-library-only dataset v1 sampler,
+  strict nested catalog/JSON/artifact/link/status validation, bounded generator,
+  whole-physical-instance membership, qualified-label/retry histories, training-only
+  normalization, input-only loader, offline role reader and access freezes/audit.
+- `scripts/t004_generate_dataset.py`: repository adapter to existing parameterized
+  Poisson/native heat/upwind transport reference experiments; no numerical source,
+  scientific dependency or existing T002/T003 API change. Assertions are required.
+- `tests/test_dataset.py`: 32 core cases; `tests/test_dataset_numerical.py`: real
+  three-PDE sampling/solve/assessment/write/read/replay integration. No learned
+  model, universal solver hierarchy or runtime policy engine was added.
+
+The concrete `scientific-solvers.dataset` v1 schema, separate from run-v1 and
+older prototypes, is documented in the protocol's final section. Generation is
+capped at twelve views/three predeclared attempts each, using only development
+memberships. Exact-count 80-ID roster metadata is sampled in memory per PDE;
+only requested views are solved/published. All seven split roles, signed
+transport strata, Poisson OOD branches and fixed-point rejection counters are
+tested. Physical identity ignores mesh/window; variants inherit one role and
+cannot add independent training weight. Catalog/schema readers reject non-finite,
+overflowed/duplicate-key JSON, unknown fields/versions, malformed types/paths,
+failed-to-qualified contradictions, corrupt/missing artifacts and invalid shapes.
+Public input loading remains unchanged under corrupted held-out fields. Offline
+role readers expose no held-out errors in their public membership view; freezes
+bind method/criterion/normalization and optional calibration to the exact catalog.
+This is functional workflow enforcement, not hostile-process filesystem security.
+
+Each attempt retains execution, independent continuous assessment, final label
+status, field/report links, retry predecessor/reason and costs. QUALIFIED requires
+SUCCESS and the unchanged continuous-error gate <=0.005 ID / <=0.01 OOD; transients
+use the maximum positive-checkpoint error. Failed candidates are absent; finite
+accuracy failures remain unqualified artifacts. Unknown/near-zero references
+remain UNVERIFIED with absent relative measurements. Exhaustion never weakens
+accuracy. Normalization excludes unqualified and noncanonical derivatives and
+uses exact physical P1/P0 moments, trapezoidal time weights and train-only scalar
+parameters. Qualified solver outputs are numerical approximations against the
+analytic reference, never exact ground truth or uniform-domain certification.
+
+Incremental checks: the initial test-first command failed collection as expected
+before the dataset module existed. Initial mypy/Ruff findings were resolved.
+The first native integration exposed overly strict coordinate bounds (two runs
+rejected valid native P1 fields); finite native coordinates with roundoff just
+outside zero now use the existing 2e-14 coordinate tolerance, with a core
+regression. No field is clamped and no error/quality threshold changed. The
+subsequent native replay and final complete suites pass. Initial evidence paths
+were retained rather than overwritten.
+
+Exact main commands, all final exits 0:
+
+```sh
+git status --short
+git check-ignore .local/t004-infrastructure-01/run/catalog.json
+mkdir .local/t004-infrastructure-01
+(set -C; /usr/bin/time -f 'wall_seconds=%e max_rss_kib=%M' timeout 60s env PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python scripts/t004_generate_dataset.py --output .local/t004-infrastructure-01/qualified --exercise-failure > .local/t004-infrastructure-01/qualified-cost.json)
+(set -C; PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider > .local/t004-infrastructure-01/core-tests.txt)
+(set -C; PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider -m 'integration and numerical' -s > .local/t004-infrastructure-01/numerical-tests.txt)
+ruff check .
+ruff format --check .
+ruff check --isolated --select E4,E7,E9,F,I scripts/t004_generate_dataset.py
+ruff format --isolated --check scripts/t004_generate_dataset.py
+python -m mypy
+```
+
+| Check | Actual final result |
+|---|---|
+| Core suite | 103 passed, 16 deselected in 1.64 s; includes 32 dataset cases |
+| Native suite | 16 passed, 103 deselected in 9.21 s; includes the new three-PDE replay and all 15 existing tests |
+| Ruff | All checks passed; 19 configured files and the standalone CLI formatted |
+| Strict mypy | Success, no issues in 19 source files |
+| Nine-instance CLI | Exit 0; 18 attempts, one execution failure, eight accuracy failures, nine retries, nine qualified labels |
+
+Replay integration independently generates three training instances twice in
+fresh subprocesses, including a native heat step-65 reason -3/no-field failure,
+coarse Poisson/transport accuracy failures and successful finer retries. Both
+scientific digests equal
+`39ecf5d10ab3588543b6f59c588effac3bdfcd5c6b8e582df3e1dcec924b8940`;
+field artifact bytes, input identities/configurations, statuses and continuous
+assessments match exactly. Timing/source-bearing catalog bytes are not expected
+to match. The final numerical log reproduces exact T002 errors
+[0.04226554694879725,0.010754870020024348,0.0027008724971006475,0.0006759846696736724]
+and rates [1.9744920307163027,1.993492649147392,1.9983631008333633].
+
+Actual nine-instance final batch `.local/t004-infrastructure-01/qualified/`:
+Poisson has one instance in every role; heat/transport each have one training
+instance. Initial Poisson n=8 and transport N=128 attempts fail the unchanged
+accuracy gate; their n=32/N=1024 retries qualify. Heat's n=16/128-step first attempt
+is deliberately stopped at step 65, then n=32/512 steps qualifies. The seven
+qualified Poisson errors are 0.00280655555848, 0.00270420931471, 0.00270565873148,
+0.00270571629599, 0.00287608942445, 0.00208296364916, 0.00274548559912 in table-role
+order. Heat checkpoint errors are [0.00211143442607,0.00224361429755,
+0.00236520711415,0.00259057367554]; transport [0.00179109115788,
+0.00190707519314,0.00221862838709,0.00317080117369]. No unsampled population
+accuracy or genuinely untouched final-test claim follows.
+
+External process wall 3.50 s / peak RSS 197,828 KiB. Scoped internal end-to-end
+3.280461 s includes generation, full hash/normalization verification and readback/
+training audit, excluding its own cost-report write. Final 53 files / 1,288,668
+bytes include that cost report; the earlier scope ends at 52 files / 1,288,001
+bytes. Process-internal peak RSS 193,780 KiB. Per-instance wall times, including
+failed attempts/retries/input creation, in role/PDE order: 2.078306,0.080256,
+0.083238,0.081322,0.086885,0.087395,0.115107,0.278217,0.029542 s. Attempt timers
+separate combined native import/setup/solve/continuous assessment, quality/field
+checks and field/report storage. Peak RSS is a process high-water mark, not an
+isolated memory increment. Catalog generation timing stops before final catalog
+publication; separate cost record/external timing cover broader scopes. No
+80/240-instance cost extrapolation is claimed. Initial `run/` and `run-cost.json`
+remain preserved (3.31 s external wall before cost-record schema finalization).
+
+Additional actual stdin API audit (`PYTHONPATH=src python -B`, exit 0) exclusively
+created selection/evaluation freeze records and four role audits in the private
+parent directory. It opened train/validation/calibration/evaluation readers,
+read all nine allowed labels across seven roles and rejected every wrong-role
+attempt; input-only readback returned nine queries. Method hash identified the
+existing classical producer source; criterion hash recorded the unchanged gates;
+calibration hash explicitly identified a DEVELOPMENT_ONLY no-learned-calibration
+workflow fixture, not a trained reliability model. Unit tests independently
+cover these controls, changed freezes and mutable membership copies.
+
+Final SHA-256 identities (`sha256sum`, exit 0):
+
+| File | SHA-256 |
+|---|---|
+| `src/scientific_solvers/dataset.py` | `f88d4c8dc13ce533a7c07b65fe9ed0dcf86cc91a5caeb5446e7ade7cbe685602` |
+| `scripts/t004_generate_dataset.py` | `c3381336e2fbbf13b507cb35e13f2d63a2b6ebb2d468c3b7ceba77bb6fde6bae` |
+| `tests/test_dataset.py` | `957ec3151b0067b27f4872048ff695464182f5bf955b348605d13e60c5ea92a8` |
+| `tests/test_dataset_numerical.py` | `e44d192f7404976d1cc802547f0c1ae9af157e5769eee453d1614aa110bc66cf` |
+| `qualified/catalog.json` under the private parent | `f0d27c322ae542692a1fd87c60f390f7c4907e92326a0add40625b9a9e2219e8` |
+| `qualified/generation-cost.json` | `c65bcc0a7edfb78fb5a7dcc103a018ef3b7688d5034a5fb12bf21ea063022a85` |
+
+Source/specification snapshots inside each catalog identify the actual text at
+generation time, before these evidence updates. Logs/private development data
+stay ignored. No existing environment snapshot was overwritten.
+
+Final documentation/preservation checks, actually run with exit 0:
+
+```sh
+python scripts/check_context.py
+git diff --check
+git check-ignore .local/t004-infrastructure-01/qualified/catalog.json
+```
+
+Context: PASS, 42 Markdown files / 144 local links / nine task cards (local
+structure only). Whitespace: no errors. Private catalog ignored. A scoped
+`git diff --exit-code` over accepted ADRs, environments, existing Poisson/P1/
+assessment/contracts/manifests/stub source, original native tests, reference
+solver, pyproject and T005 card also returned 0: unchanged. New implementation
+files and five owning documentation files are the current changes; unrelated
+untracked examples are preserved. Source checks/tests above verify behavior;
+these documentation/preservation checks alone do not constitute task acceptance.
+
+### Owner bounded acceptance and handoff (2026-10-21)
+
+Owner approval: "Finalize T004 with the owner's approval: ACCEPT WITH EXPLICIT
+LIMITATIONS." T004 is Done for its original bounded acceptance criteria: three
+specifications and reference-accuracy evidence, tiny regenerable fixtures,
+schema/reader/error tests, physical-group isolation, manifests/checksums and
+explicit generation failure. A full production dataset was not required.
+
+Approved for the documented research and development scope:
+
+- Poisson Benchmark v1 (`poisson-two-mode`, revision 1).
+- Heat Benchmark v1 (`heat-two-mode`, revision 1).
+- 1D Periodic Transport Benchmark v1 (`transport-periodic-smooth`, revision 1).
+- Dataset Protocol v1 (`t004-pilot-v1`) and the concrete bounded dataset-v1
+  schema/reader contract (`scientific-solvers.dataset`, schema version 1).
+
+Approval preserves all existing equations, parameter ranges, OOD transformations,
+quality thresholds, split semantics and concrete schema. Existing DEVELOPMENT_ONLY
+catalogs retain their required protocol.status=PROPOSED literal and original hashes;
+documentation approval does not rewrite artifacts or change validator behavior.
+
+Acceptance evidence is the previously executed and recorded 103-pass core suite
+and 16-pass native suite, including three-PDE replay, failure/retry retention,
+unchanged T002 regression and nine-instance/18-attempt qualified dataset evidence.
+The preceding final read-only acceptance audit recommended ACCEPT WITH EXPLICIT
+LIMITATIONS: it verified all registered artifacts, source/test hashes, training
+statistics and input index, and checked nine permitted reads with all 27 wrong-role
+reads rejected. These are prior executed tests/audit checks, not reruns during
+this documentation-only closure. Source and artifact identities and exact earlier
+commands/results remain in the evidence above.
+
+Explicit limitations accepted by the owner:
+
+- Heat's fixed-mesh extrapolated reference establishes temporal-discretization
+  behavior only. The original continuous-reference temporal-dominance condition
+  remains unverified; it is not silently replaced or declared satisfied. Selected
+  continuous-PDE accuracy checks use the analytic solution separately.
+- Access controls enforce workflow-role isolation, not filesystem or hostile-process
+  isolation. No sealed final-reference store or authentic held-out final evaluation
+  is established by the development access fixtures.
+- Population-wide label accuracy, full-pool generation cost, sealed final-reference
+  storage and learned calibration remain unverified or deferred. Existing per-label
+  qualification stays mandatory; acceptance does not promote coarse/unqualified
+  fields or extrapolate the tiny-batch cost into a verified pool cost.
+- Multi-rank MPI and GPU remain unverified; remote CI remains NOT RUN. Verified
+  native behavior is local serial real-float64. Cross-platform reconstruction,
+  crash-atomic/durable publication and recovery are not established.
+
+These are limits on claims and future release/generation gates, not an assertion
+that the original bounded T004 acceptance required full-scale production evidence.
+No additional data generation, neural training, implementation/dependency/accepted-ADR
+change, environment change, snapshot overwrite, commit or push was authorized or
+performed in this closure. Earlier In progress/Proposed/pending-acceptance entries
+record the chronological development history and are superseded by this approval.
+
+Next task: T005 is ready to start under its own task card and entry checks;
+no T005 implementation or training has begun. Full production generation and
+additional compute/environment work still require their own scoped authorization.
+
+
+Closure checks executed in this documentation-only acceptance turn:
+
+| Exact command | Exit status / actual outcome |
+|---|---|
+| `python scripts/check_context.py` | 0; PASS: 42 Markdown files, 145 local links, nine task cards; structure/links only |
+| `git diff --check` | 0; no whitespace errors |
+
+A before/after SHA-256 comparison of 37 source/test/script, environment-record,
+CI/configuration and decision files found no changes. No scientific checks,
+training or data generation were rerun during closure. Final task state: T004
+Done, Completed locally with ACCEPT WITH EXPLICIT LIMITATIONS; T005 ready to
+start, not begun.

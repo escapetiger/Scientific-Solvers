@@ -1,8 +1,25 @@
-# Proposed parabolic benchmark: heat conduction
+# Heat Benchmark v1: heat conduction
 
-- Status: Proposed; owner approval pending
-- ID / proposed revision: `heat-two-mode` / 1
+- Status: Approved for bounded research and development; ACCEPT WITH EXPLICIT LIMITATIONS
+- ID / revision: `heat-two-mode` / 1
 - Shared rules: [assessment and evidence](README.md), [splits/manifest](dataset-protocol.md)
+
+## Owner approval and scope (2026-10-21)
+
+The owner explicitly approved this v1 specification for the documented bounded
+research and development scope: ACCEPT WITH EXPLICIT LIMITATIONS. Approval
+preserves the reviewed equations, parameter ranges, OOD rules, thresholds and
+split semantics; it does not authorize a full production dataset or training.
+Earlier proposal/pending-approval wording below records pre-acceptance history;
+this section governs the current v1 approval status.
+
+Heat's fixed-mesh extrapolated reference establishes temporal-discretization
+behavior, not the original continuous-reference temporal-dominance condition.
+That condition remains unverified. Access controls provide workflow-role
+isolation, not filesystem or hostile-process isolation. Population-wide label
+accuracy, full-pool generation cost, sealed final-reference storage, learned
+calibration, multi-rank MPI and GPU remain unverified or deferred. Remote CI
+remains NOT RUN. Existing numerical evidence is local serial real-float64 only.
 
 ## Continuous problem
 
@@ -172,9 +189,10 @@ is an observed uncertainty estimate, not certified semigroup accuracy.
 This explicitly isolates native time error on one fixed mesh. The original
 alternative criterion (spatial error <10% of temporal error against the
 continuous reference) was not established here; mixed continuous errors still
-must not be fitted to a temporal order. Accepting fixed-space extrapolation
-as the temporal verification method is a Proposed protocol clarification for
-owner review, not a hidden relaxation of the original dominance condition.
+must not be fitted to a temporal order. The owner accepts fixed-space
+extrapolation as evidence of temporal-discretization behavior only, under the
+bounded v1 approval. This does not establish or replace the original
+continuous-reference temporal-dominance condition.
 
 Final command, exit 0, under a 60 s cap:
 

@@ -177,5 +177,63 @@ PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider -m 'integratio
 Existing core regressions: 71 passed, 15 deselected; native regressions: 15 passed.
 No full dataset, learned model, remote CI or full-pool performance is verified.
 
+## T004 reusable bounded dataset generation
+
+The repository CLI uses the existing environment and lazily imports the existing
+reference solvers. `scientific_solvers.dataset` itself is standard-library only.
+Run from the repository root with assertions enabled; no install is required.
+All paths below already exist and must not be reused. Select NEW output/log
+paths for another run. Default batch is nine development instances, not a full
+80-instance-per-PDE pool; at most twelve views and three predeclared attempts
+per view are supported. `--train-only` selects three instances, one per PDE.
+`--exercise-failure` forces the first heat attempt to fail at step 65 before
+its predeclared retry. Accuracy failures also trigger only declared retries.
+
+Actual commands and results (all exit 0):
+
+```sh
+git check-ignore .local/t004-infrastructure-01/run/catalog.json
+mkdir .local/t004-infrastructure-01
+(set -C; /usr/bin/time -f 'wall_seconds=%e max_rss_kib=%M' timeout 60s env PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python scripts/t004_generate_dataset.py --output .local/t004-infrastructure-01/qualified --exercise-failure > .local/t004-infrastructure-01/qualified-cost.json)
+(set -C; PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider > .local/t004-infrastructure-01/core-tests.txt)
+(set -C; PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider -m 'integration and numerical' -s > .local/t004-infrastructure-01/numerical-tests.txt)
+ruff check .
+ruff format --check .
+ruff check --isolated --select E4,E7,E9,F,I scripts/t004_generate_dataset.py
+ruff format --isolated --check scripts/t004_generate_dataset.py
+python -m mypy
+```
+
+Measured nine-instance batch: 18 attempts, one execution/eight accuracy failures,
+nine retries, nine qualified labels; whole-process 3.50 s, peak RSS 197,828 KiB.
+Core: 103 passed/16 deselected. Numerical: 16 passed/103 deselected; includes
+three-PDE replay integration and all existing native regressions. Source checks
+pass; mypy checks 19 files. Unit tests use labelled synthetic producers, while
+the numerical test runs actual native Poisson/heat and upwind transport twice.
+The initial `run/` and `run-cost.json` are preserved separately.
+
+Dataset consumer API (no implicit final access):
+
+- `read_inputs(root)` reads only the separate input index and hashed query data.
+- `DatasetReader(root, "train")` / `"validation"` returns only matching qualified
+  labels; validation requires frozen training normalization. Its `memberships`
+  property exposes IDs/roles, without held-out errors or labels.
+- `freeze_access(root, new_path, model=sha256, criterion=sha256)` records selected
+  external identities bound to the exact catalog/normalization. Passing this
+  record to `DatasetReader(root, "calibration", new_path)` permits only calibration.
+- A separate freeze with `calibration=sha256` additionally permits
+  `DatasetReader(root, "evaluation", evaluation_path)` to read qualified final-ID
+  and three OOD populations. These are development access-control tests, not a
+  trained model/calibrator or genuinely sealed final data.
+- `reader.label(sample_id)` refuses wrong-role/unqualified labels and checks
+  catalog/field integrity; `reader.write_audit(new_path)` exclusively saves access
+  events. Existing files/directories are never overwritten.
+
+Per-attempt and per-instance costs live in the catalog; `generation-cost.json`
+records a separately scoped end-to-end measurement bound to its catalog hash.
+Cost scope, scientific reproducibility versus varying timing bytes, filesystem
+isolation limits and non-crash-atomic publication are documented in the dataset
+protocol and T004. No full-pool cost, MPI/GPU or remote CI claim follows.
+
 ## Updating commands
 Update this file with the configuration change. Include prerequisites, whether optional dependencies are required, and whether a check writes artifacts or changes the environment. Keep long validation details in the relevant task; do not duplicate this registry in `AGENTS.md`.

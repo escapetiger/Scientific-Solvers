@@ -1,8 +1,35 @@
-# Proposed dataset splits and manifest
+# Dataset Protocol v1: splits and manifest
 
-- Status: Proposed; schema and counts require owner approval
+- Status: Approved for bounded research and development; ACCEPT WITH EXPLICIT LIMITATIONS
 - Protocol: `t004-pilot-v1`; dataset schema ID `scientific-solvers.dataset`, version 1
 - Related: [three candidates](README.md), accepted [run-record principles](../architecture/decisions/ADR-0003-poisson-pilot-api.md)
+
+## Owner approval and scope (2026-10-21)
+
+The owner explicitly approved this v1 specification for the documented bounded
+research and development scope: ACCEPT WITH EXPLICIT LIMITATIONS. Approval
+preserves the reviewed equations, parameter ranges, OOD rules, thresholds and
+split semantics; it does not authorize a full production dataset or training.
+Earlier proposal/pending-approval wording below records pre-acceptance history;
+this section governs the current v1 approval status.
+
+Heat's fixed-mesh extrapolated reference establishes temporal-discretization
+behavior, not the original continuous-reference temporal-dominance condition.
+That condition remains unverified. Access controls provide workflow-role
+isolation, not filesystem or hostile-process isolation. Population-wide label
+accuracy, full-pool generation cost, sealed final-reference storage, learned
+calibration, multi-rank MPI and GPU remain unverified or deferred. Remote CI
+remains NOT RUN. Existing numerical evidence is local serial real-float64 only.
+
+The approved concrete dataset-v1 contract is the bounded implementation section
+below, including its exact nested schema and strict-json-v1 artifact format.
+The initial manifest proposal remains historical. No schema fields, split rules
+or validator behavior change during this documentation-only acceptance. In
+particular, the existing dataset-v1 machine contract retains DEVELOPMENT_ONLY
+mode and the literal protocol.status=PROPOSED. That historical serialized value
+is not the current owner-approval status; existing manifests and hashes remain
+unchanged. Changing that literal requires a separately reviewed implementation
+revision, not rewriting evidence or silently substituting APPROVED.
 
 ## Review freeze and release boundary
 
@@ -12,8 +39,9 @@ membership generation and reference labels. Preserve allocation/parameter,
 metric, reference, normalization and calibration revisions together; no semantic
 change after examining final results without a new approved protocol ID and
 new disjoint final groups. Run-record schema v1 is unchanged. The owner later
-authorized the small DEVELOPMENT_ONLY fixture below; no full catalog/loader
-implementation or real final-test generation is included here.
+authorized the small DEVELOPMENT_ONLY fixtures below, followed by the bounded
+reusable dataset implementation documented at the end. These authorizations
+do not approve production membership, benchmark freeze or genuine final tests.
 
 ## Instances, groups and memberships
 
@@ -150,8 +178,9 @@ that separation by itself. Repeated final evaluation cannot become model tuning.
 
 ## Versioned manifest proposal
 
-This is a design, not an implemented schema/reader. The dataset catalog has its
-own schema identity and does not pass through the existing run-v1 validator.
+This was the initial schema proposal. The bounded v1 implementation below
+concretizes its nested fields and records the differences explicitly. The dataset
+catalog has its own schema identity and does not pass through run-v1.
 Keep run-v1 unchanged: it accepts only its declared Poisson/P1 metrics and
 quadrature options. A transient/finite-volume execution record needs a separately
 reviewed extension/schema before claiming machine-readable compatibility.
@@ -382,3 +411,122 @@ calibration, recovery/concurrent catalog publication, accuracy budgets throughou
 the populations and measured full-pool cost. The proposed 32/8/8/8/8/8/8 split
 remains 80 independent instances per PDE, an engineering fixture with limited
 statistical power. All specifications and this protocol remain Proposed.
+
+
+## Bounded dataset v1 implementation (approved with explicit limitations)
+
+`scientific_solvers.dataset` now provides reusable standard-library sampling,
+generation, catalog validation, reading, normalization and access-freeze functions.
+`scripts/t004_generate_dataset.py` connects these functions to the existing
+parameterized native Poisson/heat and conservative periodic transport solvers.
+It is a repository-root CLI, not an installed entry point. This replaces the
+prototype-only limitation for bounded datasets; earlier prototype catalogs keep
+their separate schema identities and remain readable by their original tools.
+Benchmark definitions, run-v1 and the T002/T003 APIs are unchanged.
+
+The implemented catalog uses `scientific-solvers.dataset`, exact integer version
+1 and DEVELOPMENT_ONLY mode. It concretizes the initial proposal above as follows:
+
+| Field | Implemented nested contract |
+|---|---|
+| schema_id/schema_version/dataset_id/mode | Exact dataset v1 and DEVELOPMENT_ONLY; nonempty dataset ID |
+| protocol | id, PROPOSED status, hashed specification, continuous-relative-L2 metric, four checkpoints and norm floor |
+| source/versions | Revision, dirty flag, hashed source/spec bundle, hardware/rank/thread scope; relevant package versions |
+| split_policy | Seed, SHA-sort development allocation, exact proposed role counts, fixed-point draw revision, train-only fit role |
+| memberships | Unique physical group, one role and its sample IDs |
+| instances | Base/physical/sample IDs, PDE, role, fixed-point draws with rejection counters, active parameters, canonical flag, requested times, predeclared configurations, input descriptor, qualified attempt or null, terminal label status and cost |
+| attempts | Unique attempt/sample IDs, configuration, execution, assessment, label status, field/report links, retry predecessor/reason and cost |
+| artifacts | Unique id/relative filename, actual SHA-256/byte size, exact strict-json-v1 format |
+| normalization | Per-PDE hashed training statistics or explicit null when no qualified training data exist |
+| cost | Scoped generation wall/solver-assessment/quality/storage times, byte count and available process peak RSS |
+
+PDE/revision specifications and parameters define geometry, forcing, BC/IC and
+reference identities without duplicating them in mutable schema fields. Field
+payloads carry explicit P1 coordinates/connectivity or P0 edges, dtype, times
+and values; readers validate finite values, connectivity/positive areas, total
+P1 area, monotone edges and shapes. This is structural validation of the
+supported native output, not an arbitrary-mesh coverage theorem. Descriptor
+shape/dtype declarations are therefore in the validated field payload, not
+redundantly in artifact descriptors. Unknown catalog/nested contract fields,
+unsupported versions, boolean numeric impostors, non-finite/overflowed JSON,
+duplicate JSON keys, invalid links, escaping/symlink artifact paths and corrupt
+bytes are rejected. Opaque backend reports are separate hashed artifacts;
+readers cross-check their assessment/status against the typed catalog.
+
+Sampling computes an in-memory 80-ID development roster per PDE using the
+specified SHA sort and 32/8/8/8/8/8/8 counts. It solves/publishes only explicitly
+selected views, capped at twelve; the CLI selects nine, not a full pool.
+`development:` IDs are disjoint from future production memberships. Fixed-point
+millionth draws, signed transport strata, low/high Poisson OOD branches and
+rejection counters are reproducible. Duplicate physical draws are redrawn with
+incremented recorded counters, retaining the role, up to a bounded rejection
+budget. Physical identity excludes mesh/window; derived views must match the
+sampler's physical inputs and inherit role. Exactly one canonical view per
+group prevents repeated meshes/windows from overweighting normalization.
+Amplitude augmentation beyond these fixed physical draws is not implemented.
+
+Each view declares at most three configurations before execution. Every attempt
+is retained, including its measured cost and raw report. Execution SUCCESS is
+independent of assessment PASS/FAIL/UNVERIFIED. Label statuses are QUALIFIED,
+ACCURACY_FAILED, EXECUTION_FAILED and UNVERIFIED; retry_of/retry_reason explicitly
+link subsequent attempts. Only finite usable candidates with a fully available
+continuous assessment satisfying <=0.005 ID or <=0.01 OOD are qualified.
+Transient admission uses the maximum over positive checkpoints; the initial
+measurement remains recorded. Unknown/near-zero references give UNVERIFIED with
+absent relative measurements. Failed execution has no final field. Exhausted
+retry budgets never relax a gate or promote a coarse field. Qualified labels
+remain numerical approximations assessed against the primary continuous analytic
+reference, not exact ground truth; especially, upwind is not promoted to an
+exact transport reference. This does not certify the unsampled populations.
+
+`read_inputs(root)` reads a separate strict input index and input artifacts only;
+it never opens the offline catalog/reference/normalization store. Offline
+`DatasetReader(root, purpose, freeze)` exposes public memberships without held-out
+errors and returns labels only for the permitted role: train, validation,
+calibration, or frozen evaluation of final_id/three OOD populations. Validation
+requires existing training normalization. Calibration requires a selection freeze;
+evaluation additionally requires a calibration artifact identity. Freezes bind
+the exact catalog and normalization hashes plus selected model/criterion hashes.
+Returned membership mutations cannot grant access, unqualified labels are refused,
+and catalog changes invalidate open readers. Access logs can be exclusively
+exported. These controls test workflow separation, not hostile-process security;
+the offline catalog/files must reside in a separate restricted store/OS identity
+for genuinely sealed final evaluation. Development directories use mode 0700.
+
+Normalization uses only qualified canonical training labels, equal independent
+instance weights, physical P1/P0 volume integrals and trapezoidal time weights,
+plus training-only scalar parameter channels. Constant channels use scale one
+and an explicit flag at spread <=1e-12. Readers recompute the statistics from the
+recorded training memberships and verify hashes before accepting normalization.
+No learned model/calibrator is needed or trained to test the access protocol;
+actual learned calibration remains a later model/reliability task.
+
+Reproducibility compares input identities/parameters, declared solver configurations,
+statuses, continuous measurements and exact field-artifact bytes. Catalog bytes
+and timing-bearing report hashes intentionally vary with measured cost and source
+state. Two independent three-PDE native generations produced the same scientific
+reproducibility digest, with one failed heat attempt and two coarse accuracy
+failures preserved in each run. This is local serial real-float64 evidence,
+not a cross-platform byte-reproducibility guarantee.
+
+Cost records exist per attempt and per instance, retaining failed and retry
+costs. Native import/setup/solve/continuous assessment are measured together;
+quality/field validation and field/report storage have separate timers. Instance
+wall time includes input creation. Catalog generation cost stops before final
+catalog validation/publication. A separate versioned `generation-cost.json`,
+bound to the catalog hash, measures generation plus readback/hash/normalization
+verification and audit. Its own write is excluded; an external process timer
+includes it. Peak RSS is a Linux process high-water mark, not an isolated
+per-instance increment. The final nine-instance run: 18 attempts, one execution
+failure, eight accuracy failures, nine retries, nine qualified labels; 3.50 s
+external wall, peak RSS 197,828 KiB, 53 files/1,288,668 bytes including the cost
+report. No full-pool throughput is inferred. Exact commands, source/artifact
+identities, test results and earlier preserved runs are in T004.
+
+Publication remains exclusive and non-crash-atomic. I/O errors propagate;
+interrupted directories without a valid complete catalog are refused. Existing
+paths and concurrent creators cannot overwrite successful artifacts. Automatic
+recovery/resume, full production generation and authentic held-out final tests
+remain outside this bounded increment. The owner has approved the concrete
+bounded dataset-v1 contract with explicit limitations and accepted T004 locally.
+Full production generation and genuine final-test release remain separately gated.

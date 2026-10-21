@@ -1,17 +1,39 @@
-# T004 benchmark candidates and feasibility
+# T004 approved v1 benchmarks and bounded evidence
 
-- Status: Proposed; owner approval pending
-- Protocol candidate: `t004-pilot-v1`
-- Scope: design and small development diagnostics only; no frozen final tests,
-  production dataset, new package API, neural training or accepted-ADR change.
+- Status: Approved for bounded research and development; ACCEPT WITH EXPLICIT LIMITATIONS
+- Protocol: `t004-pilot-v1`
+- Scope: documented research/development benchmarks and bounded reproducible
+  dataset pipeline; no full production dataset, sealed final tests or training.
 
-Read the proposed [Poisson](poisson.md), [heat](heat.md),
+Read the approved v1 [Poisson](poisson.md), [heat](heat.md),
 [transport](transport.md) and [dataset protocol](dataset-protocol.md) together.
 They implement the three-class requirement without treating success on one
 class as evidence for the others. Each is a deliberately low-dimensional,
 smooth manufactured family. They are suitable for verification and initial
 data plumbing, but too simple to establish general neural-operator capability,
 heterogeneous-media performance or broad speedups.
+
+## Owner approval and scope (2026-10-21)
+
+The owner explicitly approved this v1 specification for the documented bounded
+research and development scope: ACCEPT WITH EXPLICIT LIMITATIONS. Approval
+preserves the reviewed equations, parameter ranges, OOD rules, thresholds and
+split semantics; it does not authorize a full production dataset or training.
+Earlier proposal/pending-approval wording below records pre-acceptance history;
+this section governs the current v1 approval status.
+
+Heat's fixed-mesh extrapolated reference establishes temporal-discretization
+behavior, not the original continuous-reference temporal-dominance condition.
+That condition remains unverified. Access controls provide workflow-role
+isolation, not filesystem or hostile-process isolation. Population-wide label
+accuracy, full-pool generation cost, sealed final-reference storage, learned
+calibration, multi-rank MPI and GPU remain unverified or deferred. Remote CI
+remains NOT RUN. Existing numerical evidence is local serial real-float64 only.
+
+T004 is Done with the owner's bounded acceptance; T005 is ready to start and
+has not begun. The concrete dataset-v1 implementation/schema is approved as
+recorded in the dataset protocol. Earlier readiness sections below are historical;
+full-pool generation still needs a separate accuracy, cost and release decision.
 
 ## Shared assessment and reference policy (proposed)
 
@@ -167,3 +189,20 @@ All specifications/protocol remain Proposed; T004 remains In progress.
 The native refinement and fixture scripts, exact commands and artifacts are
 recorded in T004. Only development fixtures were generated; no benchmark final
 groups, full dataset, training, accepted-ADR change, MPI/GPU or remote CI run.
+
+
+## Bounded reusable data infrastructure
+
+The later T004 increment implements `scientific_solvers.dataset` and the
+repository CLI `scripts/t004_generate_dataset.py`, beyond the earlier catalog
+prototype. Dataset v1 now has nested schema/cross-link and artifact validation,
+deterministic physical-group sampling, explicit failed/accuracy/retry/qualified
+records, training-only normalization and role/freeze readers. Thirty-two new core
+tests and a real three-PDE replay integration pass. The nine-instance development
+batch retains 18 attempts and qualifies nine labels only after the unchanged
+accuracy gates; its 3.50 s / 1,288,668-byte cost is measured, not extrapolated.
+The protocol's final section documents exact schema, access, quality, timing and
+publication limits. Production pools, OS-level final-reference sealing, learned
+calibration and whole-population accuracy are not claimed. The owner approved
+all four v1 specifications for bounded research/development and accepted T004
+with explicit limitations; the earlier pending-approval notes are historical.

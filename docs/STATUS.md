@@ -42,7 +42,7 @@ The owner's follow-up closure request was verified again on 2026-10-21: all requ
 
 T001 is locally complete with owner acceptance; its card uses `Progress: Done`. Remote GitHub Actions remains NOT RUN and requires separate authorization before execution or a CI-passed claim.
 
-Active: [T004 — benchmark specifications, references and isolated datasets](tasks/T004-benchmarks-and-data.md) is In progress for design and small feasibility only. All benchmark specifications remain Proposed, pending owner approval. [T003 — second producer, evaluation boundary and run records](tasks/T003-shared-contracts.md) is Completed locally with the owner's explicit acceptance on 2026-10-21; its card uses the supported `Progress: Done` value. The owner's earlier implementation request approved ADR-0003, which remains Accepted and unchanged. Earlier T002 references to its Proposed status describe the state at T002 acceptance. Approved scope remains compatible reference-free generation, minimal shared mappings, continuous P1 assessment, canonical-grid polynomial stub and strict exclusive-create manifests. No hierarchy, policy engine or neural framework is authorized.
+[T004 — benchmark specifications, references and isolated datasets](tasks/T004-benchmarks-and-data.md) is Done with the owner's bounded ACCEPT WITH EXPLICIT LIMITATIONS approval on 2026-10-21. Poisson Benchmark v1, Heat Benchmark v1, 1D Periodic Transport Benchmark v1 and Dataset Protocol v1 (including the concrete dataset-v1 schema) are approved for documented research and development. Next: [T005 — neural baseline](tasks/T005-neural-baseline.md) is ready to start; no T005 work has begun. [T003 — second producer, evaluation boundary and run records](tasks/T003-shared-contracts.md) is Completed locally with the owner's explicit acceptance on 2026-10-21; its card uses the supported `Progress: Done` value. The owner's earlier implementation request approved ADR-0003, which remains Accepted and unchanged. Earlier T002 references to its Proposed status describe the state at T002 acceptance. Approved scope remains compatible reference-free generation, minimal shared mappings, continuous P1 assessment, canonical-grid polynomial stub and strict exclusive-create manifests. No hierarchy, policy engine or neural framework is authorized.
 
 T003's final review found one low-severity integrated-sum overflow exception mismatch. The focused fix translates math.fsum OverflowError into ValueError with the original cause; its finite-1.7e154 regression passes. Recorded post-fix results are 71 core tests passed with 15 numerical tests deselected, and a separate 15-pass native suite including all nine T002 tests. The focused regression, all 18 P1 contract tests, Ruff formatting/lint, strict mypy and whitespace checks pass. These are executed results from the preceding fix turn, not fresh test runs during documentation-only closure. The reference-free generation path preserves the legacy T002 API, boundary-only validation, report fields and exact recorded four-grid errors/rates. The evaluator's largest degree-8 versus degree-12 difference remains about 6.05e-13; its largest difference from UFL remains about 2.72e-13, below the bounded 1e-10 comparison criterion.
 
@@ -52,7 +52,10 @@ Local acceptance covers the tested pilot and its recorded numerical settings: Du
 
 T003 documentation closure checks were executed in the acceptance turn: `python scripts/check_context.py` returned 0 (37 Markdown files, 125 local links, nine task cards), and `git diff --check` returned 0 with no whitespace errors. Scientific acceptance rests on the recorded implementation/review/post-fix tests and owner approval, not these documentation checks alone.
 
-## T004 proposed benchmark design and small feasibility (2026-10-21)
+## T004 development history before owner acceptance (2026-10-21)
+
+The chronological entries below retain their original scope/status statements.
+The completion record after this history governs current task and approval status.
 
 Proposed Poisson, heat and periodic 1D transport specifications, common metrics,
 leakage-safe group splits and a separately versioned dataset catalog are in
@@ -125,5 +128,60 @@ results are unchanged. T004 remains In progress and all benchmark/protocol
 specifications Proposed. Owner review is next; no accepted ADR, package source,
 environment or snapshot changed. Multi-rank MPI/GPU remain unverified; remote
 GitHub Actions remains NOT RUN.
+
+T004 now includes reusable bounded dataset infrastructure, beyond the earlier
+prototype: standard-library dataset v1 catalog/reader/sampler, numerical producer
+adapter, qualified-label/retry histories, training-only field/time/parameter
+normalization, role/freeze access and per-attempt/instance/end-to-end costs.
+Exact-count development roster metadata is sampled without generating a full
+pool. A nine-instance batch recorded 18 attempts: one execution failure, eight
+accuracy failures and nine retries, ending with nine qualified numerical labels
+under unchanged 0.5% ID / 1% OOD gates. Whole-process wall 3.50 s, peak RSS
+197,828 KiB; 53 files / 1,288,668 bytes. Initial and final run directories remain
+separate under `.local/t004-infrastructure-01/`. Core suite: 103 passed,
+16 deselected; numerical suite: 16 passed, 103 deselected, including exact legacy
+Poisson results and the three-PDE deterministic replay/failure/retry integration.
+Ruff/mypy pass. Runtime inputs remain reference-free; offline readers guard
+training/validation/calibration/final roles and bind freezes to catalog and
+normalization hashes. Functional access controls do not provide OS isolation.
+No full production dataset, neural training, environment/accepted-ADR change,
+snapshot overwrite, commit or push occurred. T004 remains In progress, all
+benchmark specifications/protocol Proposed; T005 has not begun. Owner review
+is required before completion. Multi-rank MPI/GPU and remote CI remain unverified
+(remote CI NOT RUN).
+
+## T004 completed locally; T005 ready (2026-10-21)
+
+The owner explicitly accepted T004: ACCEPT WITH EXPLICIT LIMITATIONS. Progress
+is Done for the bounded benchmark/reference/data-infrastructure deliverable;
+no full production dataset is required or authorized by closure. All four v1
+benchmark/protocol specifications and the concrete bounded dataset-v1 schema
+are approved for their documented research and development scope. Equations,
+parameter ranges, OOD definitions, quality thresholds, split semantics and
+implementation/schema behavior are unchanged. Existing immutable development
+catalogs retain protocol.status=PROPOSED; that serialized historical literal
+does not negate the owner's documentation approval or authorize artifact changes.
+
+Acceptance relies on recorded 103-pass core and 16-pass native suites and the
+final read-only audit, including nine allowed/27 denied role reads and artifact/
+source integrity checks; they were not rerun in this closure. Heat's fixed-mesh
+extrapolation establishes temporal-discretization behavior, not the original
+continuous-reference temporal-dominance condition, which remains unverified.
+Access controls provide workflow-role isolation, not filesystem or hostile-process
+isolation. Population-wide label accuracy, full-pool generation cost, sealed
+final-reference storage, learned calibration, multi-rank MPI and GPU remain
+unverified or deferred. Remote CI remains NOT RUN. Tiny-batch timings are not
+full-pool performance guarantees; no unqualified label is promoted by acceptance.
+
+T005 is ready to start under its own entry checks; it has not begun. Only owning
+documentation/status records change in this closure. Existing implementation,
+accepted ADRs, dependencies, Conda environment, snapshots and Git history are
+preserved; no commit or push.
+
+Documentation-only closure checks returned zero: `python scripts/check_context.py`
+(PASS: 42 Markdown files, 145 local links, nine task cards) and `git diff --check`
+(no whitespace errors). A before/after hash comparison found all 37 checked
+implementation/test/script, environment-record, CI/configuration and decision
+files unchanged. These checks do not replace the prior numerical/test evidence.
 
 Current task progress and detailed evidence belong in the task card. T000 completion rests on the existing baseline evidence, the owner's explicit acceptance and the closure checks, not documentation checks alone.

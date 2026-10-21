@@ -1,8 +1,25 @@
-# Proposed elliptic benchmark: parameterized Poisson
+# Poisson Benchmark v1: parameterized Poisson
 
-- Status: Proposed; no benchmark selection approved yet
-- ID / proposed revision: `poisson-two-mode` / 1
+- Status: Approved for bounded research and development; ACCEPT WITH EXPLICIT LIMITATIONS
+- ID / revision: `poisson-two-mode` / 1
 - Shared rules: [assessment and evidence](README.md), [splits/manifest](dataset-protocol.md)
+
+## Owner approval and scope (2026-10-21)
+
+The owner explicitly approved this v1 specification for the documented bounded
+research and development scope: ACCEPT WITH EXPLICIT LIMITATIONS. Approval
+preserves the reviewed equations, parameter ranges, OOD rules, thresholds and
+split semantics; it does not authorize a full production dataset or training.
+Earlier proposal/pending-approval wording below records pre-acceptance history;
+this section governs the current v1 approval status.
+
+Heat's fixed-mesh extrapolated reference establishes temporal-discretization
+behavior, not the original continuous-reference temporal-dominance condition.
+That condition remains unverified. Access controls provide workflow-role
+isolation, not filesystem or hostile-process isolation. Population-wide label
+accuracy, full-pool generation cost, sealed final-reference storage, learned
+calibration, multi-rank MPI and GPU remain unverified or deferred. Remote CI
+remains NOT RUN. Existing numerical evidence is local serial real-float64 only.
 
 ## Continuous problem
 
