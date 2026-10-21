@@ -1,0 +1,34 @@
+# Local environments and private configuration
+.venv/
+.env
+.env.*
+!.env.example
+.local/
+CLAUDE.local.md
+.claude/settings.local.json
+.codex-log/
+
+# Python build/test artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.pyright/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Generated scientific artifacts; small reviewed fixtures belong elsewhere
+outputs/
+checkpoints/
+data/generated/
+
+# Operating-system/editor local state
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*.local.json

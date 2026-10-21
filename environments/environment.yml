@@ -1,0 +1,29 @@
+name: scientific-solvers
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - pip
+  - python=3.14
+  - numba
+  - jupyterlab
+  - sympy
+  - pyyaml
+  - matplotlib
+  - pytest
+  - numpy
+  - tqdm
+  - pandas
+  - scipy
+  - scikit-learn
+  - h5py
+  - ipykernel
+  - meshio
+  - hypothesis
+  - rich
+  - ruff
+  - ipython
+  - pytest-cov
+  - mypy
+  - pyvista
+  - fenics-dolfinx
