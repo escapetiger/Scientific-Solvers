@@ -1,0 +1,41 @@
+{
+  "acceptance": {
+    "T005": "Done; engineering and reproducibility accepted, 5% development target unmet",
+    "T008": "Local research accepted; external delivery blocked on rights and provenance."
+  },
+  "archive": "delivery-source-evidence.tar.gz",
+  "archive_bytes": 297559,
+  "archive_command": "git archive --format=tar.gz --output=.local/t008-backup-04/delivery-source-evidence.tar.gz 06e912a",
+  "archive_sha256": "f3897401ac977c8ed7fb117a177aaf9f1faba5217810ecc7d392f97d0a658fce",
+  "backup_id": "t008-source-evidence-2026-12-08-04",
+  "git_tree": "509e34087830826b52db31210b9235b1609bf5e8",
+  "payload_bytes": 999857,
+  "private_artifacts": "Weights, per-case data, environments and private experiments are excluded. The separate 679-file model/data backup was checked during review.",
+  "receipt": "Detached from the archived commit. The October manifest and receipt retain their original scope.",
+  "regular_files": 114,
+  "restored_checks_environment": "Existing scientific-solvers environment. Tests used the freshly restored source with Git discovery bounded at its parent.",
+  "restored_source_checks": [
+    {
+      "command": "python -B -m pytest -q -p no:cacheprovider",
+      "exit_code": 0,
+      "log_sha256": "166654c6934faa90f87c4c4048b528473b046a92f520c7e3d627246087fd1f67",
+      "result": "132 passed, 32 deselected"
+    },
+    {
+      "command": "python -B -m pytest -q -p no:cacheprovider -m 'integration and numerical'",
+      "exit_code": 0,
+      "log_sha256": "088631931d1c652057a2361371e170757bd642d1516f88a2e318c161cc10dff7",
+      "result": "32 passed, 132 deselected"
+    },
+    {
+      "command": "python -B scripts/check_context.py",
+      "exit_code": 0,
+      "log_sha256": "cd70c1f7305d9681d557881f560c8462d327be83c649e9ca74a81b8653b2f17c",
+      "result": "PASS: 47 Markdown files, 184 local links, 9 task cards."
+    }
+  ],
+  "scope": "Local source and reviewed evidence for the frozen Poisson pilot.",
+  "source_commit": "06e912a12451fc1bc0977173856fe69974278cfb",
+  "status": "PASS",
+  "verification": "Git blob bytes and path sets matched the working tree at capture, archive and fresh restoration. Executable bits matched the Git tree in the archive."
+}
