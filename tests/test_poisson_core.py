@@ -1,6 +1,7 @@
 """Input and refinement-gate tests with no scientific backend imports."""
 
 import importlib.util
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -29,6 +30,10 @@ def test_missing_backend_is_an_error_in_core_only_process(tmp_path: Path) -> Non
     spec = importlib.util.find_spec("scientific_solvers")
     assert spec is not None and spec.origin is not None
     root = Path(spec.origin).resolve().parents[1]
+    # A wheel lives beside optional backends in site-packages. Expose only the
+    # package under test, so -S genuinely excludes those backends in either layout.
+    isolated_root = tmp_path / "package-only"
+    shutil.copytree(root / "scientific_solvers", isolated_root / "scientific_solvers")
     code = """
 import sys
 sys.path.insert(0, sys.argv[1])
@@ -42,7 +47,7 @@ else:
     raise AssertionError('Missing backend did not raise an error')
 """
     subprocess.run(
-        [sys.executable, "-I", "-S", "-c", code, str(root)],
+        [sys.executable, "-I", "-S", "-c", code, str(isolated_root)],
         cwd=tmp_path,
         check=True,
         capture_output=True,

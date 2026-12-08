@@ -235,5 +235,178 @@ Cost scope, scientific reproducibility versus varying timing bytes, filesystem
 isolation limits and non-crash-atomic publication are documented in the dataset
 protocol and T004. No full-pool cost, MPI/GPU or remote CI claim follows.
 
+## T005 bounded CPU DeepONet
+
+Use the existing scientific-solvers Python 3.14.8 environment with installed
+PyTorch 2.14.1+cu132 and DOLFINx 0.11.0; no installation is required. Core imports
+and default core tests do not import Torch/native frameworks. Explicit optional
+Torch tests require the numerical marker command. Run from the repository root.
+These actual commands returned 0; output paths now exist and must not be reused.
+Preparation/training create ignored local artifacts, never environment snapshots.
+
+```sh
+git check-ignore .local/t005-cpu-01/data/catalog.json
+(set -C; /usr/bin/time -f 'wall_seconds=%e max_rss_kib=%M' timeout 60s env PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python scripts/t005_deeponet.py prepare --output .local/t005-cpu-01 > .local/t005-cpu-01-prepare.json)
+(set -C; /usr/bin/time -f 'wall_seconds=%e max_rss_kib=%M' timeout 660s env PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python scripts/t005_deeponet.py train --data .local/t005-cpu-01/data --memberships .local/t005-cpu-01/memberships.json --output .local/t005-cpu-01/training-01 --steps 2000 > .local/t005-cpu-01/training-01-summary.json)
+PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider tests/test_deeponet_core.py
+PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider -m 'integration and numerical' tests/test_deeponet_torch.py
+PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider
+PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider -m 'integration and numerical' -s
+ruff check .
+ruff format --check .
+ruff check --isolated --select E4,E7,E9,F,I scripts/t005_deeponet.py
+ruff format --isolated --check scripts/t005_deeponet.py
+python -m mypy
+python scripts/check_context.py
+git diff --check
+```
+
+Prepare freezes the exact twelve IDs before solving; train admits only their
+qualified train/validation labels and training-only normalization. Maximum fit:
+2000 updates, 600 s, cooperative 2 GiB RSS checks; outer timeout includes later
+assessment/reload. CLI state creation is exclusive, not crash-atomic. No final or
+OOD reader is opened. The train command launches four fresh `infer` processes
+with checkpoint/query paths only, writes existing run-v1 manifests and reports
+continuous-reference error separately from checkpoint selection.
+
+For separately authorized new-query inference, the command form is below;
+`NEW_PATH.json` must not exist. This example is not an additional executed run:
+
+```sh
+PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python scripts/t005_deeponet.py infer --checkpoint .local/t005-cpu-01/training-01/checkpoint.pt --query .local/t005-cpu-01/training-01/query-8.json --output NEW_PATH.json
+```
+
+Actual results: 12 qualified labels, generation 4.51 s / 201780 KiB; fit 10.09 s,
+complete training/assessment/reload 29.46 s / 975800 KiB. Full core 115 passed,
+numerical 21 passed; Ruff and mypy pass. The 5% development target FAILED:
+mean validation continuous relative L2 15.4532%, despite zero boundary error and
+exact fresh-process agreement. Keep this result for owner review; do not silently
+retrain or expand the budget. T005 records hashes, precise cost scopes and limits.
+GPU, final/OOD quality, remote CI and production throughput remain unverified.
+
+## T005–T008 autonomous mission evidence (2026-10-22)
+
+The existing scientific-solvers environment is required: Python 3.14.8,
+DOLFINx0.11.0 serial real-float64, installed PyTorch2.14.1+cu132. No installs,
+Conda changes or uv. CPU remains default. Explicit `predict_field_cuda` copies a
+CPU model to CUDA:0 and exports CPU-owned P1 fields; tested on one RTX3060 Laptop,
+not CUDA training/GPU FEM/other platforms. Fresh source imports stay framework-free.
+
+Actual regression commands, each exit 0:
+
+```sh
+ruff check .
+ruff format --check .
+ruff check --isolated --select E4,E7,E9,F,I scripts/autonomous_pipeline.py scripts/partition_study.py scripts/local_proposal_study.py scripts/delivery_evidence.py
+ruff format --isolated --check scripts/autonomous_pipeline.py scripts/partition_study.py scripts/local_proposal_study.py scripts/delivery_evidence.py
+python -m mypy
+(set -C; PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider > .local/mission-core-verified.txt)
+(set -C; PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider -m 'integration and numerical' -s > .local/mission-numerical-verified.txt)
+```
+
+126 core passed /31 deselected; native/optional tier31 passed /126 deselected,
+no skips (includes actual CUDA hardware test). Mypy33 files. Earlier failed
+lint/type/test-first runs and the native owner-lifetime crash are retained in
+the owning task/plan. Native global matrices retain their DOLFINx owners.
+No broad cross-platform/clean scientific-environment claim follows.
+
+Historical bounded commands below ran successfully except the explicitly named
+calibration report-publication failure. Output paths already exist: never reuse
+or overwrite them. These are frozen-method reproduction steps, not authorization
+to tune on released final labels. New methods need a new protocol/test arrangement.
+
+```sh
+(set -C; /usr/bin/time -f 'wall_seconds=%e max_rss_kib=%M' timeout --signal=KILL 60s env PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python .local/t005-autonomous-01/resume.py > .local/t005-autonomous-01/stdout.txt 2> .local/t005-autonomous-01/time.txt)
+PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python scripts/t005_deeponet.py infer --checkpoint .local/t005-autonomous-01/selected.pt --query .local/t005-cpu-01/training-01/query-8.json --output .local/t005-autonomous-01/fresh-8.json > .local/t005-autonomous-01/fresh.stdout.txt
+(set -C; /usr/bin/time -f 'wall_seconds=%e max_rss_kib=%M' timeout --signal=KILL 60s env PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python scripts/autonomous_pipeline.py recover-calibration --output .local/t006-autonomous-03 > .local/t006-autonomous-03.recovery.stdout.txt 2> .local/t006-autonomous-03.recovery.time.txt)
+PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python examples/hybrid_poisson.py --checkpoint .local/t005-autonomous-01/selected.pt --criterion .local/t006-autonomous-03/criterion.json --output .local/t006-example-01
+(set -C; /usr/bin/time -f 'wall_seconds=%e max_rss_kib=%M' timeout --signal=KILL 60s env PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python scripts/local_proposal_study.py --output .local/t007-local-02 > .local/t007-local-02.stdout.txt 2> .local/t007-local-02.time.txt)
+(set -C; /usr/bin/time -f 'wall_seconds=%e max_rss_kib=%M' timeout --signal=KILL 60s env PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python scripts/partition_study.py --output .local/t007-transient-02 > .local/t007-transient-02.stdout.txt 2> .local/t007-transient-02.time.txt)
+(set -C; /usr/bin/time -f 'wall_seconds=%e max_rss_kib=%M' timeout --signal=KILL 60s env PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python scripts/autonomous_pipeline.py compare --output .local/t008-comparison-01 > .local/t008-comparison-01.stdout.txt 2> .local/t008-comparison-01.time.txt)
+PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg python scripts/delivery_evidence.py summaries --output .local/t008-delivery-01
+```
+
+T005 continuation:11.72 s/975192 KiB, step720, validation mean6.2319% (5% unmet).
+Calibration -01/-02 fail before generation; -03 creates valid criterion/data but
+final report rejects tuples (exit1,8.31 s/988904 KiB). Corrected recovery returns0,
+6.41 s/982960 KiB, without refitting/regenerating labels. Four calibration cases,
+zero empirical false accepts/50% coverage, no population guarantee. Example
+prints SUCCESS/PASS/UNVERIFIED; it opens no reference labels.
+
+Local proposal:6.41 s/984124 KiB, all four genuine local proposals rejected; no
+neural local benefit. Transient:2.40 s/195168 KiB, coarse heat/transport outputs
+are coupling diagnostics, not qualified labels. Comparison:22.24 s/990456 KiB,
+126 executions from7 independent groups x3 repeats x6 methods. Full hybrid has
+zero observed false accepts and2/7 corrections, but is slower than classical.
+No finite hybrid break-even under the explicit linear lifecycle scenario.
+All failed/negative artifacts remain separate and immutable.
+
+Private backup/restore and source-replay commands/results are recorded in T008
+and the execution plan after execution. They use existing installed dependencies;
+no clean-environment reconstruction, external publication or remote CI is implied.
+
+## Isolated CPU reconstruction (T008)
+
+Owner authorized a new isolated prefix; the working scientific-solvers environment
+remains protected. The [pre-installation plan and exact executed command recipe](development/reconstruction.md)
+records native artifact/transaction review, pip dry-runs, hash-pinned wheel
+download/offline install, project wheel build/install and installed-wheel replay.
+The new [CPU pip supplement](../environments/reconstruction-cpu-pip.txt) fills the
+explicit Conda snapshot's missing pip packages only in a reviewed new prefix.
+
+Final installed-wheel commands run through the private run_isolated.py wrapper,
+which records literal vectors/exit codes/resources, uses source as cwd, clears
+inherited import paths and sets private runtime/JIT caches:
+
+```sh
+reconstruction_root="$PWD/.local/t008-reconstruction-01"
+reconstruction_python="$reconstruction_root/env/bin/python"
+python "$reconstruction_root/run_isolated.py" core-tests-fixed "$reconstruction_python" -I -m pytest -q -p no:cacheprovider -o pythonpath=
+python "$reconstruction_root/run_isolated.py" numerical-tests "$reconstruction_python" -I -m pytest -q -p no:cacheprovider -o pythonpath= -m 'integration and numerical' -s
+python "$reconstruction_root/run_isolated.py" fresh-inference-complete "$reconstruction_python" -I scripts/t005_deeponet.py infer --checkpoint .local/t005-autonomous-01/selected.pt --query .local/t005-cpu-01/training-01/query-8.json --output .local/reconstructed-inference.json
+python "$reconstruction_root/run_isolated.py" hybrid-inference "$reconstruction_python" -I examples/hybrid_poisson.py --checkpoint .local/t005-autonomous-01/selected.pt --criterion .local/t006-autonomous-03/criterion.json --output .local/reconstructed-hybrid
+python "$reconstruction_root/run_isolated.py" poisson-example "$reconstruction_python" -I examples/poisson.py
+```
+
+All exit0:126 core,31 numerical/one CUDA-only skip; fresh neural/hybrid fields
+exactly equal saved values; original four-grid Poisson errors/rates unchanged.
+Both selected.pt and its required selected.json integrity sidecar must be copied.
+All output paths above already exist; use new directories for any repeat, not
+overwrite. This is installed-wheel CPU reconstruction, separate from earlier
+same-environment source replay; no GPU/multi-rank/remote-CI certificate follows.
+
+## Current source/evidence inventory checks
+
+The [delivery procedure](delivery/README.md) defines the source-only/private-data
+boundary and detached metadata hashes. Inventory generation and its independent
+verification use new private task utilities, leaving implementation untouched:
+
+```sh
+python -B .local/t008-backup-03/prepare_evidence.py
+python -B .local/t008-backup-03/build_inventory.py
+python -B .local/t008-backup-03/verify_inventory.py
+python scripts/check_context.py
+git diff --check
+```
+
+Outputs already created by a successful execution must not be reused. Actual
+statuses/counts/hashes are recorded in docs/delivery/verification.json; generation
+alone is not proof of completeness. No installation, scientific rerun, rights
+grant or publication is implied. Future snapshots require new destinations.
+
 ## Updating commands
+
+Final private delivery commands (both executed, exit0; paths already exist):
+
+```sh
+PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python scripts/delivery_evidence.py backup --output .local/t008-backup-02
+PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python scripts/delivery_evidence.py replay --output .local/t008-backup-02
+```
+
+Backup verifies679 restored file hashes. Replay runs core126/native32 tests,
+independent inference, hybrid, context and source-origin checks, all exit0.
+No dependencies are installed; this is existing-environment source replay.
+Choose a new private directory for any repeat; never overwrite backup01/02.
+The final CPU timing-scope regression is included; historical evidence retained.
+
 Update this file with the configuration change. Include prerequisites, whether optional dependencies are required, and whether a check writes artifacts or changes the environment. Keep long validation details in the relevant task; do not duplicate this registry in `AGENTS.md`.

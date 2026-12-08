@@ -1,0 +1,47 @@
+first {
+  "schema_id": "scientific-solvers.dataset.cost",
+  "schema_version": 1,
+  "catalog_sha256": "dda4cdcb7769f12c2ee4542e4a324dcaee0ad9e5b81b348bf598db2dd7d43b1f",
+  "scope": "generation, quality control, storage, full catalog/hash/normalization verification, input/label readback and audit; excludes this cost-report write",
+  "end_to_end_seconds": 5.7957333450031,
+  "instance_count": 3,
+  "attempt_count": 6,
+  "execution_failures": 1,
+  "accuracy_failures": 2,
+  "retries": 3,
+  "qualified_labels": 3,
+  "unqualified_labels": 0,
+  "bytes_before_cost_report": 704432,
+  "files_before_cost_report": 22,
+  "peak_rss_kib": 300284,
+  "reproducibility_digest": "39ecf5d10ab3588543b6f59c588effac3bdfcd5c6b8e582df3e1dcec924b8940"
+}
+
+replay {
+  "schema_id": "scientific-solvers.dataset.cost",
+  "schema_version": 1,
+  "catalog_sha256": "29739d59f533142ecef722f302bc7fdecc9a57663f4c68f56b0ee6561defc7e4",
+  "scope": "generation, quality control, storage, full catalog/hash/normalization verification, input/label readback and audit; excludes this cost-report write",
+  "end_to_end_seconds": 2.833606569998665,
+  "instance_count": 3,
+  "attempt_count": 6,
+  "execution_failures": 1,
+  "accuracy_failures": 2,
+  "retries": 3,
+  "qualified_labels": 3,
+  "unqualified_labels": 0,
+  "bytes_before_cost_report": 704432,
+  "files_before_cost_report": 22,
+  "peak_rss_kib": 292804,
+  "reproducibility_digest": "39ecf5d10ab3588543b6f59c588effac3bdfcd5c6b8e582df3e1dcec924b8940"
+}
+
+...s...........n=8 degree8=0.042265546949068894 degree12=0.042265546948464169 UFL=0.04226554694879725 delta_high=6.047e-13 delta_ufl=2.716e-13
+n=16 degree8=0.010754870020025313 degree12=0.010754870020022964 UFL=0.010754870020024348 delta_high=2.349e-15 delta_ufl=9.645e-16
+n=32 degree8=0.0027008724971005959 degree12=0.0027008724971005456 UFL=0.0027008724971006475 delta_high=5.031e-17 delta_ufl=5.161e-17
+n=64 degree8=0.00067598466967362224 degree12=0.0006759846696735702 UFL=0.00067598466967367244 delta_high=5.204e-17 delta_ufl=5.020e-17
+....Adapter relative L2 errors: [0.04226554694879725, 0.010754870020024348, 0.0027008724971006475, 0.0006759846696736724]; rates: (1.9744920307163027, 1.993492649147392, 1.9983631008333633)
+.............
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_deeponet_torch.py:121: Dedicated CUDA evidence requires actual hardware
+31 passed, 1 skipped, 126 deselected in 19.16s

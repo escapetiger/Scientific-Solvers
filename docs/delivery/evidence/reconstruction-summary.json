@@ -1,0 +1,60 @@
+{
+  "core": {
+    "deselected": 32,
+    "passed": 126
+  },
+  "evidence_type": "Review of previously executed checks; not a new test run",
+  "final_command_exit_statuses": {
+    "conda-install": 0,
+    "core-tests-fixed": 0,
+    "environment-probe-v2": 0,
+    "fresh-inference-complete": 0,
+    "hybrid-inference": 0,
+    "numerical-tests": 0,
+    "output-comparison": 0,
+    "pip-check": 0,
+    "pip-download": 0,
+    "pip-install": 0,
+    "pip-pinned-plan": 0,
+    "poisson-example": 0,
+    "wheel-build": 0,
+    "wheel-install": 0
+  },
+  "gpu_reconstruction": "NOT RUN",
+  "host_runtime": "Native import observed host libcudart13.3.29; optional/required status on CUDA-free machine untested",
+  "numerical": {
+    "deselected": 126,
+    "passed": 31,
+    "skipped_cuda_only": 1
+  },
+  "preservation": {
+    "isolated_conda_records_equal": 425,
+    "original_declarations_and_snapshot_files": 11,
+    "previous_backup_archives": 2,
+    "protected_environment_metadata_files": 1793,
+    "source_removed_from_replay_import_path": true,
+    "status": "PASS"
+  },
+  "publication": "NOT AUTHORIZED",
+  "python": "3.14.8",
+  "raw_artifacts": "Excluded; only hashes/aggregate results copied after content review",
+  "schema_id": "scientific-solvers.delivery.reconstruction-evidence",
+  "schema_version": 1,
+  "scope": "same-host serial Linux x86_64 real-float64 CPU; host libcudart13.3.29 present; CUDA-free host untested",
+  "versions": {
+    "fenics-dolfinx": "0.11.0",
+    "fenics-ufl": "2026.1.0",
+    "filelock": "3.32.3",
+    "fsspec": "2026.7.0",
+    "hatchling": "1.32.4",
+    "mpi4py": "4.1.2",
+    "mpmath": "1.4.1",
+    "networkx": "3.6.1",
+    "numpy": "2.5.4",
+    "petsc4py": "3.25.6",
+    "pytest": "9.1.1",
+    "scientific-solvers": "0.1.0.dev0",
+    "sympy": "1.14.0",
+    "torch": "2.14.1+cpu"
+  }
+}

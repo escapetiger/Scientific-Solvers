@@ -50,3 +50,12 @@ strict = true
 module = ["numpy.*", "dolfinx.*", "ufl.*", "mpi4py.*", "petsc4py.*"]
 follow_imports = "skip"
 ignore_missing_imports = true
+
+# Neural implementations remain optional in core-only CI/type-check environments.
+[[tool.mypy.overrides]]
+module = ["torch", "torch.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "scientific_solvers._deeponet_torch"
+disallow_subclassing_any = false

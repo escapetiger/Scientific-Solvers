@@ -598,13 +598,22 @@ def local_provenance() -> Record:
             versions[name] = importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:
             versions[name] = "NOT_INSTALLED"
+    try:
+        revision = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL
+        ).strip()
+        dirty = bool(
+            subprocess.check_output(
+                ["git", "status", "--porcelain"], text=True, stderr=subprocess.DEVNULL
+            )
+        )
+    except subprocess.CalledProcessError, FileNotFoundError:
+        # A restored source archive has no Git objects. Keep that limitation
+        # explicit rather than inventing a commit or requiring the owner's .git.
+        revision, dirty = "UNVERSIONED_SOURCE_ARCHIVE", True
     return {
-        "revision": subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], text=True
-        ).strip(),
-        "dirty": bool(
-            subprocess.check_output(["git", "status", "--porcelain"], text=True)
-        ),
+        "revision": revision,
+        "dirty": dirty,
         "bundle": source,
         "versions": versions,
         "hardware": {

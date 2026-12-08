@@ -1,0 +1,121 @@
+{
+  "archive_bytes": 285936,
+  "archive_manifest_metadata_files": 1,
+  "archive_regular_files": 109,
+  "archive_sha256": "15344ecdbf56a18d8f566acf26d26aecda2fa8524714692472c26209e0d909cd",
+  "backup_id": "t008-source-evidence-2026-10-22-03",
+  "branch": "main",
+  "changes_from_backup02": {
+    "added_payload_paths": [
+      "docs/delivery/README.md",
+      "docs/delivery/evidence/comparison-summary.json",
+      "docs/delivery/evidence/core-tests.txt",
+      "docs/delivery/evidence/evidence-index.json",
+      "docs/delivery/evidence/numerical-tests.txt",
+      "docs/delivery/evidence/output-comparison.json",
+      "docs/delivery/evidence/reconstruction-summary.json",
+      "docs/delivery/evidence/rights-metadata-sample.json",
+      "docs/development/reconstruction.md",
+      "environments/reconstruction-cpu-pip.txt"
+    ],
+    "historical_files_deleted": false,
+    "previous_inventory_sha256": "a97edf1a37c95bd35b239ca6ab66e4c48b0758aaf8e2e26179de18ef6a5f1917",
+    "previous_total_files": 679,
+    "removed_other_entries": [],
+    "removed_private_entries": 581,
+    "updated_repository_paths": [
+      "docs/COMMANDS.md",
+      "docs/STATUS.md",
+      "docs/development/environment.md",
+      "docs/reports/t005-t008-research.md",
+      "docs/tasks/T008-comparison-and-release.md",
+      "docs/tasks/execution-plan.md",
+      "tests/test_poisson_core.py"
+    ]
+  },
+  "checks": {
+    "archive_path_set_sizes_and_hashes": true,
+    "current_source_bytes_match": true,
+    "fresh_restore_path_set_sizes_and_hashes": true,
+    "implementation_files_unchanged": 50,
+    "manifest_self_hash_separately_checked": true,
+    "negative_verifier_checks": [
+      "corrupt-file rejected",
+      "extra-file rejected",
+      "missing-file rejected"
+    ],
+    "private_paths_datasets_weights_and_envs_excluded": true,
+    "protected_records_unchanged": 32,
+    "repository_selection_matches_manifest": true,
+    "staged_tree_path_set_and_hashes": true,
+    "symlinks_and_unsafe_members_absent": true,
+    "verbatim_evidence_and_origin_hashes_checked": true
+  },
+  "commands": [
+    {
+      "command": [
+        "python",
+        "scripts/check_context.py"
+      ],
+      "exit_status": 0,
+      "name": "context-repository",
+      "output": "PASS: 46 Markdown files, 172 local links, 9 task cards.\nLocal document structure and relative links only; not scientific validation."
+    },
+    {
+      "command": [
+        "python",
+        "scripts/check_context.py"
+      ],
+      "exit_status": 0,
+      "name": "context-restored",
+      "output": "PASS: 46 Markdown files, 172 local links, 9 task cards.\nLocal document structure and relative links only; not scientific validation."
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_status": 0,
+      "name": "whitespace",
+      "output": ""
+    }
+  ],
+  "detached_receipt_files": 1,
+  "git_status_counts": {
+    "modified": 14,
+    "staged": 0,
+    "untracked": 33
+  },
+  "inventory_commands_exit_status": {
+    "build_inventory": 0,
+    "prepare_evidence": 0,
+    "verify_inventory": 0
+  },
+  "limitations": [
+    "No new scientific execution inferred from inventory verification",
+    "Old private model/data backups remain excluded and unchanged",
+    "No project license or complete third-party rights clearance",
+    "CUDA-free host/GPU reconstruction and population claims unverified",
+    "T0055% development target remains unmet; T008 Blocked"
+  ],
+  "manifest_sha256": "cf2c34f794c80cc1b5aff5ccf3b8239e417b6e8fb30fa60c09f90e8daca4818e",
+  "metadata_boundary": "Manifest included once as envelope metadata, detached receipt excluded from archive; no frozen payload edited after capture",
+  "payload_bytes": 942572,
+  "payload_files": 108,
+  "payload_tree_sha256": "3b6eff0a4bfc3198e081ba73540dee8fc12ee7cc6f6a22189f346d240d6bcc11",
+  "rights_review": {
+    "ownership_and_distribution": "OWNER REVIEW PENDING",
+    "project_license": "NOT SELECTED",
+    "publication": "NOT AUTHORIZED",
+    "task_T008": "Blocked",
+    "third_party_audit": "PARTIAL six-distribution metadata sample; transitive notices/host runtime rights unresolved"
+  },
+  "schema_id": "scientific-solvers.delivery-verification",
+  "schema_version": 1,
+  "scientific_tests_rerun": false,
+  "scope": "Complete for declared source/config/tests/specs/docs and reviewed aggregate evidence only; excludes models/data/private experiments and does not grant distribution rights",
+  "source_revision": "ba39981a7b1670abb5b742af7b6b07194c3e9286",
+  "status": "PASS",
+  "working_tree_dirty": true
+}

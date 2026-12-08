@@ -28,6 +28,11 @@ import scientific_solvers.p1
 import scientific_solvers.stub
 import scientific_solvers.assessment
 import scientific_solvers.manifest
+import scientific_solvers.deeponet
+import scientific_solvers.hybrid
+import scientific_solvers.poisson_runtime
+import scientific_solvers.schwarz
+import scientific_solvers.transient_partition
 
 optional = {
     "numpy", "scipy", "dolfinx", "basix", "ufl", "ffcx", "mpi4py", "petsc4py",

@@ -11,6 +11,21 @@ import pytest
 
 from scientific_solvers import dataset as ds
 
+
+def test_source_archive_provenance_without_git(monkeypatch: pytest.MonkeyPatch) -> None:
+    import subprocess
+
+    def no_git(*args: object, **kwargs: object) -> str:
+        raise subprocess.CalledProcessError(128, "git")
+
+    monkeypatch.setattr(subprocess, "check_output", no_git)
+    result = ds.local_provenance()
+    assert (
+        result["revision"] == "UNVERSIONED_SOURCE_ARCHIVE" and result["dirty"] is True
+    )
+    assert result["bundle"]
+
+
 pytestmark = pytest.mark.core
 
 

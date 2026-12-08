@@ -28,3 +28,13 @@ T000 reviewed the existing `environments/environment.yml`, removed its machine-s
 The current developer interpreter is not automatically the minimum supported package version. A build string containing `py312` is not by itself proof of incompatibility with the working interpreter. Check package metadata and actual imports/solves rather than enforcing identical text labels.
 
 The stronger shipped Poisson utility uses a continuous exact field, explicit quadrature, PETSc convergence checks and a refinement study. It is supplied for local execution, not claimed as already run. Multi-rank MPI, general meshes, transient solves and GPU integrations each require their own tests.
+
+## Isolated reconstruction evidence
+
+The owner-authorized T008 CPU reconstruction is documented in
+[the plan and results](reconstruction.md). The original environment declaration
+and explicit Conda snapshot remain unchanged. Use the separately reviewed
+[CPU pip supplement](../../environments/reconstruction-cpu-pip.txt) only in a new
+prefix after the explicit native snapshot; it is not an instruction to alter the
+working environment. Installed-wheel core/native/CPU neural/hybrid replay passes.
+CUDA environment reconstruction, other platforms and release rights are separate.

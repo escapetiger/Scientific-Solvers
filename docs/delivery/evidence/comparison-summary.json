@@ -1,0 +1,71 @@
+{
+  "claim": "Bounded development evidence; no population reliability or hybrid speedup claim",
+  "dataset_fields_and_weights_included": false,
+  "executions": 126,
+  "independent_cases": 7,
+  "limitations": "7 final-role DEVELOPMENT_ONLY instances, not population certification; three repetitions; no model or policy tuning after freeze",
+  "methods": [
+    {
+      "failed_quality_unique": 0,
+      "independent_cases": 7,
+      "median_online_seconds": 0.026445714000146836,
+      "method": "classical",
+      "timing_repeats": 3,
+      "worst_relative_l2": 0.0030053899783682742
+    },
+    {
+      "failed_quality_unique": 0,
+      "independent_cases": 7,
+      "median_online_seconds": 0.057295494989375584,
+      "method": "correction_without_policy",
+      "timing_repeats": 3,
+      "worst_relative_l2": 0.0030053899783648408
+    },
+    {
+      "failed_quality_unique": 0,
+      "independent_cases": 7,
+      "median_online_seconds": 0.06254878100298811,
+      "method": "hybrid",
+      "timing_repeats": 3,
+      "worst_relative_l2": 0.023696094466849376
+    },
+    {
+      "failed_quality_unique": 2,
+      "independent_cases": 7,
+      "median_online_seconds": 0.016915682004764676,
+      "method": "neural",
+      "timing_repeats": 3,
+      "worst_relative_l2": 0.2226623224276701
+    },
+    {
+      "failed_quality_unique": 0,
+      "independent_cases": 7,
+      "median_online_seconds": 0.02884590599569492,
+      "method": "schwarz_classical",
+      "timing_repeats": 3,
+      "worst_relative_l2": 0.0030053900176822725
+    },
+    {
+      "failed_quality_unique": 0,
+      "independent_cases": 7,
+      "median_online_seconds": 0.05774269500398077,
+      "method": "schwarz_neural_initial",
+      "timing_repeats": 3,
+      "worst_relative_l2": 0.003005390058292811
+    }
+  ],
+  "model_development": {
+    "observed_mean": 0.06231938092425685,
+    "status": "UNMET",
+    "target": 0.05
+  },
+  "population_counts": {
+    "final_id": 4,
+    "final_ood_condition": 1,
+    "final_ood_geometry": 1,
+    "final_ood_parameter": 1
+  },
+  "protocol_sha256": "488f6a216ac2576495454328196a09d7cfd5e409ea9ce82f8141135cbc678c0f",
+  "schema_id": "scientific-solvers.delivery.comparison-evidence",
+  "schema_version": 1
+}

@@ -16,6 +16,10 @@ Execute one bounded task at a time. Every card starts `Not started`; update that
 
 T004–T008 are scoped work packages, not permission to implement all details in one agent run. Split each into smaller task cards when its prerequisites exist, preserving requirement IDs and scientific checks. The project [roadmap](../project/roadmap.md) describes overlap and reviews.
 
+The owner-authorized 2026-10-22 autonomous sequence and recovery state are in
+[the persistent execution plan](execution-plan.md). That explicit assignment
+authorizes sequential T005–T008 work; scientific/operation limits still apply.
+
 ## Session prompts
 
 Implementation:

@@ -15,7 +15,7 @@ Baseline date: 2026-10-20. Local inventory updated: 2026-10-21. Update after a m
 The owner reports successful FEniCSx imports, mesh/function-space construction and single-process Poisson assembly/solve. These runs were not repeated during T000. The previous Poisson smoke test measured error against an interpolated analytical field; it supports a smoke-test claim, not a reference convergence certificate. The shipped validation utility and T002 use the continuous analytical expression instead.
 
 ## Not established
-Remote visibility; Python compatibility beyond the tested 3.14.8 baseline; clean scientific-environment reconstruction; multi-rank MPI; GPU behavior; PyTorch/JAX/DeepXDE integrations; model training; calibrated reliability; end-to-end speedup; release/license authorization. Remote CI has not run. The T002 serial manufactured-problem study below establishes no broader numerical guarantee.
+Remote visibility; Python compatibility beyond the tested 3.14.8 baseline; clean scientific-environment reconstruction; multi-rank MPI; GPU behavior; GPU/JAX/DeepXDE integrations; model-quality certification; calibrated reliability; end-to-end speedup; release/license authorization. Remote CI has not run. The T002 serial manufactured-problem study below establishes no broader numerical guarantee.
 
 ## T002 locally complete (2026-10-21)
 The optional lazy FEniCSx adapter now solves the fixed unit-square manufactured Poisson problem with real-float64 P1 triangles and zero Dirichlet data. It returns detached nodal/triangle data, execution facts and a separate continuous-reference/boundary assessment. PETSc non-convergence/errors and non-finite fields do not return successful solutions. The public pilot API is documented in a new Proposed ADR-0003; accepted ADRs remain unchanged.
@@ -42,7 +42,7 @@ The owner's follow-up closure request was verified again on 2026-10-21: all requ
 
 T001 is locally complete with owner acceptance; its card uses `Progress: Done`. Remote GitHub Actions remains NOT RUN and requires separate authorization before execution or a CI-passed claim.
 
-[T004 — benchmark specifications, references and isolated datasets](tasks/T004-benchmarks-and-data.md) is Done with the owner's bounded ACCEPT WITH EXPLICIT LIMITATIONS approval on 2026-10-21. Poisson Benchmark v1, Heat Benchmark v1, 1D Periodic Transport Benchmark v1 and Dataset Protocol v1 (including the concrete dataset-v1 schema) are approved for documented research and development. Next: [T005 — neural baseline](tasks/T005-neural-baseline.md) is ready to start; no T005 work has begun. [T003 — second producer, evaluation boundary and run records](tasks/T003-shared-contracts.md) is Completed locally with the owner's explicit acceptance on 2026-10-21; its card uses the supported `Progress: Done` value. The owner's earlier implementation request approved ADR-0003, which remains Accepted and unchanged. Earlier T002 references to its Proposed status describe the state at T002 acceptance. Approved scope remains compatible reference-free generation, minimal shared mappings, continuous P1 assessment, canonical-grid polynomial stub and strict exclusive-create manifests. No hierarchy, policy engine or neural framework is authorized.
+[T004 — benchmark specifications, references and isolated datasets](tasks/T004-benchmarks-and-data.md) is Done with the owner's bounded ACCEPT WITH EXPLICIT LIMITATIONS approval on 2026-10-21. Poisson Benchmark v1, Heat Benchmark v1, 1D Periodic Transport Benchmark v1 and Dataset Protocol v1 (including the concrete dataset-v1 schema) are approved for documented research and development. Next: [T005 — neural baseline](tasks/T005-neural-baseline.md) is Ready for review after the bounded CPU implementation below; owner acceptance remains pending. [T003 — second producer, evaluation boundary and run records](tasks/T003-shared-contracts.md) is Completed locally with the owner's explicit acceptance on 2026-10-21; its card uses the supported `Progress: Done` value. The owner's earlier implementation request approved ADR-0003, which remains Accepted and unchanged. Earlier T002 references to its Proposed status describe the state at T002 acceptance. Approved scope remains compatible reference-free generation, minimal shared mappings, continuous P1 assessment, canonical-grid polynomial stub and strict exclusive-create manifests. No hierarchy, policy engine or neural framework is authorized.
 
 T003's final review found one low-severity integrated-sum overflow exception mismatch. The focused fix translates math.fsum OverflowError into ValueError with the original cause; its finite-1.7e154 regression passes. Recorded post-fix results are 71 core tests passed with 15 numerical tests deselected, and a separate 15-pass native suite including all nine T002 tests. The focused regression, all 18 P1 contract tests, Ruff formatting/lint, strict mypy and whitespace checks pass. These are executed results from the preceding fix turn, not fresh test runs during documentation-only closure. The reference-free generation path preserves the legacy T002 API, boundary-only validation, report fields and exact recorded four-grid errors/rates. The evaluator's largest degree-8 versus degree-12 difference remains about 6.05e-13; its largest difference from UFL remains about 2.72e-13, below the bounded 1e-10 comparison criterion.
 
@@ -185,3 +185,132 @@ implementation/test/script, environment-record, CI/configuration and decision
 files unchanged. These checks do not replace the prior numerical/test evidence.
 
 Current task progress and detailed evidence belong in the task card. T000 completion rests on the existing baseline evidence, the owner's explicit acceptance and the closure checks, not documentation checks alone.
+
+
+## T005 CPU implementation ready for review (2026-10-21)
+
+The owner authorized the CPU-first DeepONet experiment. T005 is Ready for review,
+not complete. Reference-unit-square coordinates are used with explicit branch L,
+physical-volume factors in P1 loss/metrics, known b lifting, and unchanged detached
+CPU-float64 Solution/report/run-record contracts. The optional PyTorch boundary
+is isolated; core import remains framework-free. No approved equation, parameter
+range, OOD rule, dataset schema, accepted ADR or dependency list changed.
+
+The existing frozen sampler supplied eight train/four validation ID memberships;
+the exact twelve-row manifest was materialized before native solves, without role
+reassignment. All twelve reference labels qualified at n=32 in twelve attempts.
+Generation took 4.51 s whole-process wall, peak RSS 201780 KiB. Training used the
+installed PyTorch 2.14.1+cu132, Python 3.14.8, deterministic CPU float64, seed
+20261021, intra-op threads 1 and full-batch Adam. The 2000-update fit took 10.09 s
+and selected step 100 using validation P1 error against qualified numerical labels.
+
+The proposed 5% development target is NOT MET: independent continuous-reference
+mean validation relative L2 is 0.15453217972098413 (15.4532%). Boundary max is zero;
+degree-8/12 assessment difference is <=4.17e-17. Four fresh-process checkpoint
+inferences match exactly; optimizer/RNG restoration and short deterministic replay
+are tested. A second full training replay was NOT RUN. No accuracy threshold,
+split or budget was changed after the miss. The complete training/assessment/reload
+command took 29.46 s, external max RSS 975800 KiB; warm uncached 1089-node P1
+export median/p95 is 15.20/19.14 ms, not raw forward latency or solver speedup.
+
+Core suite: 115 passed/21 deselected. Numerical suite: 21 passed/115 deselected,
+including all existing T002/T003/native dataset regressions and five new Torch
+tests. Ruff and mypy pass. Exact commands, resource scopes, hashes, artifacts and
+limitations are in the T005 card and command registry. Private evidence resides in
+`.local/t005-cpu-01/`; existing snapshots remain preserved. This small development
+experiment does not certify model quality or OOD behavior. Calibration/final-ID/OOD
+labels were NOT ACCESSED; GPU, multi-rank MPI and remote CI remain NOT RUN.
+No installation, Conda mutation, full-dataset generation, commit or push occurred.
+Next safe action is owner review before any further experiment or GPU work.
+
+Final T005 documentation checks returned 0: `python scripts/check_context.py`
+(PASS: 42 Markdown files, 145 local links, nine task cards) and `git diff --check`
+(no whitespace errors). Source/artifact hash checks and protected-file diffs
+passed; these checks do not turn the failed development accuracy target into a pass.
+
+
+## Autonomous T005–T008 mission (2026-10-22)
+
+Owner delegated sequential implementation through T008; see
+[the persistent execution plan](tasks/execution-plan.md) and
+[the scientific report](reports/t005-t008-research.md). Existing uncommitted T005
+work was preserved and extended; accepted ADRs/benchmark equations/data schema,
+Conda environment and snapshots remain unchanged. No Claude, commits or pushes.
+
+T005 remains Ready for review: versioned input scaling/checkpoint inference and
+explicit CPU/CUDA adapters are tested. One continuation to the original 2000-update
+cap selected720 with6.2319% development validation mean; the5% target remains unmet.
+Fresh-process selected inference matches exactly; CUDA adapter difference4.44e-16
+on RTX3060 Laptop. No CUDA training, GPU FEM or broad GPU-platform claim.
+No further model tuning after calibration/final freeze.
+
+T006 is Done for its bounded engineering criteria: separately calibrated native
+residual/boundary evidence, query-only bounded controller, real correction/full
+fallback and failure guards. Four-case empirical calibration has zero false
+accepts/50% coverage, not a population guarantee. T007 is Done for fixed overlapping
+Schwarz and tested short classical transient coupling. All genuine local-neural
+proposals in its separate two-case validation study were rejected; final success
+was classical, not evidence of useful neural local acceleration. No trained
+transient neural model, learned interfaces or long-time claim is made.
+
+T008 is Blocked at external acceptance gates after feasible local work: frozen
+seven-instance final-role comparison, source/config/data/model/report inventory,
+local backup/restore and source replay are delivery evidence, while genuine clean
+scientific reconstruction and final owner/license/IP review remain required.
+The final comparison observes zero hybrid false accepts and two corrections/seven
+queries. Hybrid meets per-instance targets here but is slower than classical
+(median62.55 vs26.45 ms including native assembly). Neural fails one ID and the
+geometry-OOD case. No population certification or finite hybrid break-even.
+
+Latest regression:126 core and32 native/optional tests pass, no skips; Ruff and
+strict mypy pass (33 files). Legacy T002 four-grid results remain unchanged.
+Seven released final-role development groups are now unavailable for model/policy
+tuning; new methods require a new protocol/test arrangement. Detailed resource
+scopes, failed attempts and exact commands are in owning cards/registry.
+No environment creation/install or publication is authorized. Final source replay
+is explicitly distinct from clean scientific-environment reproduction.
+
+Final private delivery verification: backup02 contains679 files/10078110 bytes;
+all restored hashes match. Restored-source core126/native32 tests, fresh inference
+(difference0), hybrid example, context and source-origin checks all exit0.
+Current-tree context/whitespace and protected ADR/benchmark/environment/legacy
+solver diffs pass. This result uses existing dependencies, not a clean scientific
+environment. T005 remains Ready for review, T006/T007 Done, T008 Blocked pending
+the concrete owner/reconstruction/rights gates. No active experiment remains.
+
+## T008 isolated reconstruction passed (2026-10-22)
+
+The owner authorized reconstruction in a new isolated prefix. The
+[pre-installation plan and results](development/reconstruction.md) record the
+425-artifact verified native transaction and seven hash-pinned pip additions.
+Original environment declarations and snapshots remain unchanged; the optional
+new `environments/reconstruction-cpu-pip.txt` fills their missing pip dependencies.
+Python3.14.8, DOLFINx0.11.0, PETSc3.25.6, OpenMPI5.0.11, NumPy2.5.4 and
+PyTorch2.14.1+cpu now pass installed-wheel replay in that prefix. No original
+scientific-solvers package was modified.1793 metadata files,11 original declaration/
+snapshot files and both prior backups are hash-verified unchanged.
+
+Core126 passed; numerical31 passed/one CUDA-only skip. Neural/hybrid candidate
+fields reproduce exactly; four-grid Poisson errors/rates are unchanged. A minimal
+test-only installed-wheel isolation correction was required; failing evidence is
+retained. Native installation88.73s plus135.14s artifact fetch/verification; pip
+installation16.78s. Full timings and exact command records are in the T008 card.
+
+The clean-environment gate is PASS for same-host serial Linux x86_64 CPU; original
+CUDA build reconstruction/other platforms/MPI/remote CI are unverified. T008
+also has no CUDA-free-host certificate: DOLFINx import maps host libcudart13.3.29,
+whose optional/required status on another host remains untested. T008
+remains Blocked at owner/rights and explicit-limit acceptance, rather than blocked
+on reconstruction authorization. T005's6.2319% result still misses5%; no tuning
+or target relaxation occurred. T006/T007 statuses are unchanged. No commit/push.
+
+## Current delivery inventory
+
+The [source/evidence selection](delivery/README.md) uses new backup ID
+t008-source-evidence-2026-10-22-03. It includes reconstruction additions and the
+current test, excluding private models/data/environments and old archives. The
+detached docs/delivery/verification.json receipt is authoritative for actual
+counts/hashes and independent inventory/restore checks; this paragraph alone is
+not a completeness claim. Prior evidence/backups are preserved. No implementation,
+environment, accepted ADR or publication decision changes. T008 remains Blocked
+pending owner/rights/limitation decisions and final acceptance.
