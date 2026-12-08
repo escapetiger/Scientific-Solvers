@@ -1,6 +1,11 @@
 """Core-only policy tests: synthetic fields are not numerical evidence."""
 
+import hashlib
+import json
+import runpy
+import sys
 from dataclasses import replace
+from pathlib import Path
 from time import sleep
 
 import pytest
@@ -13,6 +18,56 @@ from scientific_solvers.poisson import Solution
 pytestmark = pytest.mark.core
 XY, TRI = canonical_grid(2)
 FIELD = Solution(XY, (0.0,) * len(XY), TRI)
+
+
+@pytest.mark.parametrize(
+    "key,value,message",
+    [
+        ("schema_version", 2, "Unsupported hybrid criterion record"),
+        ("mesh", 64, "32-by-32 pilot mesh"),
+        ("mesh", None, "Expected bounded integer"),
+        ("version", "unknown", "Unsupported criterion version"),
+        ("target", 0.1, "declared pilot tolerances"),
+        ("boundary_tolerance", 0.5, "declared pilot tolerances"),
+    ],
+)
+def test_example_rejects_incompatible_criterion(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    key: str,
+    value: object,
+    message: str,
+) -> None:
+    examples = Path(__file__).resolve().parents[1] / "examples"
+    record = json.loads((examples / "poisson_criterion.json").read_bytes())
+    checkpoint = tmp_path / "model.pt"
+    checkpoint.write_bytes(b"fixture")
+    record["model_sha256"] = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
+    section = record if key in ("schema_version", "mesh") else record["criterion"]
+    if value is None:
+        del section[key]
+    else:
+        section[key] = value
+    criterion = tmp_path / "criterion.json"
+    criterion.write_text(json.dumps(record))
+    script = examples / "hybrid_poisson.py"
+    output = tmp_path / "run"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            str(script),
+            "--checkpoint",
+            str(checkpoint),
+            "--criterion",
+            str(criterion),
+            "--output",
+            str(output),
+        ],
+    )
+    with pytest.raises(ValueError, match=message):
+        runpy.run_path(str(script), run_name="__main__")
+    assert not output.exists()
 
 
 def result(ok: bool = True) -> tuple[Solution | None, Execution]:

@@ -75,10 +75,12 @@ PASS is distinct from reference-error validation. `solve_schwarz` uses two fixed
 overlapping strips of the same conforming FEM system. Classical heat/transport
 partition extensions are tested; no trained transient neural model is provided.
 
-With the existing local model and calibration artifacts, choose a NEW output:
+With the retained private checkpoint and its JSON sidecar, run the example in a
+new output directory. The supplied criterion contains the frozen policy settings
+for this model and mesh. It contains no calibration observations.
 
 ```sh
-PYTHONPATH=src python examples/hybrid_poisson.py --checkpoint .local/t005-autonomous-01/selected.pt --criterion .local/t006-autonomous-03/criterion.json --output .local/hybrid-NEW
+PYTHONPATH=src python examples/hybrid_poisson.py --checkpoint .local/t005-autonomous-01/selected.pt --criterion examples/poisson_criterion.json --output .local/hybrid-NEW
 ```
 
 The example reads no reference labels and writes explicit status/trace/cost data.
@@ -87,6 +89,8 @@ found reliable bounded hybrid outputs but higher cost than classical solving.
 See [the research report](docs/reports/t005-t008-research.md),
 [execution plan](docs/tasks/execution-plan.md) and [commands](docs/COMMANDS.md).
 An explicit CUDA float64 neural inference adapter was verified on one RTX 3060
-Laptop GPU, including transfers and detached CPU P1 export. CUDA training, GPU FEM,
-other GPU platforms, multi-rank MPI, clean scientific-environment reconstruction
-and remote CI remain unverified. No public release or distribution license has been authorized.
+Laptop GPU, including transfers and detached CPU P1 export. Same-host serial Linux
+x86_64 CPU reconstruction and replay passed. CUDA training, GPU FEM, other
+platforms, multi-rank MPI and remote CI remain unverified. The December review
+accepted the reproducible Poisson baseline with its missed development target
+and withheld external delivery. See the [acceptance record](docs/reports/2026-12-08-acceptance.md).

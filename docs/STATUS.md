@@ -1,5 +1,15 @@
 # Current state
 
+## 2026-12-08 delegated research acceptance
+
+T000–T007 are Done within their recorded scopes. T005 reproduced the full
+selected training lineage on CPU. Validation mean relative L2 remains 6.2319%
+against the 5% development target. T008's local comparison, CPU reconstruction
+and private delivery evidence are accepted. External delivery remains Blocked
+on distribution rights. The December review records the fresh checks, rights
+inventory and the frozen Poisson case results. October entries below document
+the state at each earlier handoff. [Acceptance record](reports/2026-12-08-acceptance.md)
+
 Baseline date: 2026-10-20. Local inventory updated: 2026-10-21. Update after a meaningful task outcome, not for every edit.
 
 ## Observed locally during T000

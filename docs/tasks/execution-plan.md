@@ -1,5 +1,8 @@
 # T005–T008 autonomous execution plan
 
+The [December review](../reports/2026-12-08-acceptance.md) completes delegated
+local acceptance. The October authorization and execution history follow.
+
 Owner authorization: 2026-10-22 mission to complete feasible remaining work without
 routine approval. No commits, publication, dependency/environment changes or
 Claude invocation. Earlier one-task-at-a-time wording does not cancel this

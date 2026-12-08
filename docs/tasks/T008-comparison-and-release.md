@@ -27,6 +27,22 @@ Unreproducible headline results, missing licenses/provenance, final-test leakage
 
 ## Evidence and handoff
 
+### Delegated acceptance on 2026-12-08
+
+Local scientific comparison, same-host CPU reproduction and private source/evidence
+delivery are accepted with the limits in the [review](../reports/2026-12-08-acceptance.md).
+The owner delegated this decision and the local commits. Each of the 126 frozen
+fields was reassessed. The full hybrid corrected the two failing neural cases and
+met the seven declared targets at higher median latency than classical FEM.
+The review covers the 425 native packages and seven wheels used for reconstruction.
+External delivery remains **Blocked** under the rights/provenance stop condition.
+The repository lacks evidence of the rights to transfer the project source,
+data and weights. The package metadata inventory cannot establish those rights.
+If external delivery is pursued, its recipient, artifact list, applicable grants
+and notices need to be established for that specific transfer. Scientific and
+limitation acceptance are complete. Earlier gate descriptions below are historical.
+
+
 Status: Blocked at rights/final-review and explicit-limitation acceptance gates;
 the authorized isolated Linux CPU reconstruction now passes. Not Done. No accepted limitation
 or owner/client review is invented. Base main ba39981a7b1670abb5b742af7b6b07194c3e9286;

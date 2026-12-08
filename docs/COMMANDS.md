@@ -394,6 +394,24 @@ statuses/counts/hashes are recorded in docs/delivery/verification.json; generati
 alone is not proof of completeness. No installation, scientific rerun, rights
 grant or publication is implied. Future snapshots require new destinations.
 
+## December acceptance replay
+
+The retained T005/T006 private research inputs and the existing serial CPU
+reconstruction prefix are prerequisites. Run from the repository root. The
+training command replays the original two-stage experiment into a new private
+directory and verifies both checkpoint hashes. The notice command reads the
+reconstruction package records and writes JSON to stdout.
+
+```sh
+cpu_prefix="$PWD/.local/t008-reconstruction-01/env"
+PATH="$cpu_prefix/bin:$PATH" CONDA_PREFIX="$cpu_prefix" "$cpu_prefix/bin/python" -I -B scripts/replay_poisson_training.py --output .local/training-replay-NEW
+python3 -B scripts/reconstruction_notices.py .local/t008-reconstruction-01
+```
+
+For the frozen hybrid example use `--criterion examples/poisson_criterion.json`
+with the matching private checkpoint and sidecar. Actual commands and results
+from the review are in the [December acceptance record](reports/2026-12-08-acceptance.md).
+
 ## Updating commands
 
 Final private delivery commands (both executed, exit0; paths already exist):

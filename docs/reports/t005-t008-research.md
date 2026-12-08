@@ -1,5 +1,9 @@
 # Bounded neural, reliability and decomposition study
 
+The [December acceptance record](2026-12-08-acceptance.md) updates the task
+dispositions and verifies the frozen results. The study below retains the
+original protocol, timings and handoff history.
+
 2026-10-22. Local research evidence on Python 3.14.8, PyTorch 2.14.1+cu132,
 DOLFINx 0.11.0, one real-float64 MPI rank. This is a development delivery draft,
 not a public release, population certificate or independently approved report.

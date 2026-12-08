@@ -1,6 +1,6 @@
 # T005: One reproducible neural-operator baseline
 
-- Progress: Ready for review
+- Progress: Done
 - Requirement IDs: R04, R05, R10, R11, R12
 - Entry: tiny validated data and manifests; approved backend trial
 
@@ -21,6 +21,18 @@ Small reproducible training run; finite and shape-correct output; checkpoint/con
 GPU/native-library upgrade would alter the protected baseline without approval, data leakage, unsupported operator geometry/input mapping, or resource budget exceeded. Report the observed dependency conflict rather than silently switching backends.
 
 ## Evidence and handoff
+
+### Delegated acceptance on 2026-12-08
+
+Accepted for R04 as a reproducible trained Poisson baseline. The owner delegated
+research, acceptance and local commits on this date. The 5% development target
+remains **unmet**. The CPU replay reproduced the 200-update parent and selected
+step-720 checkpoint byte for byte after running all 2,000 updates. Four
+fresh-process predictions matched the archived fields and their mean continuous
+relative L2 was 6.231938%. Splits, calibration and final-role cases remain frozen.
+The [review](../reports/2026-12-08-acceptance.md) records commands, individual
+errors and scope. The next entries are the original implementation history.
+
 - Base revision / branch / dirty state: clean `main` at
   `ba39981a7b1670abb5b742af7b6b07194c3e9286` on entry; implementation now uncommitted.
 - Changed files: new `deeponet.py` (framework-free preprocessing/memberships),

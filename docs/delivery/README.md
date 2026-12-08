@@ -1,5 +1,13 @@
 # Source and reviewed-evidence delivery inventory
 
+The December [acceptance record](../reports/2026-12-08-acceptance.md) identifies
+the approved local scope and updated notice inventory. Backup04 uses a Git
+archive of the reviewed source commit. Its detached receipt is recorded in
+`docs/delivery/verification-2026-12-08.json`. The October manifest and receipt
+below still describe the exact bytes in backup03.
+
+## October 2026 snapshot
+
 Backup identifier: `t008-source-evidence-2026-10-22-03`.
 This is a local source/documentation/evidence package for owner review, not a
 publication, rights grant, scientific acceptance or complete model/data release.
