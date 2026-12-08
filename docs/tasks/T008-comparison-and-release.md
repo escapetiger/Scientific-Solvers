@@ -27,6 +27,62 @@ Unreproducible headline results, missing licenses/provenance, final-test leakage
 
 ## Evidence and handoff
 
+### External handoff review on 2026-12-09
+
+**Disposition: retain the accepted local delivery. External transfer remains
+Blocked.** The December 9 delegation covers research, acceptance and commits.
+The reviewed materials identify no external recipient and grant covering the
+requested artifacts and permitted use. A recipient-specific agreement could
+supply this evidence. The source register describes a research task and records
+the signature status of the supplied terms as unverified.
+[Source register](../references/sources.md) · [Scope](../project/scope-and-deliverables.md)
+
+| Artifact examined | New evidence |
+|---|---|
+| Backup04 source/evidence archive at `06e912a` | Its SHA256 matched the detached receipt. All 114 members carrying file data decoded as UTF-8. None matched a whole-file digest in the reconstruction comparison below. |
+| Reconstructed project wheel, SHA256 `371ac855c8252954be8770b8177461a8f9b09feda008cd27aa48febd2d98e7d6` | Its 16 package modules were byte-identical to all 16 archived modules. The only other entries were `METADATA`, `RECORD` and `WHEEL`. The metadata declared three dependencies for the `dev` extra and supplied no project license field or license file. |
+| Private backup02 | Verified the archive hash and the selected checkpoint and development catalog against both the backup inventory and the live files. The catalog's 39 artifact hashes matched. Its 12 qualified Poisson solves supplied eight training and four validation instances. The training plan matched the catalog, membership and parent-checkpoint hashes. This establishes which inputs produced the selected weights. |
+
+The comparison used 84,417 hardlink and 3,014 symlink digest entries from the
+425 reviewed Conda packages and calculated SHA256 over 13,183 file members of
+the seven hash-verified supplementary wheels. The sole matching project file
+was the four-line Hatchling `WHEEL` header, identical to eight dependency
+entries. Neither transfer candidate contains the scientific dependency binaries.
+This check detects identical complete files. It cannot establish the origin of
+individual lines or ownership of the source, report, data or weights.
+[Archive receipt](../delivery/verification-2026-12-08.json)
+
+The seven reachable local commits yielded no project license or transfer grant
+in the reviewed history. The configured remote reported `main` at `ba39981`,
+`licenseInfo: null`, and zero issue or pull-request records. The remote
+observation applies to that commit. GitHub's license detection has limited
+coverage, and a wheel's license-expression field describes that particular
+distribution archive. The repository history, artifact metadata and delegated
+research authorization were evaluated separately.
+[GitHub license detection](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository) · [Python core metadata](https://packaging.python.org/en/latest/specifications/core-metadata/#license-expression)
+
+Read-only checks ran from `25bf4a0`:
+
+```sh
+git log --all --format='%h %s'
+git ls-tree -r --name-only 06e912a
+git ls-remote --symref origin HEAD
+gh repo view escapetiger/Scientific-Solvers --json licenseInfo,defaultBranchRef --jq '{licenseInfo,defaultBranch:.defaultBranchRef.name}'
+gh api --method GET 'repos/escapetiger/Scientific-Solvers/issues?state=all&per_page=100' --paginate --jq 'length'
+python3 -B .local/t008-rights-2026-12-09/check_payload.py
+```
+
+The private check script has SHA256
+`b2864c1f7887657eba91c53ee4393171c3de13547162822c5c90050c3e87cbe3`.
+Its output in `.local/t008-rights-2026-12-09/payload-result.json` has SHA256
+`62754c93d693d73703ee374eaece3d8f0e3afd30c9653f46dc183b316418bff2`.
+A second run produced byte-identical output. `python3 -B scripts/check_context.py`
+passed (47 Markdown files, 188 local links, nine task cards), and
+`git diff --check` passed. Numerical tests were NOT RUN in this documentation review.
+Reopen the transfer review when there is evidence covering an actual recipient,
+the named artifacts and their intended use. Scientific acceptance remains as
+recorded on December 8.
+
 ### Delegated acceptance on 2026-12-08
 
 Local scientific comparison, same-host CPU reproduction and private source/evidence

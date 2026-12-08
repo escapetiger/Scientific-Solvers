@@ -1,5 +1,14 @@
 # Current state
 
+## 2026-12-09 external delivery review
+
+T008 remains accepted locally. Inspection of the frozen source archive and
+project wheel confirmed that neither bundles the scientific dependencies.
+The reviewed project records contain no applicable recipient-specific transfer
+grant. External delivery remains Blocked on that evidence. The
+[T008 handoff](tasks/T008-comparison-and-release.md#external-handoff-review-on-2026-12-09)
+records the artifact comparison and the evidence that would reopen the review.
+
 ## 2026-12-08 delegated research acceptance
 
 T000–T007 are Done within their recorded scopes. T005 reproduced the full
