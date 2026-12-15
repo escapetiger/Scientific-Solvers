@@ -25,7 +25,10 @@ jobs:
       - name: Lint
         run: ruff check .
       - name: Check types
-        run: python -m mypy
+        run: |
+          # Only mypy needs NumPy's ndarray declarations in this core-only job.
+          python -m pip install --only-binary=:all: --target "$RUNNER_TEMP/numpy-types" "numpy==2.5.4"
+          PYTHONPATH="$RUNNER_TEMP/numpy-types" python -m mypy
       - name: Test installed package
         run: python -m pytest -o pythonpath=
       - name: Check local development OS
