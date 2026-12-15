@@ -1,0 +1,403 @@
+{
+  "audit": {
+    "attempts": 24612,
+    "quality": {
+      "by_method": {
+        "classical": {
+          "complete": 12,
+          "pass": 768,
+          "populations": 12,
+          "scheduled": 768
+        },
+        "corrected": {
+          "complete": 12,
+          "pass": 768,
+          "populations": 12,
+          "scheduled": 768
+        },
+        "hybrid": {
+          "complete": 12,
+          "pass": 768,
+          "populations": 12,
+          "scheduled": 768
+        },
+        "neural": {
+          "complete": 7,
+          "pass": 612,
+          "populations": 12,
+          "scheduled": 768
+        }
+      },
+      "hybrid": {
+        "corrections": 579,
+        "direct": 189,
+        "fallbacks": 0,
+        "false_per_query_count": 0
+      },
+      "hybrid_crossovers": {
+        "heat/id": 43754
+      }
+    },
+    "replayed_units": 6178,
+    "skipped_units": [
+      892,
+      1070
+    ],
+    "stress_issues": 0,
+    "unreturned_attempts": 8,
+    "withheld_projections": [
+      "poisson/ood_parameter/no_gate",
+      "heat/id/cold_correction"
+    ]
+  },
+  "base": "ed9c229c1fccf44ef06c703a3e8e5fd4606aedc8",
+  "dirty": true,
+  "files": {
+    "README.md": "11a6edfd6ed53e326452056b4dbceeec7f576b51bacb71cb038f4188e918bad1",
+    "docs/delivery/development-review.md": "b74faf09f63f392a9b04947f10c0e9070142a8c13c5f3130c03f32e6d56b7d10",
+    "docs/delivery/local-replay.md": "4ed183fe22023855e3d38820ad606cd8447b117f3bdb4915d5bc8b863acd21be",
+    "docs/delivery/review.md": "7910d59082ff6075ba144f02a03b6656e80fbb3564e1d1b14d4a738f13d74ab1",
+    "docs/development/rehearsal-protocol.md": "9e9654330eddd448b03600aa797d1eb654d931e2be4496d97cebe09e16ab265d",
+    "docs/development/workflow.md": "71b9235512c070a9986f5396c7301e61388e7fb1a939e4ac0478eb73e0fb1e58",
+    "docs/project/requirements.md": "3c83093dda313b6c56c6b95c576fbd0f0ac20d3819dcb9d21610c134e0ed1038",
+    "docs/reports/final-research.md": "c9fab3637bba81f316d53dd1211c6401bcb9e895fc8f94ffcdf8876818c6cce7",
+    "docs/reports/final-research.pdf": "446de58a8873c24bc23209a8d1ae90547e0d368e072e28ee123a93ca9e53c1ed",
+    "docs/reports/reproduction.md": "530afc30352c9f1903474d8465cb6279943eb588f6b6a6b628972023e34195d4",
+    "docs/reports/study-explorer.html": "12c4fa0215693ff865929459d0d120fb88757828bc4777e7cef2a6acc12bae01",
+    "research/plan.toml": "ec83d2e991eebf4c233d18dbf81fe39de3c1667e5e0fe490afe59aeeb72bdc06",
+    "research/rehearsal/crosscheck.json": "ab9bdf8bb230fb915c97d7c29b2933353764631bcd786ba85b2bb16c2b1e4dbf",
+    "research/rehearsal/diagnostics.json": "256f1a1cf636e15e0a1c241740bb6a36ce964c48885cb9dc4bb1727a6a86c985",
+    "research/rehearsal/dispatch.json": "af45e501f0022b07b55c23101cd1c9a814f0e5cc8eae0102d50d32816336750d",
+    "research/rehearsal/freeze.json": "9922a3a777ae621cdf8c311e1ee8254b59a39c49d1c85719b015a16567141704",
+    "research/rehearsal/notices.json": "0e606ed6e33b2ca17e4d101ff9a029357945cd4f5b45c681d422960b564aa2cd",
+    "research/rehearsal/presentation.json": "c248fc9168d5fb84313cb93b39c51fd9cbcd0bc7dbc6a9925715b2222c4b558f",
+    "research/rehearsal/reconciliation.json": "bbc14d6bb88d291bd9b4a4b05d45292b872471e551c0ae41485f5f75264eec55",
+    "research/rehearsal/reproduction.json": "e9f2ce42b87c85bc324edbecaedee6214edfbe56dffe20c8ca66d207fba39586",
+    "research/rehearsal/resources.json": "762a2a5560344f5ee36155ead690446879310997552ec3b7cdf7a596af49c505",
+    "research/rehearsal/results/completed.json": "6c3dceb9ce126512642023ac26c7385c313131d7ef586f7d271113d6773a934e",
+    "research/rehearsal/results/cost.csv": "69267ef4dd89768eebb18dc230c515ed1c4702d88b6a479976b326132d4d891c",
+    "research/rehearsal/results/effects.csv": "943d7a723777495c09bee3454694ddec1ec2dcbeb73478c1bd992103de1bc4f1",
+    "research/rehearsal/results/independent.json": "30389d8c28a6ad50f8f4221b056e522fd9e8baf686ef62c4a465bfbd3970a0f1",
+    "research/rehearsal/results/index.json": "b82370f7411222c9f78b885e3dd7f1679fefe37c1cab754a9613c450e81f21bb",
+    "research/rehearsal/results/policy.csv": "b841cb9ce7b3890fa1f50ff1d142b8b931e4e424c0455abc5b93577966d07f89",
+    "research/rehearsal/results/quality.csv": "b6da94e9507898d6c4284b4039347558bbeed27078a8adf533308b8afcad7fe8",
+    "research/rehearsal/results/strata.csv": "153146b4d5ba66d4e2923ef840f90ba409d8dee5c9fe920eaea3949d59bfbd58",
+    "research/rehearsal/results/stress.csv": "042ed497e6523a70b500d83fc1b09cd99704308acdcb28cc0c546f86b9fba8db",
+    "research/rehearsal/results/timing.csv": "83005c0d9cf2fec593a05f6e639f4e4c0b0d22e1e59340c398bc001f072266a2",
+    "research/rehearsal/segments.json": "fe18639e45d7da662021368773a09e17066c464781b9ad72bb8b52b3c4328f05",
+    "tools/study/__init__.py": "16b77750e16b34ac2b01d3c9f8c9a8d267edbd6179648113806e468e332feda9",
+    "tools/study/audit.py": "1fdaf57ee84633352fa5159387c0bb66a2273362e1b8cf021448d2665e153fbb",
+    "tools/study/browser.py": "998de0b544ac5c5dd5fe4625c6c37320676f6f45197a246f357d77f3c8b36af6",
+    "tools/study/bundle.py": "28d71b4ce890e4c53c50cdf4b1dde8443400da7964c57459a76f5c2a65c70642",
+    "tools/study/charges.py": "bbb37d96f695159c4b58e56bee987ecf4c268f04561213cb25dff454380de71f",
+    "tools/study/checks.py": "907c70fc103edf47c3ef11e253000d6385ea9c15f005f00780aecc72c6b954f2",
+    "tools/study/crosscheck.py": "4bf9bdf303bcf510774591a8fe3dd5dd763e2db77c942211a974df8dd4c15333",
+    "tools/study/dispatch_audit.py": "61721a729af12d8d3f5e75af0e350a2b173155f0509fad88b5534a368b89b260",
+    "tools/study/driver.py": "eb4ac2d260cedfcf9809da0192d5ae8a419cb8b98666cd84c211bfb854632844",
+    "tools/study/evaluate.py": "0d69a6ccd2146a789c46370a309be060b639d3f98852f83f4148dcf7716651a3",
+    "tools/study/explorer.html": "6673f125d81a2a9f286eaaa84d428642a8cdec61a421cdd1e91e72b638491ff3",
+    "tools/study/explorer.js": "2b11c7c967894448132851921f91098347ef1ab9cbd735028a122e4962efb284",
+    "tools/study/explorer.py": "765770265a9c99d559908fc796ef5f2d3b5eab9adc865a97cfc06edc5dc2f9b9",
+    "tools/study/export.py": "8ec94ca449c71949620e12438de251e58c6ae2148d0a91b79aea73a88cadac7a",
+    "tools/study/field_checks.py": "1819dd0cea52b8534908b313259b1860195fdca63d13ef3b6164e1f39ab7e11d",
+    "tools/study/fields.html": "6c3465b8782ff7f26eaf1a901fa696d5995ffc7295f666501a898f6b6be64c94",
+    "tools/study/fields.js": "4ee4296868b3a351fde40437567beae247cf577c3332b491ebe6e91208286bc0",
+    "tools/study/fields.py": "dc7de4e1a6222417ddba8b876f05edd28cdc0ebd6f29371c5a1dffd43963b02b",
+    "tools/study/fields_check.js": "ff17cc2b6c1de381d6db87e7d11a6edacefc32a5b7e3f935c57729e9776b0018",
+    "tools/study/figures.py": "2f89a0ffdb72aebe22af142c81dfc50cffb3d6733159d1d84e3067d7e350a5f4",
+    "tools/study/interruption_checks.py": "3a66d3bea8514525830ff3a97c8cd9a56f6e801b897f5c2c6a340ef1a0d963e9",
+    "tools/study/interval_checks.py": "192fca2f19409b415b984d89dbd5b22450fb5cf181c96d846712070648703ed3",
+    "tools/study/isolated.py": "db95e2dd5f171625161fe6d75563c85c65f363387c488bb5295108d43ef4fdb3",
+    "tools/study/manuscript.md": "9127829f6531b7aba752fe89c98311de5e2b41ca88d85a3752859b5f2392216e",
+    "tools/study/notices.py": "855d2ed7b42b89b7c3afa5983c7e0a860b87725463542303060e844c09b192e7",
+    "tools/study/protocol.py": "45959a3046dc3d23a8f9378ad550b01203c4804655cfe72cbfd5f31a783a1de6",
+    "tools/study/reconcile.py": "20d3701704ac942366105e608d9c72dc067ab0ff8f6320c1523bcd8d0b8528d7",
+    "tools/study/reconciliation_checks.py": "350b956145beab16a159562859129717e24f294de5bc3ddb1c45f9b4027c509e",
+    "tools/study/regenerate.py": "90f0061658d15f5642f959940a835fdf37fec90c546de89faa40dccb791e6398",
+    "tools/study/replay.py": "459f42f8ea5577695f009f7c08a55d062fdf33f3aa19e9fb4674498a08a801e6",
+    "tools/study/replica_worker.py": "327bd0c521a76a47c513d1e2bcaf1723485302df422814a316db778c7d8f1db5",
+    "tools/study/report.html": "60d0960f3b69c2f869c951fbeb111f2c00b26784546f69db74922eb7fb68aebb",
+    "tools/study/report.py": "da32393e63f1ab8e0ca67ce2ecc549abc8819d6e7c76fa8c5484aa587d38205e",
+    "tools/study/resources.py": "4a96712b3ac808e13bec34f20ce73eae69e74c518912b06e560550768454e5b9",
+    "tools/study/review.py": "9f83cdd242935a9f0682b9a55db154a4f77b9eb9ed8393c9278932a673f1346f",
+    "tools/study/review_checks.py": "8f57d0d18756dd919400d84e082775d66deda28d449af151a59ed15bd720982c",
+    "tools/study/sandbox.py": "f7afa62b05f8106ff0d24abe6de3490b0307297fcade7f3e545638cb7240020b",
+    "tools/study/statistics.py": "25f3d5ffe1f19a64dfcb8237a8cb63f58acba9068bc43cbfd690cf0b437f581f",
+    "tools/study/supplement.py": "c17e685e67936088125928cb09eb4489a28eaf8a4be1ba536e95c974cb03683b",
+    "tools/study/unpack_kit.py": "9109d1aa747e0d23665bbf9dbb9bd7995e39af3478fcc5bb9474b4a1782206af",
+    "tools/study/wheel.py": "468520fe2704c5834a0f2e97d6386ec72222e15b02aaf20f1248b16bc4302ed3",
+    "tools/study/worker.py": "c7fec01cb3d7fcf3cd6e4d421ef01e706298ffe99ab29033278d9e495f333d42"
+  },
+  "formal_open": [
+    "S25",
+    "S26",
+    "S27",
+    "S28",
+    "S29",
+    "S30",
+    "S31",
+    "S32"
+  ],
+  "freeze_sha256": "9922a3a777ae621cdf8c311e1ee8254b59a39c49d1c85719b015a16567141704",
+  "private_evidence": {
+    "S25": [
+      "research/rehearsal/freeze.json",
+      "research/rehearsal/resources.json",
+      "docs/development/rehearsal-protocol.md"
+    ],
+    "S26": [
+      "research/rehearsal/segments.json",
+      "research/rehearsal/dispatch.json",
+      "research/rehearsal/results/completed.json",
+      "research/rehearsal/results/quality.csv",
+      "research/rehearsal/results/timing.csv"
+    ],
+    "S27": [
+      "research/rehearsal/results/effects.csv",
+      "research/rehearsal/results/stress.csv",
+      "research/rehearsal/results/policy.csv",
+      "research/rehearsal/results/strata.csv"
+    ],
+    "S28": [
+      "research/rehearsal/crosscheck.json",
+      "research/rehearsal/diagnostics.json",
+      "research/rehearsal/results/index.json",
+      "research/rehearsal/results/independent.json",
+      "research/rehearsal/results/cost.csv"
+    ],
+    "S29": [
+      "research/rehearsal/reproduction.json",
+      "research/rehearsal/reconciliation.json",
+      "docs/reports/reproduction.md"
+    ],
+    "S30": [
+      "docs/reports/final-research.md",
+      "docs/reports/final-research.pdf",
+      "docs/reports/study-explorer.html",
+      "research/rehearsal/presentation.json"
+    ],
+    "S31": [
+      "research/rehearsal/notices.json",
+      "docs/delivery/local-replay.md",
+      "tools/study/bundle.py",
+      "tools/study/unpack_kit.py"
+    ],
+    "S32": [
+      "docs/delivery/review.md",
+      "docs/delivery/development-review.md",
+      "tools/study/review.py"
+    ]
+  },
+  "requirements": {
+    "R01": {
+      "formal_open": [
+        "S29"
+      ],
+      "requirement": "Independent, reusable classical/neural interfaces",
+      "verified": [
+        "S03",
+        "S04",
+        "S15",
+        "S18",
+        "S23"
+      ]
+    },
+    "R02": {
+      "formal_open": [],
+      "requirement": "Elliptic, parabolic and hyperbolic parameterized benchmarks",
+      "verified": [
+        "S02",
+        "S05",
+        "S06",
+        "S07",
+        "S09",
+        "S10",
+        "S14",
+        "S16"
+      ]
+    },
+    "R03": {
+      "formal_open": [],
+      "requirement": "FEniCSx classical integration and trusted references",
+      "verified": [
+        "S05",
+        "S06",
+        "S07",
+        "S10"
+      ]
+    },
+    "R04": {
+      "formal_open": [
+        "S29"
+      ],
+      "requirement": "Neural training, checkpoints, inference and trained weights",
+      "verified": [
+        "S08",
+        "S11",
+        "S13",
+        "S15",
+        "S16"
+      ]
+    },
+    "R05": {
+      "formal_open": [
+        "S25",
+        "S26"
+      ],
+      "requirement": "Predefined splits and agreed OOD changes",
+      "verified": [
+        "S02",
+        "S08",
+        "S09",
+        "S10",
+        "S14",
+        "S16"
+      ]
+    },
+    "R06": {
+      "formal_open": [
+        "S27",
+        "S28"
+      ],
+      "requirement": "Reliability evidence with declared limitations",
+      "verified": [
+        "S09",
+        "S13",
+        "S17",
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24"
+      ]
+    },
+    "R07": {
+      "formal_open": [],
+      "requirement": "Bounded accept/adapt/correct/fallback",
+      "verified": [
+        "S03",
+        "S18",
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24"
+      ]
+    },
+    "R08": {
+      "formal_open": [
+        "S27"
+      ],
+      "requirement": "Domain-decomposition hybrid research",
+      "verified": [
+        "S19",
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24"
+      ]
+    },
+    "R09": {
+      "formal_open": [
+        "S25",
+        "S26",
+        "S27",
+        "S28",
+        "S30"
+      ],
+      "requirement": "Four-way scientific comparison",
+      "verified": [
+        "S12",
+        "S13",
+        "S14",
+        "S20",
+        "S23"
+      ]
+    },
+    "R10": {
+      "formal_open": [
+        "S26",
+        "S27",
+        "S28",
+        "S30"
+      ],
+      "requirement": "Complete stage and lifecycle costs",
+      "verified": [
+        "S08",
+        "S09",
+        "S11",
+        "S12",
+        "S13",
+        "S17",
+        "S18",
+        "S19",
+        "S23"
+      ]
+    },
+    "R11": {
+      "formal_open": [
+        "S29",
+        "S30",
+        "S31",
+        "S32"
+      ],
+      "requirement": "Source, weights, data/generators, documentation and report",
+      "verified": [
+        "S01",
+        "S04",
+        "S10",
+        "S15",
+        "S16",
+        "S24"
+      ]
+    },
+    "R12": {
+      "formal_open": [
+        "S25",
+        "S28",
+        "S29",
+        "S30",
+        "S31",
+        "S32"
+      ],
+      "requirement": "Reproducible and honest evaluation",
+      "verified": [
+        "S01",
+        "S04",
+        "S12",
+        "S14",
+        "S15",
+        "S16",
+        "S24"
+      ]
+    }
+  },
+  "review_subjects": {
+    "S01": "d22fd6a0db72d0724e4f65e2bad1bb152fbb1ec572f2485bdd72886fd62ce499",
+    "S02": "afceb76dda8ee3ae4d6c3aa1d0d3a7c79a9e42550fc67d85e0858b4554b9799a",
+    "S03": "78d7270ad8946e02354a6cbf9e949629bad9f1a04eca54321cae6a979f65e65d",
+    "S04": "d6c538621851f71105b17968c18a0665bad9a650a8b614864b59db51d6e9872e",
+    "S05": "02f7c3af9e36481056a64516ae1861c379455fdbb1937acb7ed444abdd4b9d5e",
+    "S06": "0a067dc570c502a33dfb6f855181600e2de26cea4a72688b45423a29c4df6414",
+    "S07": "70855584295453869295c65371e20213ffa634ab88401587fd455c33df65d2f8",
+    "S08": "b82ec35e652e1899794bd15555dde53600b21b5ecd7664458ef61c48adc1e266",
+    "S09": "0f9ccba6c55a2a022e0b32bc98e227e92b84e473d67756cb2f3fd640001e0312",
+    "S10": "688311dd67cc3c769f0b05ae936a74816fd37a86174f6c27856873e6040a81d5",
+    "S11": "e9b2794fbfd2738a224a6dfd05e5d5642ac9dd04103ab3a6b589f110d02ab0e1",
+    "S12": "a4eea797d85bf4e2b1802c612b2979be617ded07df331dcdb55b74e9de2c6b3b",
+    "S13": "ca9b2db1ffcbc88ba5add6fe1be8e6028d59857fcc3ba716f41336a8f6640caf",
+    "S14": "bc63ba5e1fd5d7e1e73d50fb49dcd84e720f5cb4a719325ab0a155a2491abfa2",
+    "S15": "a403b8d5fdb813a5b327afd6fa0c5834550ddf16268688e5e45703e14f029eaf",
+    "S16": "ced8e4f608bbbefabb4b385d024aacce5f1b033df2f5c2cf0ccc6270c4dd814b",
+    "S17": "aaf2a8b8ecce63a3c6f14d28e52bb5af69d5166ac1924eb9637833bdaeea89b2",
+    "S18": "840dbf31f2637f22a9381a092035cd42173b97f69bbdf2ba279a841e50bd7545",
+    "S19": "d7f509be87b3613b25964f2741a3b92fd957b1d4a2fd6144d0d09c0405130f32",
+    "S20": "b3f45df820f89f2a3c9fb4bd3945933b11ac018ed39fc403f4edf3a72e9af325",
+    "S21": "b0ab054d0cd190e490ff13b182faf203165e3499a0c47a0df4511d39a17c3e9b",
+    "S22": "74df94807d25fd47f9f2d40612f8d562882207867bfb2d6a37868abf28cc0d56",
+    "S23": "1260f1bdc9220d3579c7c84334676a3fccdba49c04230cbe9e06db1784f37277",
+    "S24": "b329ba743077ad53cda5fe6217eb02ccf9aea200b1b4870748c9d4c8a201c3a4"
+  },
+  "scope": "Private development. No formal G3 credit, client witness, transfer or acceptance."
+}

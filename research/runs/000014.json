@@ -1,0 +1,18 @@
+{
+  "action": "evidence",
+  "begin": "b5934e7ed0beb3af4fbcee652de5868e27f546020bddb77337f158755ef794e6",
+  "checks": [
+    "C1",
+    "C2"
+  ],
+  "claim": "Classical and untrained neural queries shared the field and evaluator. Changing only offline labels flipped PASS to FAIL and preserved both correction traces.",
+  "command": "Core and numerical pytest commands in research/evidence/S03/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S03/check-01.md",
+  "hash": "b3f709db01782cf3cb0bec7e61a1d44da18b9dcab0afb2581bfdc136befc2291",
+  "previous": "b31bee04de2358e16bed7d78feda47780dd114d81eac20ba62b88ba5c84e9aec",
+  "result": "PASS",
+  "sha256": "234bc3feee695f0627d7ccf3ade4cf53a149d58bf4dbfc1834e2fd0e6634b4ef",
+  "task": "S03",
+  "time": "2026-12-14T13:33:55.507248+00:00"
+}

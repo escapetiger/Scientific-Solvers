@@ -1,0 +1,35 @@
+{
+  "action": "start",
+  "authority": null,
+  "budget": "Local CPU. Eight validation cases x four routes plus injected refusal, correction, fallback and exhaustion. Two independent executions max 300 s and 256 MiB each. Defined ID threshold from S17. Shifted prediction goes through strict numerical correction. No sealed labels.",
+  "by": "codex",
+  "inputs": [
+    "research/contracts/stage1-models.json",
+    "research/contracts/poisson-calibration.json",
+    "src/scientific_solvers/poisson_recovery.py",
+    "src/scientific_solvers/schwarz.py",
+    "src/scientific_solvers/p1.py",
+    "src/scientific_solvers/contracts.py",
+    "src/scientific_solvers/comparison.py",
+    "src/scientific_solvers/poisson_runtime.py",
+    "src/scientific_solvers/poisson.py",
+    "src/scientific_solvers/dataset.py",
+    "src/scientific_solvers/splits.py",
+    "src/scientific_solvers/hybrid.py",
+    "src/scientific_solvers/_spectral_torch.py",
+    "src/scientific_solvers/validation.py",
+    "pyproject.toml"
+  ],
+  "outputs": [
+    "src/scientific_solvers/strategy.py",
+    "src/scientific_solvers/coordinated_poisson.py",
+    "scripts/poisson_comparison.py",
+    "tests/test_coordinated_poisson.py",
+    "docs/development/hybrid-routes.md",
+    "research/contracts/poisson-routes.json"
+  ],
+  "previous": "dd13e1c5db846a76ac9e32bdab98e474a3d58952ea8ac26dee2bcb95b1a6a027",
+  "sha256": "abb89bf1393de3efdf179a5ae0504cf29872430a237e4a91abd7ecad250de837",
+  "task": "S20",
+  "time": "2026-12-14T15:06:30.384325+00:00"
+}

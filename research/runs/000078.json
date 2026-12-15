@@ -1,0 +1,19 @@
+{
+  "action": "evidence",
+  "begin": "fd80c0638b875c20b832c24229f92f644d9c5100106dc2f37c1ced75077604da",
+  "checks": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "claim": "Five illustrative cases verified. 768 scheduled groups and 3072 proposed outputs, no written or final release record.",
+  "command": "Run the draft schedule arithmetic and separation audit in research/evidence/S14/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S14/check-01.md",
+  "hash": "98c512e1bec65c8fca3d65e20015e8d25e877b4d2713319ec44324a77a077719",
+  "previous": "a446417696bd403967e7e7e5b9b9b8be0a8ebfd975ada984bd2e716fa8445355",
+  "result": "PASS",
+  "sha256": "81d7a8365082213fdcad0c22316358875a7e588efb12ab17f39cc691fd3f7a27",
+  "task": "S14",
+  "time": "2026-12-14T14:13:21.649607+00:00"
+}

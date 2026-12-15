@@ -338,12 +338,11 @@ def transport_case(p, n=64, steps=None, method="euler"):
         or abs(speed) * 0.25 / steps / h > 0.5
     ):
         raise ValueError("Invalid CFL/checkpoint alignment")
-    modes = [(1, 1.0), (2, p["beta"]), (3, p.get("gamma", 0.0))]
+    # The v1 condition shift adds an absolute third harmonic to the ID profile.
+    modes = [(1, p["A"]), (2, p["A"] * p["beta"]), (3, p.get("gamma", 0.0))]
     centers = (np.arange(n) + 0.5) * h
     components = [
-        p["A"]
-        * a
-        * np.sinc(m / n)
+        a * np.sinc(m / n)
         * np.exp(2j * np.pi * m * (centers / L - p["phase"]))
         for m, a in modes
     ]
@@ -386,16 +385,12 @@ def transport_case(p, n=64, steps=None, method="euler"):
         for points, weights in (q8, q12):
             x = centers[:, None] + h / 2 * points
             exact = sum(
-                p["A"]
-                * a
-                * np.sin(2 * np.pi * m * (x / L - speed * time / L - p["phase"]))
+                a * np.sin(2 * np.pi * m * (x / L - speed * time / L - p["phase"]))
                 for m, a in modes
             )
             error2 = h / 2 * float(np.sum((current[:, None] - exact) ** 2 * weights))
             norm2 = h / 2 * float(np.sum(exact**2 * weights))
-            assert (
-                abs(norm2 - L * p["A"] ** 2 * sum(a * a for _, a in modes) / 2) <= 1e-11
-            )
+            assert abs(norm2 - L * sum(a * a for _, a in modes) / 2) <= 1e-11
             measured.append(math.sqrt(error2 / norm2))
         assert abs(measured[0] - measured[1]) <= 1e-10
         semi = sum((z * np.exp(time * e)).imag for z, e in zip(components, eigenvalues))

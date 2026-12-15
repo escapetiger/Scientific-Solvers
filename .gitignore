@@ -1,4 +1,5 @@
 # Local environments and private configuration
+/Project_1_Scientific_Solvers.docx
 .venv/
 .env
 .env.*

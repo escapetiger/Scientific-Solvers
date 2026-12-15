@@ -1,0 +1,8 @@
+{
+  "action": "note",
+  "previous": "91578f1c4f6ff004b6d0ef2742ae897b4987cce8bca8b2fb9b1869a6008fafb9",
+  "reason": "Uncommitted main ed9c229 with prior planning edits. Updated t004_heat_refinement.py and published heat-v1.json. About 1.5 min with 9.4 s internal diagnostic timers. No final data. Next inspect S05. Evidence and self-review under research/evidence/S06/.",
+  "sha256": "7025cb00cf226e1856a285d7759386321e6eeffbca3cb31b1c811e26e4fee1be",
+  "task": "S06",
+  "time": "2026-12-14T13:39:04.528142+00:00"
+}

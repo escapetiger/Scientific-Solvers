@@ -1,0 +1,29 @@
+{
+  "action": "start",
+  "authority": null,
+  "budget": "2026-12-14 serial local CPU 300 s per check, 64 designated calibration cases then 32 validation cases, N32 P1 Poisson only. No final access. Freeze S11 winner. Preselect assembled residual for S18. For each diagnostic use rank 62 of 64 signed slacks (continuous relative error minus score), threshold 0.05 minus positive part of rank statistic. Missing or nonfinite, boundary above 1e-10 or negative threshold rejects. Compare descriptive Wilson intervals. No risk-based selection between methods.",
+  "by": "codex",
+  "inputs": [
+    "research/contracts/stage1-models.json",
+    "research/contracts/stage1-datasets.json",
+    "src/scientific_solvers/_spectral_torch.py",
+    "src/scientific_solvers/validation.py",
+    "src/scientific_solvers/splits.py",
+    "src/scientific_solvers/poisson_runtime.py",
+    "src/scientific_solvers/p1.py",
+    "src/scientific_solvers/dataset.py",
+    "src/scientific_solvers/contracts.py",
+    "docs/project/sampling-plan.md"
+  ],
+  "outputs": [
+    "src/scientific_solvers/poisson_indicators.py",
+    "scripts/poisson_diagnostics.py",
+    "tests/test_poisson_indicators.py",
+    "research/contracts/poisson-calibration.json",
+    "docs/reports/poisson-diagnostics.md"
+  ],
+  "previous": "fa6f81367fd36b75179dc375def0e2d3c5f8f92f695a6170f6f88bb697d033bc",
+  "sha256": "132e61a9b4bd68fc65097c9321359088187bb779f9ba35017fe90f801d453289",
+  "task": "S17",
+  "time": "2026-12-14T14:17:22.888480+00:00"
+}

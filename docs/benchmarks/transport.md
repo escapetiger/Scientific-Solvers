@@ -4,32 +4,14 @@
 - ID / revision: `transport-periodic-smooth` / 1
 - Shared rules: [assessment and evidence](README.md), [splits/manifest](dataset-protocol.md)
 
-## Owner approval and scope (2026-10-21)
-
-The owner explicitly approved this v1 specification for the documented bounded
-research and development scope: ACCEPT WITH EXPLICIT LIMITATIONS. Approval
-preserves the reviewed equations, parameter ranges, OOD rules, thresholds and
-split semantics; it does not authorize a full production dataset or training.
-Earlier proposal/pending-approval wording below records pre-acceptance history;
-this section governs the current v1 approval status.
-
-Heat's fixed-mesh extrapolated reference establishes temporal-discretization
-behavior, not the original continuous-reference temporal-dominance condition.
-That condition remains unverified. Access controls provide workflow-role
-isolation, not filesystem or hostile-process isolation. Population-wide label
-accuracy, full-pool generation cost, sealed final-reference storage, learned
-calibration, multi-rank MPI and GPU remain unverified or deferred. Remote CI
-remains NOT RUN. Existing numerical evidence is local serial real-float64 only.
+See the [shared approval and limitations](README.md) for scope.
 
 ## Continuous problem and reference
 
 This scalar one-dimensional equation is hyperbolic: disturbances propagate
 along characteristics at finite speed c. Periodicity permits an exact smooth
 reference and isolates propagation, phase error, numerical diffusion and
-conservation from inflow-boundary choices. It is appropriate for the first
-hyperbolic verification/data-plumbing benchmark, pending owner approval of 1D
-scope; it does not demonstrate multidimensional transport or complex boundary
-handling. Periodic interval-length changes preserve topology, not obstacles or
+conservation from inflow-boundary choices. This benchmark covers smooth one-dimensional transport. Periodic interval-length changes preserve topology, not obstacles or
 general geometry changes.
 
 On the periodic interval [0,1), solve u_t+c*u_x=0 for 0<=t<=T=0.25.
@@ -49,7 +31,7 @@ population changes magnitude, retaining both signs and the ID waveform;
 condition OOD changes the waveform; geometry OOD changes period length only.
 Never merge the three OOD results into one unnamed population.
 
-Proposed representation: uniform finite-volume cell averages plus edges,
+Representation: uniform finite-volume cell averages plus edges,
 interpreted as a piecewise constant candidate for continuous error integration.
 Analytic reference cell averages multiply each Fourier mode by sinc(m/N)
 (NumPy's normalized sinc); starting from center samples introduces a different
@@ -58,7 +40,7 @@ shifted reference, not just its cell averages. Record projected-average errors
 separately if useful. The existing 2D P1 Solution/evaluator does not represent
 this field; do not force it into fake triangles or change accepted contracts.
 
-## Proposed discretization and accuracy requirements
+## Discretization and accuracy requirements
 
 Initial numerical diagnostic: conservative first-order upwind finite volumes,
 forward Euler with 0<abs(c)*dt/h<=0.5, upstream direction matching sign(c).
@@ -69,7 +51,7 @@ This joint refinement does not separate spatial and temporal contributions.
 Before a production numerical baseline, also compare a semi-discrete Fourier
 amplification solution to exact continuous transport (space) and refine Euler
 time steps against that semi-discrete solution (time), both expecting order 1.
-Those independent studies are pending. Do not use upwind as ground-truth labels.
+Do not use upwind as ground-truth labels.
 
 Precisely, for wave number theta=2*pi*m/N the semi-discrete upwind eigenvalue
 is lambda_h=-(abs(c)/h)*(1-exp(-i*sign(c)*theta)). Compare its exp(T*lambda_h)
@@ -77,7 +59,7 @@ evolution, reconstructed as the declared piecewise constant field, to the
 continuous reference for spatial error. At fixed N, compare Euler's
 (1+dt*lambda_h)^M to exp(T*lambda_h) for time error, using discrete L2 over the
 same cells to avoid a reconstruction floor. Include both Fourier modes and
-both signs. These are proposed independent tests, not additional runs here.
+both signs.
 
 Integrate continuous L2 using 8-point Gauss-Legendre per cell and compare with
 12-point results, agreement <=1e-10 in relative error. Include h/2 when mapping
@@ -105,21 +87,7 @@ The initial-profile shift is the hyperbolic condition shift; periodic boundary
 type stays fixed. Inflow boundaries, discontinuous profiles, limiters, shocks
 and two-dimensional transport require separate specifications and tests.
 
-Actual feasibility used c=+/-1,A=1,beta=0.25,phi=0.125. Continuous L2 errors
-for positive speed were 0.0590905,0.0300531,0.0151587,0.00761306;
-rates 0.975411,0.987369,0.993596. Negative-speed errors agreed to roundoff.
-Mass drift <=3.166e-17; discrete L2 did not increase; 8/12-point quadrature
-differed by <=1.284e-16. Only final time was assessed in this diagnostic;
-full checkpoint and parameter/OOD coverage remain pending.
-
-All eight direction/grid cases took 0.013725 s in one local run. Work scales
-as O(N*ceil(abs(c)*T*N/0.5)); four N=512 float64 frames require 16,384
-value bytes. Analytic cell-average labels cost O(N*checkpoints). Propose no
-more than eight development trajectories at N<=512, T<=0.25 and <=10 s total
-for the next approved fixture experiment. These are ceilings, not permission
-for a production dataset or a speedup claim.
-
-## Minimal independent refinement matrix (initial design)
+## Independent refinement matrix
 
 Fix A=1,beta=0.25,phi=0.125,T=0.25,L=1 and test c=-1 and +1 separately.
 Spatial study: N=64/128/256/512, exact cell-average IC, evolve each Fourier
@@ -139,12 +107,8 @@ with temporal error. Keep full continuous-reference errors alongside it.
 
 For both studies verify mass drift <=1e-12, non-increasing numerical L2,
 finite data, periodic wrapping, and higher-quadrature agreement <=1e-10.
-There are 16 tiny sign/resolution combinations; propose a 5 s wall cap and no
-dataset writes for the next approved diagnostic. This current increment only
-defined the matrix; the following work package now executes it. Analytic fixture labels do not add transport
-solver/refinement evidence or verify the OOD transforms numerically.
 
-## Executed work package B: independent signed refinement
+## Recorded checks
 
 The 16 sign/resolution combinations above now pass at all three positive
 checkpoints. Final-time continuous spatial errors for either sign on

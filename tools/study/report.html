@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Reliability and cost in hybrid PDE solvers · Scientific Solvers</title>
+<style>
+@page {size:A4; margin:0}
+:root {--ink:#172e42; --sea:#006f62; --slate:#486176; --line:#d2dfdf; --ice:#f1f7f6}
+* {box-sizing:border-box}
+body {margin:0; color:var(--ink); background:#e2ebef; font:10.15pt/1.405 "Ubuntu","DejaVu Sans",sans-serif; text-rendering:optimizeLegibility; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+.sheet {margin:6mm auto; width:210mm; height:296.65mm; padding:11mm 16mm 10.2mm; background:white; display:flex; flex-direction:column; box-shadow:0 2mm 7mm #03242b17; break-after:page}
+.sheet:last-child {break-after:auto}
+header,footer {font:8.2pt/1.05 "Ubuntu","DejaVu Sans",sans-serif; flex:none; display:flex; align-items:center; justify-content:space-between; color:var(--slate)}
+header {padding-bottom:3.2mm; border-bottom:.4mm solid var(--sea); letter-spacing:.13em; margin-bottom:5.15mm}
+header strong {color:var(--sea); font-weight:700}
+footer {padding-top:2.9mm; border-top:.3mm solid var(--line); margin-top:auto}
+footer strong {font-variant-numeric:tabular-nums; letter-spacing:.06em; color:var(--sea)}
+main {flex:none; padding-bottom:2.8mm; display:flow-root}
+p,li {margin:0 0 2.45mm}
+main>:last-child {margin-bottom:0}
+h1,h2,h3 {text-wrap:balance; margin:0; color:var(--ink); line-height:1.13}
+h1 {font-size:31pt; font-weight:500; margin:6mm 0 4mm; max-width:164mm; letter-spacing:-.03em}
+h2 {font-size:20pt; letter-spacing:-.018em; margin:0 0 4mm}
+h3 {font-size:12.4pt; color:var(--sea); font-weight:500; margin:4mm 0 1.7mm}
+strong {font-weight:500}
+table {border-collapse:collapse; margin:3mm 0 3.3mm; width:100%; font-size:9pt; font-variant-numeric:tabular-nums; line-height:1.18}
+th,td {padding:1.15mm 1.5mm; text-align:left; border-bottom:.2mm solid var(--line); vertical-align:middle}
+th {background:var(--ink); color:#fff; font-weight:500}
+tr:nth-child(even) td {background:var(--ice)}
+td:first-child {color:var(--slate); font-weight:500}
+code {font: .92em "Ubuntu Mono","DejaVu Sans Mono",monospace; color:#155f65; overflow-wrap:anywhere}
+img {display:block; width:100%; margin:0 auto}
+ul {padding-left:4mm; margin:0}
+li {margin-bottom:.8mm}
+.page-0 {font-size:10.85pt}
+.page-0 h1+p {color:var(--sea); font-size:11.5pt; margin:0 0 6mm}
+.page-0 h1+p+p {font-size:12.25pt}
+blockquote {margin:5mm 0; padding:4mm 5mm; background:#e7f5f0; border-left:1.2mm solid var(--sea); font-size:12pt; color:#123f47}
+blockquote p {margin:0}
+.page-0 th,.page-0 td {padding-top:2.35mm; padding-bottom:2.35mm}
+.page-0 p:last-child {font-size:9pt; color:var(--slate); margin-top:5mm}
+.page-0 blockquote p:last-child {font-size:inherit; color:inherit; margin:0}
+.page-1 table {font-size:8.7pt}
+.page-2,.page-3,.page-4 {font-size:9.9pt}
+:is(.page-5,.page-6,.page-7) table:first-of-type {font-size:8.95pt}
+:is(.page-5,.page-6,.page-7) table:first-of-type tr:nth-child(4n) td {background:#dff2eb; color:#114d45; font-weight:500; border-bottom:.32mm solid #94b9b6}
+:is(.page-5,.page-6,.page-7) td {padding-top:1.24mm; padding-bottom:1.24mm}
+:is(.page-8,.page-9,.page-10,.page-13) {font-size:9.65pt; line-height:1.33}
+.page-8 img {width:98%}
+.page-8 h2,.page-8 p:has(img) {margin-bottom:1.3mm}
+.page-8 p:not(:has(img)) {margin-left:6mm; margin-right:6mm}
+:is(.page-9,.page-10,.page-13) table {margin:2.65mm 0; font-size:8.8pt}
+:is(.page-9,.page-10,.page-13) th,:is(.page-9,.page-10,.page-13) td {padding-top:.95mm; padding-bottom:.95mm}
+.page-11 table {font-size:8.65pt}
+.page-11 th,.page-11 td {padding-left:1.2mm; padding-right:1.2mm}
+.page-12 table {font-size:8.6pt}
+.page-12 :is(th,td) {padding:1.12mm 1.23mm}
+:is(.page-11,.page-12,.page-15) {font-size:9.85pt; line-height:1.36}
+.page-13 img {width:92%}
+.page-14 {font-size:10.8pt}
+.page-15 table {font-size:9pt}
+.page-15 code {font-size:9.3pt}
+.page-15 ul {margin-bottom:2.4mm}
+.page-15 li {font-size:9pt}
+.page-15 main>p:last-child {border-left:1mm solid var(--sea); background:var(--ice); padding:2.2mm 3mm}
+@media print {
+  html,body {background:white}
+  .sheet {margin:0; box-shadow:none}
+}
+</style>
+</head>
+<body>
+{{PAGES}}
+</body>
+</html>

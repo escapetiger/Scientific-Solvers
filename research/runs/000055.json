@@ -1,0 +1,20 @@
+{
+  "action": "start",
+  "authority": null,
+  "budget": "3 developer days maximum. Synthetic local fixtures and regression tests, no scientific benchmark runs, 180 seconds per suite.",
+  "by": "codex",
+  "inputs": [
+    "src/scientific_solvers/contracts.py",
+    "docs/context/experiments-and-evidence.md",
+    "pyproject.toml"
+  ],
+  "outputs": [
+    "src/scientific_solvers/comparison.py",
+    "tests/test_comparison.py",
+    "docs/development/paired-comparisons.md"
+  ],
+  "previous": "7194b9cdc55b2ac2f186d80b752e395fa8ea9edab02e9cbf5eb47dfb8d1590ed",
+  "sha256": "a4f7aac76be9ac3a8c8ce3a76bd453b43dd1f770b4b49bf1e16ece3fac8d39c7",
+  "task": "S12",
+  "time": "2026-12-14T13:47:37.341368+00:00"
+}

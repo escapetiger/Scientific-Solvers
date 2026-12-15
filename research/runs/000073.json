@@ -1,0 +1,19 @@
+{
+  "action": "evidence",
+  "begin": "2792bed4b2830f263e3ce5db40960909e7ea3ebd6fa25f9172f21e443761e155",
+  "checks": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "claim": "Verified 192 paired nominal attempts, one missed target and a separate forced correction. Offline replay exact and altered file denied.",
+  "command": "Replay the offline audit and regressions in research/evidence/S13/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S13/check-01.md",
+  "hash": "0bfee3b4a50d88cde718e18bd33ea21c708462566965562478972efaa63b726c",
+  "previous": "b9a5daed048add627874bd8a129d1a896743257f2220ba25dad363c722bc0de7",
+  "result": "PASS",
+  "sha256": "b1fe74862a61970b190d313b85452606663c33830f004d1fb6c2d07d367528bc",
+  "task": "S13",
+  "time": "2026-12-14T14:11:59.762654+00:00"
+}

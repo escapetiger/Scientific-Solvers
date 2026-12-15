@@ -1,0 +1,55 @@
+{
+  "family": "poisson",
+  "protocol": "t004-pilot-v1",
+  "revision": 1,
+  "scope": "bounded development only",
+  "producer": "scripts/t004_reference_solvers.py:poisson_case",
+  "sha256": {
+    "scripts/t004_reference_solvers.py": "81c1c18f62d05161bbc9e5c0b281c773b1071ab7611a6e1c6c0f67aa65b83f50",
+    "docs/benchmarks/poisson.md": "2560248812bd97e325c506c8a367cad14824691352292b2cc61d0f713ee468fe",
+    "docs/benchmarks/README.md": "877bfef2175714503ebb7232aaa943607135890e1dde4e2e6293d1926377f1e9",
+    "docs/benchmarks/dataset-protocol.md": "d850225fa357ee12aac53ab3b7047bde82f5ed2b19b3a2003b0db9f9da8b47c7"
+  },
+  "representation": "P1-triangles",
+  "dtype": "float64",
+  "coordinates": "physical",
+  "times": [],
+  "norm": "continuous physical spatial L2",
+  "reference_norm_floor": 1e-12,
+  "admission": "steady relative error",
+  "id_limit": 0.005,
+  "ood_limit": 0.01,
+  "require": "finite valid field, successful execution and verified reference criteria",
+  "on_failure": "retain attempt, no label",
+  "problem": "poisson-two-mode",
+  "method": "P1, serial real PETSc CG/Jacobi",
+  "analytic_reference": "two forced sine modes divided by conductivity with constant Dirichlet lift",
+  "parameters": [
+    "A",
+    "beta",
+    "kappa",
+    "L",
+    "b"
+  ],
+  "spatial_refinement": [
+    8,
+    16,
+    32,
+    64
+  ],
+  "rate_band": [
+    1.7,
+    2.3
+  ],
+  "quadrature_degrees": [
+    8,
+    12
+  ],
+  "boundary_tolerance": 1e-10,
+  "ksp": {
+    "rtol": 1e-12,
+    "atol": 1e-14,
+    "max_iterations": 1000,
+    "reason": "positive"
+  }
+}

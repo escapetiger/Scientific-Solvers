@@ -1,0 +1,17 @@
+{
+  "action": "evidence",
+  "begin": "791ca196b4b3c5eede9f842727dbbdb5b65d2e86805f26ac9352469e26d41141",
+  "checks": [
+    "C1"
+  ],
+  "claim": "Signed face balances, exact averages, independent space and time rates, mass, periodic direction and CFL rejection passed for the declared short windows.",
+  "command": "Signed transport and flux verification in research/evidence/S07/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S07/check-01.md",
+  "hash": "2a175871593d3d4dd3e2c8de8affcf10478d08ec8767c55d01c06c340a35065f",
+  "previous": "e78f680e7137e2e22cd4889be55e698b13fc284fe0d1c37e1d9b38be2c9e6def",
+  "result": "PASS",
+  "sha256": "c05fde416a6ccf1915c383598efce8323df940e68c04ee2953424cbb73c2fca5",
+  "task": "S07",
+  "time": "2026-12-14T13:41:07.889318+00:00"
+}

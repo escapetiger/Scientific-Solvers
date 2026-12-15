@@ -1,0 +1,39 @@
+{
+  "action": "start",
+  "authority": null,
+  "budget": "Local, real float64 CPU, one thread. 64 independent calibration trajectories before eight paired validation trajectories, controls, shifts and stress checks. At most three preparations or replays per stage at 300 s and 256 MiB outputs each. N32, 64 steps. Rank-62 calibration of excess error over maximum cumulative defect or absolute amplitude adjustment. One correction and one fallback suffix per trajectory. No final inputs or labels.",
+  "by": "codex",
+  "inputs": [
+    "research/contracts/stage1-models.json",
+    "src/scientific_solvers/strategy.py",
+    "src/scientific_solvers/poisson.py",
+    "src/scientific_solvers/poisson_runtime.py",
+    "src/scientific_solvers/schwarz.py",
+    "src/scientific_solvers/p1.py",
+    "src/scientific_solvers/contracts.py",
+    "src/scientific_solvers/comparison.py",
+    "src/scientific_solvers/transient_partition.py",
+    "src/scientific_solvers/dataset.py",
+    "src/scientific_solvers/splits.py",
+    "src/scientific_solvers/_spectral_torch.py",
+    "src/scientific_solvers/validation.py",
+    "docs/development/hybrid-routes.md",
+    "docs/project/test-schedule-v2.md",
+    "pyproject.toml"
+  ],
+  "outputs": [
+    "src/scientific_solvers/trajectory.py",
+    "src/scientific_solvers/_heat_fem.py",
+    "src/scientific_solvers/coordinated_heat.py",
+    "scripts/heat_comparison.py",
+    "tests/test_trajectory.py",
+    "tests/test_coordinated_heat.py",
+    "docs/development/heat-routes.md",
+    "research/contracts/heat-calibration.json",
+    "research/contracts/heat-routes.json"
+  ],
+  "previous": "9f744365126220c27c4d4f9cd4dacc3a5cc03801d9645c6f676193dae5bb1bdd",
+  "sha256": "f2499cc7d959eb37aebfec81108c87d10bd4013b25f897371935ccdf7d0647ef",
+  "task": "S21",
+  "time": "2026-12-14T15:15:45.643848+00:00"
+}

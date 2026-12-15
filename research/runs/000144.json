@@ -1,0 +1,8 @@
+{
+  "action": "note",
+  "previous": "42201ad11920de9f4d43ee9122a00386bdb59abdfb1abfd3077c494a71cd2aea",
+  "reason": "Uncommitted main ed9c229. G2 verified 24/24. Private technical work for S25 through S32 completed on a separate development allocation. See docs/delivery/restoration.md, docs/reports/final-research.pdf and research/rehearsal/README.md. Recheck with PYTHONPATH=tools python -S -B scripts/check_restored_study.py --local. All 3072 primary assignments returned. Keep the two ablation interruptions, eight missing timings and 156 neural misses. Both numerical replays matched 6154 fields. All ten regenerated tables and five plots matched. The remaining 31 formal plan days cannot be scheduled before release. S25 is blocked by missing bilateral written test conditions and separate final access authority. When supplied, compare the signed version against docs/project/test-schedule-v2.md and review roles, target and budget before starting a new freeze. Keep the 768 official fields sealed. No formal G3 credit, client witness, transfer or acceptance.",
+  "sha256": "a801692565d5c72d3ebe372aae1398b64b7ca1dc922b776d627d54135ea7bcf2",
+  "task": "S25",
+  "time": "2026-12-14T22:14:36.420488+00:00"
+}

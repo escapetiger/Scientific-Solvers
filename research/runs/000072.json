@@ -1,0 +1,33 @@
+{
+  "action": "start",
+  "authority": null,
+  "budget": "2026-12-14 private serial CPU. Three paired 32-case validation populations, one attempt per method and case, separate first Poisson forced rejection and at most 256 correction iterations. N32 rectangles, 64 heat steps, 512 transport cells. ID threshold 0.05, Wilson 95 percent descriptive. Limit 600 s per run and 512 MiB total retained. No test cases.",
+  "by": "codex",
+  "inputs": [
+    "research/contracts/stage1-datasets.json",
+    "research/contracts/stage1-models.json",
+    "src/scientific_solvers/comparison.py",
+    "src/scientific_solvers/poisson_runtime.py",
+    "src/scientific_solvers/transient_partition.py",
+    "src/scientific_solvers/assessment.py",
+    "src/scientific_solvers/p1.py",
+    "src/scientific_solvers/_spectral_torch.py",
+    "src/scientific_solvers/splits.py",
+    "src/scientific_solvers/dataset.py",
+    "src/scientific_solvers/poisson.py",
+    "docs/development/paired-comparisons.md",
+    "pyproject.toml"
+  ],
+  "outputs": [
+    "scripts/stage1_compare.py",
+    "scripts/stage1_execute.py",
+    "src/scientific_solvers/validation.py",
+    "tests/test_validation.py",
+    "docs/reports/stage1-comparison.md",
+    "research/contracts/validation-results.json"
+  ],
+  "previous": "eaaa0df3ebc2aa63311a4b7ac4d7a36cd98acbecde07699770815c236bfbc9eb",
+  "sha256": "b9a5daed048add627874bd8a129d1a896743257f2220ba25dad363c722bc0de7",
+  "task": "S13",
+  "time": "2026-12-14T14:07:19.488253+00:00"
+}

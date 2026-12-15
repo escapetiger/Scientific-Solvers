@@ -1,0 +1,18 @@
+{
+  "action": "evidence",
+  "begin": "055897ce2be04782595212d0bb7d3ec1caeebc281d61b1440b0550e830dac6e1",
+  "checks": [
+    "C1",
+    "C2"
+  ],
+  "claim": "35 bounded runs, five refinement sequences and a repeated field checked. Forced nonconvergence and successful but inaccurate fields were separately rejected.",
+  "command": "Poisson requalification and repeatability commands in research/evidence/S05/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S05/check-01.md",
+  "hash": "7b337e60598c49bb15fec2d0fc8a3822458889e77de03f6d5f02180c457f8cf0",
+  "previous": "9d7b6b086a580e99b749ba4e7fa2b8efaf5c0aa628f58865cdea858b9d671643",
+  "result": "PASS",
+  "sha256": "444b9190c6d1034f0e1d15bca2e37219146f25d61b692b3139ef2843e635bcff",
+  "task": "S05",
+  "time": "2026-12-14T13:39:41.660869+00:00"
+}

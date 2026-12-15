@@ -1,0 +1,175 @@
+{
+  "protocol": "stage1-design-v1",
+  "version": 1,
+  "scope": "private Stage 1 reference data, no final evaluation",
+  "files": 2911,
+  "bytes": 280693000,
+  "tree_sha256": "83396a14541ed6b73c975679ce787b2cc28a65d78b6a4265fc37f6a356a071ae",
+  "complete_sha256": "416deba9c5d93471fde9bb175d50e089dc3bf420a30de34ae0cf920ebec2d6ac",
+  "sources_sha256": "6dd5c82f6d454b3cb48e5c5ba9e157295207652fcc4ac45865e7ed6aecd18aab",
+  "references": {
+    "poisson": "74e105e5d5a34a72799290f2434a4ed85698a2c7927eecc3e8be14fd5f84c6ae",
+    "heat": "3bcda64b8a6142357d440cb6ac3cea87c1ec9e3a39b91a46b2e0a66e97246850",
+    "transport": "a026f2b21e4e20e183ffe2cb00c05117d874c806cdb9f5a6a91f1a98004bb69f"
+  },
+  "producer": {
+    "heat": "heat-p1-n32-be128-retry512-v1",
+    "poisson": "poisson-p1-n64-v1",
+    "transport": "transport-analytic-translated-p0-n512-v2"
+  },
+  "qualification": {
+    "id": 0.005,
+    "ood": 0.01,
+    "metric": "continuous relative L2, maximum over positive transient times",
+    "floor": 1e-12
+  },
+  "families": {
+    "heat": {
+      "groups_sha256": "a24b12fc36c72d65dcd2cc95b489bfbe31e085f9b7d337bd3ae01d1f86adc244",
+      "queries_sha256": "df98dd6c07293acc0833d39d282ed2b8b8f7b2f70f1543d7aa223a1561747e03",
+      "roles": {
+        "calibration": {
+          "counts": {
+            "QUALIFIED": 64
+          },
+          "index_sha256": "5c3e61c6f4b3497c478a97ff1fad17698b57494107ee1b81de496276dd5a4bad"
+        },
+        "final_id": {
+          "counts": {
+            "QUALIFIED": 64
+          },
+          "index_sha256": "0736917e84e73046f1fecdeb3efe6b3162d6410f68a8928b79995ab5bc8d9cae"
+        },
+        "final_ood_condition": {
+          "counts": {
+            "QUALIFIED": 64
+          },
+          "index_sha256": "d92e31872a46b93eadf297f508e9f63b3d10df52610be493286f2c512231e5af"
+        },
+        "final_ood_geometry": {
+          "counts": {
+            "QUALIFIED": 64
+          },
+          "index_sha256": "83bd5f2f81ce3fcfec38c7e7d9a295c8daf45561f429f842d766254a7145899a"
+        },
+        "final_ood_parameter": {
+          "counts": {
+            "QUALIFIED": 64
+          },
+          "index_sha256": "6fb7e4da283c262f34b14997e3d140dc83c20bb3e9bcb7db3c72d4a4c9314ffc"
+        },
+        "train": {
+          "counts": {
+            "QUALIFIED": 128
+          },
+          "index_sha256": "0288ec9cccd28db96f4f76aee22dde2b49889681dd310ad9aa1afbdde5f0315e",
+          "normalization_sha256": "5db036253ebc742dc522298fabef47d2c5445a52dd5b3a00a2dd365281d4c2fb"
+        },
+        "validation": {
+          "counts": {
+            "QUALIFIED": 32
+          },
+          "index_sha256": "ab21fed11ef0f94836609a87300bc9cdc7192947031822395d3acf654c961846"
+        }
+      }
+    },
+    "poisson": {
+      "groups_sha256": "a2abf14a53a02f0ac3328188f21c0acc314c1dc631e630ba255d270fb611fcdb",
+      "queries_sha256": "b2310ce74d876d95e35ad89bc5167af60e70a27fa31e7acd34d432c0fe864e35",
+      "roles": {
+        "calibration": {
+          "counts": {
+            "QUALIFIED": 64
+          },
+          "index_sha256": "ccabb260722fd87ab4c3c1db39bfaf4b1f23376fe1d474be5295cc272c3354e9"
+        },
+        "final_id": {
+          "counts": {
+            "QUALIFIED": 64
+          },
+          "index_sha256": "3860c5b3e1c74d44f307eeb2c0afe535d0dfe28b80c35991e5c100b9f238e84b"
+        },
+        "final_ood_condition": {
+          "counts": {
+            "QUALIFIED": 64
+          },
+          "index_sha256": "635bcfd0d31d2b956e8f9fda39d2002c92dad5261f8bf820fa1a7a5b9a7bc03d"
+        },
+        "final_ood_geometry": {
+          "counts": {
+            "QUALIFIED": 64
+          },
+          "index_sha256": "0e678d42d679b15218b65965a60aaa01433d83cceda715c808f5791e7534d526"
+        },
+        "final_ood_parameter": {
+          "counts": {
+            "QUALIFIED": 64
+          },
+          "index_sha256": "d35723381a855670a9dc6b1aaabbe9e70ab93ecb16b0c94aa3336203cb34d280"
+        },
+        "train": {
+          "counts": {
+            "QUALIFIED": 128
+          },
+          "index_sha256": "3b8d5a9ad5702855e490db836359b2d8e135f6860a6ffa9025290300d1f15ab9",
+          "normalization_sha256": "fa3472f454f2419923458c7e870d718f28d9cd1254fbf3066a078fd19e9bb218"
+        },
+        "validation": {
+          "counts": {
+            "QUALIFIED": 32
+          },
+          "index_sha256": "9da4aa4cd2ac15c0945e9f341bcb3036541e4b48f95a0bad469f2036864f6870"
+        }
+      }
+    },
+    "transport": {
+      "groups_sha256": "e52c75e8c3cb147cf12351019664dd78e73a3023ee86b54af12349ee1efbe0f1",
+      "queries_sha256": "0250abb367d139a272594b984493c9ab394348a711f3001d6a75d94f63710a1f",
+      "roles": {
+        "calibration": {
+          "counts": {
+            "QUALIFIED": 64
+          },
+          "index_sha256": "a866fe9fa19e7470d0339a1ef906b8aa011ec21675a32e2589794597155653a7"
+        },
+        "final_id": {
+          "counts": {
+            "QUALIFIED": 64
+          },
+          "index_sha256": "d09c816227d90943a825378492e8b1d835d75242c0d971afeda420c46d3bdb95"
+        },
+        "final_ood_condition": {
+          "counts": {
+            "QUALIFIED": 64
+          },
+          "index_sha256": "2f7c7607039a5a2a214d45abfd4b08d604bba53122872eb3f250c2e713dbf2c5"
+        },
+        "final_ood_geometry": {
+          "counts": {
+            "QUALIFIED": 64
+          },
+          "index_sha256": "0bf9d4ec1843d9edf9d78b2db3b1eac746a425d39ddde709a27f060e5eb81a3f"
+        },
+        "final_ood_parameter": {
+          "counts": {
+            "QUALIFIED": 64
+          },
+          "index_sha256": "6895721d273a49a24aa06ade2dadfcdb154ba9031ba69ac795a83a9e72f9532c"
+        },
+        "train": {
+          "counts": {
+            "QUALIFIED": 128
+          },
+          "index_sha256": "c868cd5dbab2d970518736d61ac1547266663e40128a7bf4cabddbcdf8d212e3",
+          "normalization_sha256": "61d18d111a9fa8ca293e2e5e10ee317ddd2127b8639d9756111e34e6774eabbf"
+        },
+        "validation": {
+          "counts": {
+            "QUALIFIED": 32
+          },
+          "index_sha256": "3dbb19952d8b44affd2851ff5635a9dab84c1d82d42253a9f284a3801095554b"
+        }
+      }
+    }
+  }
+}

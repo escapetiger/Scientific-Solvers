@@ -1,0 +1,17 @@
+{
+  "action": "evidence",
+  "begin": "0f13c33dad042f8941aa190b0197bc56acac42cebc25b6dbe060497868f8f821",
+  "checks": [
+    "C1"
+  ],
+  "claim": "Verified 64 independent calibration trajectories, two signed sets of four validation cases, partition equivalence and exact restarts under eight interventions.",
+  "command": "Run both phases and the signed raw-record verification in research/evidence/S22/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S22/check-01.md",
+  "hash": "12bbb015f73751d31e27835f59c0129e857da05edcd2afc5d8febc523739535e",
+  "previous": "c271f98478a93dd671fc3475dc873772dfee2397d2cb5b97460e0df05373e423",
+  "result": "PASS",
+  "sha256": "c0cafb2e9b059c63247ebe9328a90034b15f6c6f1e1b3dbd775d96f4cb3fdb9e",
+  "task": "S22",
+  "time": "2026-12-14T15:29:12.068694+00:00"
+}

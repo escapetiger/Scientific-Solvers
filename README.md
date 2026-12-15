@@ -1,96 +1,55 @@
-# Scientific-Solvers
-A scientific computing toolbox integrating classical numerical PDE solvers, neural operators, and hybrid solving.
+# Scientific Solvers
 
-The `scientific_solvers` core has no mandatory runtime dependencies. An optional
-FEniCSx adapter now solves and verifies a manufactured unit-square Poisson
-problem with P1 triangles. Optional DeepONet, calibrated residual-based hybrid control and fixed-partition
-Schwarz experiments are now implemented. These bounded pilots do not establish
-a general PDE solver framework.
+A Python research toolbox for studying accuracy, latency and reliability in classical, neural and hybrid PDE solving.
 
-Development uses the existing `scientific-solvers` Conda environment with Python
-3.14.8. Package metadata currently permits the 3.14 series only; other Python
-versions have not been verified. Do not recreate or upgrade the native scientific
-environment to run these checks.
+[Toolbox guide](docs/development/toolbox.md) · [Research report](docs/reports/final-research.md) · [PDF](docs/reports/final-research.pdf) · [Offline comparison](docs/reports/study-explorer.html) · [Reproduction](docs/reports/reproduction.md)
+
+## Solve a problem
+
+The [three benchmarks](docs/benchmarks/README.md) cover elliptic Poisson, parabolic heat and periodic linear transport. Each offers a classical solver, a trained spectral operator, a global numerical correction and a reliability-driven hybrid. The hybrid records acceptance, local work, correction and fallback. Assess final accuracy offline.
+
+Use the existing serial CPU environment. The transport example uses NumPy. Poisson and heat use real double precision DOLFINx and PETSc. The learned routes require PyTorch and the matching private checkpoints.
 
 ```sh
 conda activate scientific-solvers
-ruff format --check .
-ruff check .
-python -m mypy
-python -m pytest
-python scripts/check_context.py
+export PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -B examples/solve.py transport classical
+python -B examples/solve.py poisson classical
+python -B examples/solve.py heat classical
+for family in poisson heat transport; do
+    python -B examples/solve.py "$family" hybrid --weights ".local/s11-$family-01/selected.pt"
+done
 ```
 
-Tests use the source tree by default. The import smoke test launches a fresh
-isolated interpreter without site packages and checks that optional scientific
-frameworks are not imported. Ruff covers the package, tests, example and package
-configuration; the existing standalone utilities are outside that scope.
+See the [Python interface and field conventions](docs/development/toolbox.md), [training and selection](docs/reports/interim-1.md) and [hybrid algorithms](docs/reports/interim-2.md). The [local replay guide](docs/delivery/local-replay.md) covers the six-part private kit and the interactive field viewer at `.local/study-main-01/fields/index.html`. Use a browser to open each offline HTML file.
 
-With the existing DOLFINx 0.11.0, real-float64 PETSc and one MPI rank, run:
+## What the study found
+
+The [paired study](research/rehearsal/README.md) used 768 independent development groups across three equations and four populations per equation. The proposed relative error limits were 5% in distribution and 10% for each separate shift.
+
+| Route | Cases meeting the limit | Populations with all 64 cases meeting the limit |
+|---|---:|---:|
+| Classical | 768/768 | 12/12 |
+| Neural | 612/768 | 7/12 |
+| Global correction | 768/768 | 12/12 |
+| Full hybrid | 768/768 | 12/12 |
+
+The hybrid accepted 189 queries directly and corrected 579. In-distribution heat was the only population with a lower paired median warm latency than classical. Its estimated cost crossover was 43,754 queries in one retained process on this host. See the [per-population results](research/rehearsal/results/quality.csv), [paired contrasts](research/rehearsal/results/effects.csv) and [lifecycle costs](research/rehearsal/results/cost.csv) for the limits of these findings.
+
+Two additional mechanism tests were interrupted. Their missing outcomes remain in the denominators and the two incomplete cost projections are withheld. All 36 forced events are [reported separately](research/rehearsal/results/stress.csv). The [proposed test conditions](docs/project/test-schedule-v2.md) remain unsigned and official labels remain sealed.
+
+## Development and verification
+
+Use Python 3.14 and the existing [scientific environment](docs/development/environment.md). The core has no mandatory runtime dependencies. The [development OS](docs/OS.md) and [evidence review](docs/delivery/development-review.md) run with the standard library.
 
 ```sh
-PYTHONPATH=src python examples/poisson.py
-python -m pytest -m 'integration and numerical' tests/test_poisson_fenicsx.py -s
+tools/ss-os validate
+tools/ss-os cover G2
+PYTHONPATH=tools python -S -B -m study.review
+python -m pytest -q -p no:cacheprovider
+python -m pytest -q -p no:cacheprovider -m 'integration and numerical'
 ```
 
-The example checks continuous-reference relative L2 errors on grids 8/16/32/64,
-requiring decreasing errors and the last two rates in [1.7, 2.3] for expected
-order 2. Default core tests exclude these backend-required tests; a missing
-backend fails the dedicated numerical command. No multi-rank MPI/GPU support is claimed.
+Use [current status](docs/STATUS.md), [the plan](docs/project/roadmap.md) and [task cards](docs/tasks/solo-work.md) for scope. In the Git checkout run `git status --short`, `tools/ss-os next` and `tools/ss-os context build S25` for the formal handoff. Follow the [workflow](docs/development/workflow.md) for evidence, recovery and review. Local engineering evidence and [external delivery](docs/delivery/review.md) have separate records.
 
-T003 adds reference-free candidate generation, offline continuous P1 assessment,
-a labelled deterministic polynomial stub, and strict versioned run manifests.
-For the two-producer demonstration, choose an unused output directory:
-
-```sh
-PYTHONPATH=src python examples/poisson_records.py --output-dir .local/t003/records-01
-```
-
-The run compares both candidates against an explicitly supplied offline
-reference; successful execution and acceptable accuracy remain separate.
-Existing output paths are refused. Manifest writes prevent overwrite but do not
-guarantee crash-atomic publication. T003 is locally accepted. Later bounded neural/hybrid evidence is described below;
-no multi-rank or remote CI capability is implied.
-
-Hatchling builds the package; pytest, Ruff and mypy are the `dev` extra. The CPU
-GitHub Actions workflow installs the package with that extra and tests the
-installed wheel. Local checks passed on Python 3.14.8; remote CI has not run.
-Build and isolated-install commands, effects and prerequisites are in the
-[command registry](docs/COMMANDS.md). See the [context map](docs/README.md),
-[current state](docs/STATUS.md) and [T001 evidence](docs/tasks/T001-engineering-skeleton.md).
-
-
-## Bounded neural and hybrid research
-
-The CPU-float64 DeepONet preserves independent PyTorch/FEniCSx boundaries and
-explicit forcing preprocessing/checkpoint versions. Raw forcing is still the
-default; conductivity scaling is opt-in and restored from checkpoint metadata.
-The selected continuation misses the 5% development target (6.2319% mean on four
-validation groups). It must not be advertised as a generalization certificate.
-
-`PoissonSystem` lazily assembles the parameterized native FEM system and supplies
-algebraic-residual/boundary evidence, bounded CG correction and full fallback.
-`run_hybrid` accepts callbacks and a separately calibrated criterion; runtime
-PASS is distinct from reference-error validation. `solve_schwarz` uses two fixed
-overlapping strips of the same conforming FEM system. Classical heat/transport
-partition extensions are tested; no trained transient neural model is provided.
-
-With the retained private checkpoint and its JSON sidecar, run the example in a
-new output directory. The supplied criterion contains the frozen policy settings
-for this model and mesh. It contains no calibration observations.
-
-```sh
-PYTHONPATH=src python examples/hybrid_poisson.py --checkpoint .local/t005-autonomous-01/selected.pt --criterion examples/poisson_criterion.json --output .local/hybrid-NEW
-```
-
-The example reads no reference labels and writes explicit status/trace/cost data.
-Calibration gives no universal error bound. The frozen seven-instance comparison
-found reliable bounded hybrid outputs but higher cost than classical solving.
-See [the research report](docs/reports/t005-t008-research.md),
-[execution plan](docs/tasks/execution-plan.md) and [commands](docs/COMMANDS.md).
-An explicit CUDA float64 neural inference adapter was verified on one RTX 3060
-Laptop GPU, including transfers and detached CPU P1 export. Same-host serial Linux
-x86_64 CPU reconstruction and replay passed. CUDA training, GPU FEM, other
-platforms, multi-rank MPI and remote CI remain unverified. The December review
-accepted the reproducible Poisson baseline with its missed development target
-and withheld external delivery. See the [acceptance record](docs/reports/2026-12-08-acceptance.md).
+The [command registry](docs/COMMANDS.md) also covers the four-grid Poisson refinement example, two-producer records and earlier DeepONet pilot. See [pilot limitations](docs/reports/pilot-baseline.md) for its narrower scope.

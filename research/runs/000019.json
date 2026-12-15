@@ -1,0 +1,18 @@
+{
+  "action": "evidence",
+  "begin": "c7c8c25e66d440fb5bfe41bc3cb5b313e88564af6040b4d580dfad8731af12d3",
+  "checks": [
+    "C1",
+    "C2"
+  ],
+  "claim": "Local components and host libraries inventoried. Two fresh interpreters verified optional isolation and explicit missing FEM failure. Recheck S03 separately after changing test_import.py.",
+  "command": "Runtime inventory, import isolation and missing backend checks in research/evidence/S04/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S04/check-01.md",
+  "hash": "1f628d746b476448ff2b828df15d8461df4930bb9436e7ee68c5d827d2ef52ac",
+  "previous": "11cd542aa20229c406325f30b6b1690e9bcbaf5bb631322c13c0bc0ddc4cdf9e",
+  "result": "PASS",
+  "sha256": "5b28f3b4d65947c99c50651314f7d352d985e5c0967a5dadf0278048326a9b6c",
+  "task": "S04",
+  "time": "2026-12-14T13:36:22.953401+00:00"
+}

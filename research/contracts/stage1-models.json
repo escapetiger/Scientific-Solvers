@@ -1,0 +1,72 @@
+{
+  "dataset_sha256": "416deba9c5d93471fde9bb175d50e089dc3bf420a30de34ae0cf920ebec2d6ac",
+  "version": "spectral-response-v1",
+  "scope": "private CPU validation selection, no calibration or final evaluation",
+  "sources": {
+    "scripts/stage1_trial.py": "31c1fe3eabfd6ba09853abd2fc2faead70f5986e4a9dab49ee79ed70bde8a92b",
+    "scripts/stage1_train.py": "9305e9eb7d33cb71efc6374572b92ef5fb2d4169ce907af850f047d0a4f5d666",
+    "src/scientific_solvers/_spectral_torch.py": "ff65dcfa4f82081fda82f1f9fe5b8b1ade7c97ee1d54fcc755fb4482c5d6bf05",
+    "src/scientific_solvers/_deeponet_torch.py": "147f92808d8ac9c5ef56e65126c2ca00ce209a7145a0a3f5e7bfecb3a497663d",
+    "src/scientific_solvers/stage1.py": "2f8f8b3b4b7a3c3f99dbad14e15bed541681be0e7bcea721a72c151882e0498f"
+  },
+  "training_module_sha256_before_loader_fix": "9585ea688bbb174536d46e6ddeca3100e14a451d07fce9a399498de419d47945",
+  "trials": {
+    "poisson": {
+      "id": "s11-poisson-01",
+      "files": {
+        "result.json": "dab3917c65e3134df4ee94e2d16c307e421e3689c1e44935ad1403755a256369",
+        "wall.json": "1870ea0186c7a453ad3dc0d6800560d65e5e86edb04e6376e542880bfa96ca84",
+        "configuration.json": "d14ea965b78f6368276ca5ec1ae7155630f806d1bc1e268ed7ffdff6312bc607",
+        "probe.json": "e69d599f6d476d07ed9e2688b71a15dd771bd57049fcea47a470efb657abb50a",
+        "selection.json": "4621d777b352d4b62b5691a1e567550e695f897d4337f51c9e377d21ffb8c2f6",
+        "example.json": "bac83ba5d3a4cfe93f05d7824b6b4ab2043364492bdf46289baf6da75f9f52a0",
+        "selected.pt": "3330fe7aa76043f00d5b0a750f1f3ea23f80af2313b679c25ee99046a9f1b605"
+      },
+      "seed": 20261215,
+      "step": 1800,
+      "validation_score": 0.003464850978699387,
+      "model_sha256": "3330fe7aa76043f00d5b0a750f1f3ea23f80af2313b679c25ee99046a9f1b605",
+      "criterion": "mean of relative spatial L2 against numerical validation fields, maximum over positive transient times, earliest minimum",
+      "criterion_sha256": "f1d7ca718f47798cd6951fa94dadba390341c5126acd16c745981e4685ba4ea8",
+      "train_normalization_sha256": "fa3472f454f2419923458c7e870d718f28d9cd1254fbf3066a078fd19e9bb218"
+    },
+    "heat": {
+      "id": "s11-heat-01",
+      "files": {
+        "result.json": "994578300e446387921e3e1b2970137d31b677387218b80bd0d5122b1ad5a68c",
+        "wall.json": "311c85e92753fdb9bae92a3f87feac6c5920f591cd232fc7707118725cef65de",
+        "configuration.json": "267a15269f380ca645dfc61705094b54bac10947790dc1ab4db220eb8f001397",
+        "probe.json": "29f6b6a84737b8d1c0bd8899ff8b0bd5bafaab975f84619c75c553bd31e29594",
+        "selection.json": "c0b7b2c9f9151e0ec5d969c81b6da266d53271e32bb541dac46dd17e41771205",
+        "example.json": "e23bb10be34805a3f818e8d5c8eb4061cb4b59152743a6cb6119b495bf687f6b",
+        "selected.pt": "db20661691edb54ff2cf467c52b9d53a1b83e09b788178cb2b700280d5c33676"
+      },
+      "seed": 20261215,
+      "step": 1900,
+      "validation_score": 0.0003631229763172305,
+      "model_sha256": "db20661691edb54ff2cf467c52b9d53a1b83e09b788178cb2b700280d5c33676",
+      "criterion": "mean of relative spatial L2 against numerical validation fields, maximum over positive transient times, earliest minimum",
+      "criterion_sha256": "f1d7ca718f47798cd6951fa94dadba390341c5126acd16c745981e4685ba4ea8",
+      "train_normalization_sha256": "5db036253ebc742dc522298fabef47d2c5445a52dd5b3a00a2dd365281d4c2fb"
+    },
+    "transport": {
+      "id": "s11-transport-01",
+      "files": {
+        "result.json": "bff7dbec5132221078142c9015f8ad0304dd7e46cd5a964ad4f0164dd9f42ea7",
+        "wall.json": "9306fc4f19d6336eb4dc8ae0162b6de4edc3ab6e2295846105491b7e3fb26d52",
+        "configuration.json": "ab6a5e0a5d84b05a4f7f6a22def085c9d8b07aa8d316db98abcdbe76b441c7eb",
+        "probe.json": "566fd901dc5e87319ef2495633d901210177552e913085f8b0b75a368a4a2ad7",
+        "selection.json": "e85181284d69cfa608a0b07c6b751a22652dd04ef514dc3273717f0185fcfad9",
+        "example.json": "55d04ceea8d64328ed68322114c06004e6164a6c6ca5ec276ecfa1b125936b9d",
+        "selected.pt": "03c8b0fd642e108ab11b1123ed705aadcec78e405d636fbe29bb9e0cc2ffe284"
+      },
+      "seed": 20261215,
+      "step": 2000,
+      "validation_score": 0.017486291839588292,
+      "model_sha256": "03c8b0fd642e108ab11b1123ed705aadcec78e405d636fbe29bb9e0cc2ffe284",
+      "criterion": "mean of relative spatial L2 against numerical validation fields, maximum over positive transient times, earliest minimum",
+      "criterion_sha256": "f1d7ca718f47798cd6951fa94dadba390341c5126acd16c745981e4685ba4ea8",
+      "train_normalization_sha256": "61d18d111a9fa8ca293e2e5e10ee317ddd2127b8639d9756111e34e6774eabbf"
+    }
+  }
+}

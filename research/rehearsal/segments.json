@@ -1,0 +1,568 @@
+{
+  "scope": "Independent development rehearsal",
+  "freeze_sha256": "9922a3a777ae621cdf8c311e1ee8254b59a39c49d1c85719b015a16567141704",
+  "unit_index": "Zero-based start, exclusive sealed count. Attempts are cumulative.",
+  "maximum_fresh_workers": 64,
+  "segments": [
+    {
+      "first": 1071,
+      "sealed": 1135,
+      "attempts": 4540,
+      "exit": 0,
+      "head": "f9340aa798aa856282cc981b609a933352ead28ab01f81263421f9b6bf5d2aa8"
+    },
+    {
+      "first": 1135,
+      "sealed": 1199,
+      "attempts": 4796,
+      "exit": 0,
+      "head": "5a5e6b0ab99cc292ad25f9ce67e0557ebf8c86d318aaec62f7613aa7f46f6ec6"
+    },
+    {
+      "first": 1199,
+      "sealed": 1263,
+      "attempts": 5052,
+      "exit": 0,
+      "head": "e17eef589b0dc733a35a27b8d0da7899564a288ff5e912d41574ff5090bf8cfa"
+    },
+    {
+      "first": 1263,
+      "sealed": 1327,
+      "attempts": 5308,
+      "exit": 0,
+      "head": "b629f4f13982bd56253d19fdbd16937bfe4094151fcf6fc05d9eb1bd5ae0940b"
+    },
+    {
+      "first": 1327,
+      "sealed": 1391,
+      "attempts": 5564,
+      "exit": 0,
+      "head": "c72943e19ab55913124c603543417ba401bbb5942ba5e68d968efd427de57354"
+    },
+    {
+      "first": 1391,
+      "sealed": 1455,
+      "attempts": 5820,
+      "exit": 0,
+      "head": "fb10035acee20ed3f58592aa4c4a5f9703bc01a64abd8bae47e1b2a9219ccaab"
+    },
+    {
+      "first": 1455,
+      "sealed": 1519,
+      "attempts": 6076,
+      "exit": 0,
+      "head": "36ee563b8515aeb00def8ce0ea570bcf903ddd25668d90fd2f27d9b432ec5314"
+    },
+    {
+      "first": 1519,
+      "sealed": 1583,
+      "attempts": 6332,
+      "exit": 0,
+      "head": "2f32ab6ef9215c644a8206a04a6c0c750c2940160d73dd4cc7d46395e28af017"
+    },
+    {
+      "first": 1583,
+      "sealed": 1647,
+      "attempts": 6588,
+      "exit": 0,
+      "head": "f66265d79a853fb075affaf07dd491bf3a41a6caee78e49eb3b77e5e81c08649"
+    },
+    {
+      "first": 1647,
+      "sealed": 1711,
+      "attempts": 6844,
+      "exit": 0,
+      "head": "61e668b33cb522bf9fd35437c348cad5533af0e76daf6035938e81cb29d97bef"
+    },
+    {
+      "first": 1711,
+      "sealed": 1775,
+      "attempts": 7100,
+      "exit": 0,
+      "head": "20a85cbf9cd869d2b8475186dd61ecb579af828eee5a873f666fe06e3d405e6e"
+    },
+    {
+      "first": 1775,
+      "sealed": 1839,
+      "attempts": 7356,
+      "exit": 0,
+      "head": "6c1d8a73eed26ca60cf08dd815f6076a8c55528ff11bbb9b81baa7114228875b"
+    },
+    {
+      "first": 1839,
+      "sealed": 1903,
+      "attempts": 7612,
+      "exit": 0,
+      "head": "c8ef876f8ba46338ef62b65f72a7da9277c598afc69e52c08173cd3350f86ba4"
+    },
+    {
+      "first": 1903,
+      "sealed": 1967,
+      "attempts": 7868,
+      "exit": 0,
+      "head": "772a5fc996fe30ff5cd83284f89a4bba50071226f6602c61da49ce15aad9e19c"
+    },
+    {
+      "first": 1967,
+      "sealed": 2031,
+      "attempts": 8124,
+      "exit": 0,
+      "head": "bb071b6574231f7678a6796c3bf554aa7fdc32785dc123e01511df687071efef"
+    },
+    {
+      "first": 2031,
+      "sealed": 2095,
+      "attempts": 8380,
+      "exit": 0,
+      "head": "b4dde9708e04390c6424fab416d305d05993b7eb251bd11115e66bab142a7804"
+    },
+    {
+      "first": 2095,
+      "sealed": 2159,
+      "attempts": 8636,
+      "exit": 0,
+      "head": "c15fc526794eb37a7adf60841ff7472b272b2e25f40380192e96c260d017dbc6"
+    },
+    {
+      "first": 2159,
+      "sealed": 2223,
+      "attempts": 8892,
+      "exit": 0,
+      "head": "c78be35901eba9b9a169d0f8bf099fc2cec910bf706e6002491ad09c70b7b145"
+    },
+    {
+      "first": 2223,
+      "sealed": 2287,
+      "attempts": 9148,
+      "exit": 0,
+      "head": "f72c18c279063e988564ed32328819e57be37f05d74805d7e2fbd01316877118"
+    },
+    {
+      "first": 2287,
+      "sealed": 2351,
+      "attempts": 9404,
+      "exit": 0,
+      "head": "55e94c58165cbd0c55ca76ebca05b37f5047b0024cba3e65eedd95c198c0079b"
+    },
+    {
+      "first": 2351,
+      "sealed": 2415,
+      "attempts": 9660,
+      "exit": 0,
+      "head": "44398e06d6ce318b7633a728ffd8fc9bdd5eca65aaebaac2f7eefca3299cbae3"
+    },
+    {
+      "first": 2415,
+      "sealed": 2479,
+      "attempts": 9916,
+      "exit": 0,
+      "head": "17257133dde6bae597b56552036ebca8d801bda8f52800173c2ee0eedeb18d9c"
+    },
+    {
+      "first": 2479,
+      "sealed": 2543,
+      "attempts": 10172,
+      "exit": 0,
+      "head": "8d8496454b36ad1da5f759fc32f0a9da043c6268d3a1447d58cb8aaa92c69347"
+    },
+    {
+      "first": 2543,
+      "sealed": 2607,
+      "attempts": 10428,
+      "exit": 0,
+      "head": "b63235dbdab6e4a44c363c40ce520b390f98c106de38de0da08114883c4a2f38"
+    },
+    {
+      "first": 2607,
+      "sealed": 2671,
+      "attempts": 10684,
+      "exit": 0,
+      "head": "8578cbbbfe07ed1cbbbd87d238656d181454b4a8062e0b61aff11b57370ecc79"
+    },
+    {
+      "first": 2671,
+      "sealed": 2735,
+      "attempts": 10940,
+      "exit": 0,
+      "head": "61205b67482ae37e41fc9dea2dfcd44bb2ae187826a12957bfb01bfd089158ec"
+    },
+    {
+      "first": 2735,
+      "sealed": 2799,
+      "attempts": 11196,
+      "exit": 0,
+      "head": "8af401f37aaf12f12d78b5c1bdb3374c8f6e7a1eaf9e2c583ab89b0f4e78b9d2"
+    },
+    {
+      "first": 2799,
+      "sealed": 2863,
+      "attempts": 11452,
+      "exit": 0,
+      "head": "e27e852b46ac2b02aac1324ada83c00a457eb30e7f3b32601d2f0e7b295b492f"
+    },
+    {
+      "first": 2863,
+      "sealed": 2927,
+      "attempts": 11708,
+      "exit": 0,
+      "head": "d3673a06195fa37f4e1c446721a5ecdcb55c9f7233467c9d3b7b121c07230340"
+    },
+    {
+      "first": 2927,
+      "sealed": 2991,
+      "attempts": 11964,
+      "exit": 0,
+      "head": "21dade90949a8510031cc5d4acd64d0e5e683dc238e8089d3827d07bc4ae4b0f"
+    },
+    {
+      "first": 2991,
+      "sealed": 3055,
+      "attempts": 12220,
+      "exit": 0,
+      "head": "0ecf09fbf41ffadb5e64642e6a9d86e6f25645ebb92766b9edca325453959fbd"
+    },
+    {
+      "first": 3055,
+      "sealed": 3119,
+      "attempts": 12476,
+      "exit": 0,
+      "head": "8c893997de27da710731939126165174bd39a9fde87717d0207e784cb0975845"
+    },
+    {
+      "first": 3119,
+      "sealed": 3183,
+      "attempts": 12732,
+      "exit": 0,
+      "head": "30a9358620ae5bbc943a7441e4a5d55c2b3aa237b36fe3b66320134d30cdaa8c"
+    },
+    {
+      "first": 3183,
+      "sealed": 3247,
+      "attempts": 12988,
+      "exit": 0,
+      "head": "d8a76b0534a92423a85794128134622530d02400575ec34b3ec9c8b594c287a4"
+    },
+    {
+      "first": 3247,
+      "sealed": 3311,
+      "attempts": 13244,
+      "exit": 0,
+      "head": "6f418d88e02bbf402720767cf6dc792abac2710e89c1bab9a5ea1097d4bd51bf"
+    },
+    {
+      "first": 3311,
+      "sealed": 3375,
+      "attempts": 13500,
+      "exit": 0,
+      "head": "4a0ccbdf789690be8943334609af0abf8f5b0eaeab4f564eb5556d3ea324390f"
+    },
+    {
+      "first": 3375,
+      "sealed": 3439,
+      "attempts": 13756,
+      "exit": 0,
+      "head": "c4c15e182d0a4e99316c15704af56f910221b3a062035bef567c5e08fbeaf20d"
+    },
+    {
+      "first": 3439,
+      "sealed": 3503,
+      "attempts": 14012,
+      "exit": 0,
+      "head": "4a838368018a87266e570ff815c5c3bb04853b7f3bfd0af1b6a0deff05a4e2ec"
+    },
+    {
+      "first": 3503,
+      "sealed": 3567,
+      "attempts": 14268,
+      "exit": 0,
+      "head": "e58062501e83731f6421ad7ef5ef02c35363a35b1f03b540f247e4061b8606e0"
+    },
+    {
+      "first": 3567,
+      "sealed": 3631,
+      "attempts": 14524,
+      "exit": 0,
+      "head": "46f69be02264144a9af170ba6ead45e36bacb567ad736588b01996e2559ab5f9"
+    },
+    {
+      "first": 3631,
+      "sealed": 3695,
+      "attempts": 14780,
+      "exit": 0,
+      "head": "785ac9d0e92f725c4310e83ec47bdfce9f3b320d8e3ac910229dbcec8f889dd3"
+    },
+    {
+      "first": 3695,
+      "sealed": 3759,
+      "attempts": 15036,
+      "exit": 0,
+      "head": "ba15c3f737a1b1f6f4b8563defb42dd27183dcc6e9f8df5b0f6882632b926478"
+    },
+    {
+      "first": 3759,
+      "sealed": 3823,
+      "attempts": 15292,
+      "exit": 0,
+      "head": "cf40a39a75b045739c0fef862d78c62a1936469d51c8fa33912aef9f8660d9a1"
+    },
+    {
+      "first": 3823,
+      "sealed": 3887,
+      "attempts": 15548,
+      "exit": 0,
+      "head": "bf2a58a407fe32510d5b59e189ed9a5ff9cfd1beec49eb661b3e7043f05445c0"
+    },
+    {
+      "first": 3887,
+      "sealed": 3951,
+      "attempts": 15804,
+      "exit": 0,
+      "head": "68a561111776cc4e3a3db4822d624dbf89e98e23b0ab2d9198787094893069cf"
+    },
+    {
+      "first": 3951,
+      "sealed": 4015,
+      "attempts": 16060,
+      "exit": 0,
+      "head": "5c89e8f67bc899ca5e0de045f1f450938ed1b2cfe06624f5321800bbd0b7ac9a"
+    },
+    {
+      "first": 4015,
+      "sealed": 4079,
+      "attempts": 16316,
+      "exit": 0,
+      "head": "66c39da31b55e16b0d04ef13f22db60166150f3c715720818c5a4ea2827bf40a"
+    },
+    {
+      "first": 4079,
+      "sealed": 4143,
+      "attempts": 16572,
+      "exit": 0,
+      "head": "3e54413a74084335a19f6eec12dbe073e6c52c6eb7e116c494574d64677da57e"
+    },
+    {
+      "first": 4143,
+      "sealed": 4207,
+      "attempts": 16828,
+      "exit": 0,
+      "head": "b7b19b7bea8529f38a0d32e95ddf0c04eedce1f71ca7b919e7a265300f492873"
+    },
+    {
+      "first": 4207,
+      "sealed": 4271,
+      "attempts": 17084,
+      "exit": 0,
+      "head": "648a87db2cd1d7cb57e6dc111fd97b06be79ff994ee712d81dd9250972ee4a08"
+    },
+    {
+      "first": 4271,
+      "sealed": 4335,
+      "attempts": 17340,
+      "exit": 0,
+      "head": "967c237899faf0d605dfd01546553c9670ef60365780439e3a221ed04a01f7f0"
+    },
+    {
+      "first": 4335,
+      "sealed": 4399,
+      "attempts": 17596,
+      "exit": 0,
+      "head": "e6972832fa6508a2c0bd0d23cfec67252996222f8dd230c7cb093152a6d2a2c9"
+    },
+    {
+      "first": 4399,
+      "sealed": 4463,
+      "attempts": 17852,
+      "exit": 0,
+      "head": "9a1363f279917fd1897dddab3bbb137c9ebe9cdaa55f7144b76b4ee1225f8afa"
+    },
+    {
+      "first": 4463,
+      "sealed": 4527,
+      "attempts": 18108,
+      "exit": 0,
+      "head": "c68c007acd5ee804c97193aa391eb54cc8cde7c0b9976bed5404ea96d26f33b2"
+    },
+    {
+      "first": 4527,
+      "sealed": 4591,
+      "attempts": 18364,
+      "exit": 0,
+      "head": "c5a9ad7b0e3aeb0e25086356739b913c18f0e99e8cfafe1935a67205b3beac5b"
+    },
+    {
+      "first": 4591,
+      "sealed": 4655,
+      "attempts": 18620,
+      "exit": 0,
+      "head": "eba97594375c2dda2b185fb2a0de7aa6f23fc781fbf8d819843419d44e7fad8a"
+    },
+    {
+      "first": 4655,
+      "sealed": 4719,
+      "attempts": 18876,
+      "exit": 0,
+      "head": "3f1c67d9cec9f87e36d180749fdf8e57dcd50b9dc56abe01b4d43560abc85a2c"
+    },
+    {
+      "first": 4719,
+      "sealed": 4783,
+      "attempts": 19132,
+      "exit": 0,
+      "head": "4a979cb2f069374ed32aafdb3424657f9d2246263777c712944240a460023c31"
+    },
+    {
+      "first": 4783,
+      "sealed": 4847,
+      "attempts": 19388,
+      "exit": 0,
+      "head": "cb25877b612e83cc745e55d0d502aa9f8dfccd5f192ff34d35fbea8168f4e1ca"
+    },
+    {
+      "first": 4847,
+      "sealed": 4911,
+      "attempts": 19644,
+      "exit": 0,
+      "head": "d6c6e8cde52c0b226af3e189b393f1aa53315fda23cc23db875f1fb11d3453c6"
+    },
+    {
+      "first": 4911,
+      "sealed": 4975,
+      "attempts": 19900,
+      "exit": 0,
+      "head": "654e6687de6ab98440cebac33ae87358828bda75c4b43aa1ec44d5de1792df49"
+    },
+    {
+      "first": 4975,
+      "sealed": 5039,
+      "attempts": 20156,
+      "exit": 0,
+      "head": "4241dd4c6f40e30e015c0582c4bcaf15df54ee09188e32c4c9261b630ed5ecdd"
+    },
+    {
+      "first": 5039,
+      "sealed": 5103,
+      "attempts": 20412,
+      "exit": 0,
+      "head": "f917e937ac4a6b6bd1e3c25a0af8d70126fc387253f8cd7036fadda3a4590142"
+    },
+    {
+      "first": 5103,
+      "sealed": 5167,
+      "attempts": 20668,
+      "exit": 0,
+      "head": "dca932403c115704ff2730017c51364e93086207c9cf56638eb8d59060cb7b78"
+    },
+    {
+      "first": 5167,
+      "sealed": 5231,
+      "attempts": 20924,
+      "exit": 0,
+      "head": "7860c36b4e3bf140fc2ba6c9982feeb3b10e58c58d77c33f94436f88ef066994"
+    },
+    {
+      "first": 5231,
+      "sealed": 5295,
+      "attempts": 21180,
+      "exit": 0,
+      "head": "69a1fcaa8d0ae0a2e7c078df8eedde62794058e216251fde255c2f8fcbd7b924"
+    },
+    {
+      "first": 5295,
+      "sealed": 5359,
+      "attempts": 21436,
+      "exit": 0,
+      "head": "bc93aa490bdfcb1ae824a1fb88f0c732f5f441ec143719d6eb03cfc71698eaf0"
+    },
+    {
+      "first": 5359,
+      "sealed": 5423,
+      "attempts": 21692,
+      "exit": 0,
+      "head": "3d2ae7ba86efaa9aa879c00c0d566c8fc4dceb655598dab67e70a54459fb540f"
+    },
+    {
+      "first": 5423,
+      "sealed": 5487,
+      "attempts": 21948,
+      "exit": 0,
+      "head": "99035ef077176a43b59895efb7f9d40355177b30e02448af90792553a1c233cd"
+    },
+    {
+      "first": 5487,
+      "sealed": 5551,
+      "attempts": 22204,
+      "exit": 0,
+      "head": "057e5870bb579ff44d14eaaf592201f099b6f30c1adea7568bce1c6708b74790"
+    },
+    {
+      "first": 5551,
+      "sealed": 5615,
+      "attempts": 22460,
+      "exit": 0,
+      "head": "6fd1abf62ca9e63de02eacb1d3d1ece5ba788cc8d4c7009110140dd94c7a1de3"
+    },
+    {
+      "first": 5615,
+      "sealed": 5679,
+      "attempts": 22716,
+      "exit": 0,
+      "head": "9557d75b3d3e43ed55dc894a415dacf342bd8586754c9026763baf9f3a25d0b8"
+    },
+    {
+      "first": 5679,
+      "sealed": 5743,
+      "attempts": 22972,
+      "exit": 0,
+      "head": "bdab8e1efec9f334245e9d7ff71bbe012881b0dd57c5e053c2db3c442b4c9669"
+    },
+    {
+      "first": 5743,
+      "sealed": 5807,
+      "attempts": 23228,
+      "exit": 0,
+      "head": "e74cf6a8bed4fdaad713f77c29f44b811d14c4d6e9e7a04c31da8623a87088bf"
+    },
+    {
+      "first": 5807,
+      "sealed": 5871,
+      "attempts": 23484,
+      "exit": 0,
+      "head": "6f156d28a656f223cffabc5779c09863f3cb60c183d3714f34e0fc7caeb4294d"
+    },
+    {
+      "first": 5871,
+      "sealed": 5935,
+      "attempts": 23740,
+      "exit": 0,
+      "head": "7bbf399c94db706f833d82d4c58ae7093c5a5aab3ccd860dfe4f94f0dc1dccfc"
+    },
+    {
+      "first": 5935,
+      "sealed": 5999,
+      "attempts": 23996,
+      "exit": 0,
+      "head": "020a455699779867bad9ee8fb881179c344096e718e4c586689b0416de30965b"
+    },
+    {
+      "first": 5999,
+      "sealed": 6063,
+      "attempts": 24252,
+      "exit": 0,
+      "head": "2f3a890ea1b9b130ceebbc46524e3567b983b95061ab0d649950a0f9014e6166"
+    },
+    {
+      "first": 6063,
+      "sealed": 6127,
+      "attempts": 24508,
+      "exit": 0,
+      "head": "1aa5d9b8b12d836d9622a4de4e143100b89d6983f43c67701ebc19d17a83b517"
+    },
+    {
+      "first": 6127,
+      "sealed": 6180,
+      "attempts": 24612,
+      "exit": 0,
+      "head": "5188f92646fc6f7dbb640c161fdbef63fb3c981dc3ef4a97c32963d11afaef03"
+    }
+  ]
+}

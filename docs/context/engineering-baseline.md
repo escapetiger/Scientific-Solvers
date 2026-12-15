@@ -6,4 +6,4 @@ Keep packaging, module imports, lint/testing and CI minimal. Create source direc
 
 A setup task must distinguish verified local facts from intended CI configuration. Check core import in a fresh subprocess to avoid contamination from the test runner. Confirm optional scientific frameworks are absent from that process's imported modules. A configured workflow is not a successful remote run.
 
-Update command availability after execution, not before. Evidence: clean installation when authorized, package import, actual lint/test outputs, context-link check, environment-change diff, and untested platforms. Proposed package names and a static checker are decisions to record, not capabilities to invent.
+Update command availability after execution, not before. Evidence: clean installation when authorized, package import, actual lint/test outputs, context-link check, environment-change diff, and untested platforms. Use the registered checks for `scientific_solvers`.

@@ -15,7 +15,7 @@ Validate cheap shape/domain requirements at boundaries. Use clear exceptions for
 A frozen data class is not a deep-copy or ownership guarantee for arrays. Document aliasing and cache lifetime. Keep native mesh, communicator, model and solver ownership explicit.
 
 ## Tooling and compatibility
-`pyproject.toml` owns Python package/tool metadata. Conda owns the native environment specification. Use Ruff and pytest initially; choose one static type checker based on the actual setup during T001 (Pyright is a candidate, not a claimed installed dependency). Do not add mypy and Pyright together by default. Pre-commit and import-graph tooling are optional until they solve an observed need.
+`pyproject.toml` owns Python package/tool metadata. Conda owns the native environment specification. Use Ruff, strict mypy and pytest for the package. The development OS uses standard-library unittest and separate tool checks in the command registry. Pre-commit and import-graph tooling are optional until they solve an observed need.
 
 The installed developer environment is not the package's mandatory dependency list. Keep NumPy as the baseline array dependency when implementation needs it; SciPy belongs where an algorithm needs it; FEM, ML and plotting integrations are optional and lazy. Do not promise untested Python versions in CI/classifiers.
 

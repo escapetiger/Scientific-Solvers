@@ -1,0 +1,4 @@
+{
+  "model_bundle": "research/contracts/stage1-models.json",
+  "hybrid_policy": "research/contracts/hybrid-policy.json"
+}

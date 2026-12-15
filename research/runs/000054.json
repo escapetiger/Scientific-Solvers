@@ -1,0 +1,8 @@
+{
+  "action": "block",
+  "previous": "85dec202d4512c111a2af436aeb10a459c06bfac4cac3bb1ac3a797fac87ef41",
+  "reason": "S08 transport failed the 0.005 ID admission gate. Validate the S09 exact-average alternative and a separate restricted final-label store before production. No full generation approved or attempted. Proceed with S12 fixtures.",
+  "sha256": "7194b9cdc55b2ac2f186d80b752e395fa8ea9edab02e9cbf5eb47dfb8d1590ed",
+  "task": "S10",
+  "time": "2026-12-14T13:47:23.467021+00:00"
+}

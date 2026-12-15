@@ -37,9 +37,10 @@ The accepted result/action/status vocabulary is defined only in [ADR-0001](decis
 ## State and boundary contracts
 Keep mathematical descriptions, evolving solver/time/training state, caches, mathematical results, and persisted run records separate. Describe cache invalidation and sharing rather than deep-copying everything. Backend/device conversions, native-object lifetime, MPI communicator ownership and failure semantics belong at adapter boundaries.
 
-Specify coordinate axes, batch axes, scalar/vector field shapes, dtype policy and outside-domain behavior in the first API proposal. Do not blindly standardize a signature before exercising it with FEniCSx and a second producer. A mesh is not a universally meaningful neural input.
+Specify coordinate axes, batch axes, scalar/vector field shapes, dtype policy and outside-domain behavior when extending interfaces. Do not blindly standardize a signature before exercising it with FEniCSx and a second producer. A mesh is not a universally meaningful neural input.
 
-## First implementation boundary
-After T001 establishes the actual import name, add only the files needed by a Poisson problem, a FEniCSx adapter, a result and an execution report. Reuse FEniCSx's mesh, space, assembly and solver capabilities instead of rebuilding FEM infrastructure. T003 tests shared output contracts with a deterministic stub. Later domain decomposition adds explicit subdomain/interface contracts and budgeted coupling; it does not justify a full framework now.
+## Implementation boundary
+
+The `scientific_solvers` package uses the [Poisson pilot contracts](decisions/ADR-0003-poisson-pilot-api.md) for reference-free generation, offline evaluation and run records. Check the existing adapters and [hybrid evidence](../reports/t005-t008-research.md) before extending a contract.
 
 The standard core must import without DOLFINx, MPI, torch, JAX or visualization libraries. Optional integration tests run separately and must not convert a missing dependency into a falsely passing integration run.

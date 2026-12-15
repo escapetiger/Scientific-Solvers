@@ -1,0 +1,30 @@
+{
+  "action": "start",
+  "authority": null,
+  "budget": "Local CPU, validation groups 1 through 3 in roster order. Test three strip overlaps and two interface tolerances, no final fields or calibration changes. Limit each run to 300 s, 128 MiB retained.",
+  "by": "codex",
+  "inputs": [
+    "src/scientific_solvers/poisson_runtime.py",
+    "src/scientific_solvers/p1.py",
+    "src/scientific_solvers/poisson.py",
+    "src/scientific_solvers/contracts.py",
+    "src/scientific_solvers/splits.py",
+    "src/scientific_solvers/_spectral_torch.py",
+    "src/scientific_solvers/dataset.py",
+    "src/scientific_solvers/transient_partition.py",
+    "tests/test_schwarz.py",
+    "research/contracts/stage1-models.json",
+    "pyproject.toml"
+  ],
+  "outputs": [
+    "src/scientific_solvers/schwarz.py",
+    "tests/test_strip_exchange.py",
+    "scripts/poisson_strips.py",
+    "docs/reports/poisson-strips.md",
+    "research/contracts/poisson-strips.json"
+  ],
+  "previous": "09b6473dd41ecf7654f043af61c4744b7e922edd2f533c05106eed7de227d5f7",
+  "sha256": "d838f634c91258ffe5aec2d4a4c1b0727699897cd9013b69bcd6b04a9b4158e5",
+  "task": "S19",
+  "time": "2026-12-14T15:01:42.161856+00:00"
+}

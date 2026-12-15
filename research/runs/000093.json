@@ -1,0 +1,18 @@
+{
+  "action": "evidence",
+  "begin": "95e424d25d9a60183b5764ff953693da08bf300f6a9c692bbfb494859cc8b793",
+  "checks": [
+    "C1",
+    "C2"
+  ],
+  "claim": "Recomputed both rank-62 thresholds on 64 calibration groups. Verified 32 development outcomes, timing, intervals, label perturbation and invalid evidence handling.",
+  "command": "Run the offline recalculation and diagnostic tests in research/evidence/S17/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S17/check-01.md",
+  "hash": "55fb09385f7832d14ae4de8044d895cd096e6afc209dab16766a2c6b2943aa7d",
+  "previous": "132e61a9b4bd68fc65097c9321359088187bb779f9ba35017fe90f801d453289",
+  "result": "PASS",
+  "sha256": "54fb8b11f8da35bb6f830fd1a7e65e0594a880e6df714d978519d92209bf3f90",
+  "task": "S17",
+  "time": "2026-12-14T14:20:05.075064+00:00"
+}

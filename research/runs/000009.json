@@ -1,0 +1,18 @@
+{
+  "action": "evidence",
+  "begin": "c9ab3ba65b29347beb1bf1a51c019e778cb0e99b63a4b1375418545a92774993",
+  "checks": [
+    "C1",
+    "C2"
+  ],
+  "claim": "Three reference identities, domain scaling, near-zero handling and 240 development memberships checked. Corrected additive transport harmonic in both paths.",
+  "command": "Core and numerical pytest suites plus manual dimensional checks in research/evidence/S02/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S02/check-01.md",
+  "hash": "8b3c7daa332907b62d90f1ddd23247d5a06c942e90960e397f3a3a5e2a55813a",
+  "previous": "d5c2456c1cc2d5d2be270e40dedbb15771693d050e6125b0036878e49f3e8b30",
+  "result": "PASS",
+  "sha256": "64e6de7977f6bfafe66c32d3112fe5de3ea7f3e5470b3a0541f5603985038f31",
+  "task": "S02",
+  "time": "2026-12-14T13:30:54.773446+00:00"
+}

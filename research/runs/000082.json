@@ -1,0 +1,26 @@
+{
+  "action": "start",
+  "authority": null,
+  "budget": "Local source demonstrations in fresh processes. No installation, release, calibration or final evaluation. 180 seconds CPU for demo checks.",
+  "by": "codex",
+  "inputs": [
+    "docs/development/stage1-datasets.md",
+    "docs/development/stage1-models.md",
+    "src/scientific_solvers/stage1.py",
+    "src/scientific_solvers/_spectral_torch.py",
+    "src/scientific_solvers/dataset.py",
+    "research/contracts/stage1-datasets.json",
+    "research/contracts/stage1-models.json",
+    "scripts/stage1_train.py",
+    "docs/COMMANDS.md",
+    "pyproject.toml"
+  ],
+  "outputs": [
+    "examples/stage1.py",
+    "docs/development/stage1-demo.md"
+  ],
+  "previous": "e43a7f06a00015a76240b8e56a349bb12fd5d8e690229353fdd864b6a0ec69c9",
+  "sha256": "529720b7349a20ee0c6dd629bf756149895305b73de989e39beba9fc4d81a0fc",
+  "task": "S15",
+  "time": "2026-12-14T14:13:37.565579+00:00"
+}

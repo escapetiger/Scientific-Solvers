@@ -239,6 +239,73 @@ def test_predict_reference_free_and_failure(monkeypatch: pytest.MonkeyPatch) -> 
     assert candidate is None and report["status"] == "FAILED"
 
 
+def test_same_query_two_producers_and_offline_label_perturbation(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import torch
+
+    from scientific_solvers._deeponet_torch import DeepONet, cpu_session, predict_field
+    from scientific_solvers.assessment import assess_relative_l2
+    from scientific_solvers.contracts import Execution
+    from scientific_solvers.deeponet_assessment import assess_prediction
+    from scientific_solvers.hybrid import Criterion, Producer, run_hybrid
+    from scientific_solvers.poisson_runtime import PoissonSystem
+
+    def deny_label(*args: object, **kwargs: object) -> None:
+        raise AssertionError("A runtime producer tried to load an offline label")
+
+    monkeypatch.setattr(ds.DatasetReader, "label", deny_label)
+    query = dict(A=1.0, beta=0.2, kappa=0.7, L=1.0, b=0.0)
+    with cpu_session(dn.SEED):
+        model = DeepONet(norm())
+    with PoissonSystem(query, 16) as system:
+        grid = system.geometry
+
+        def neural() -> tuple[Solution | None, Execution]:
+            return predict_field(model, query, grid.coordinates, grid.triangles)
+
+        producers: tuple[Producer, Producer] = (system.solve, neural)
+        candidates: list[Solution] = []
+        for produce in producers:
+            field, execution = produce()
+            assert execution["status"] == "SUCCESS" and field is not None
+            assert (field.coordinates, field.triangles) == (
+                grid.coordinates,
+                grid.triangles,
+            )
+            assert all(type(v) is float and math.isfinite(v) for v in field.values)
+            unknown = assess_relative_l2(
+                field, execution, reference=None, tolerance=0.05
+            )
+            assert unknown["status"] == "UNVERIFIED" and unknown["value"] is None
+            error, boundary = assess_prediction(field, execution, query)
+            assert error["value"] is not None and boundary["status"] == "PASS"
+            candidates.append(field)
+
+        # A synthetic threshold exercises correction without fitting any labels.
+        decisions = []
+        assessments = []
+        for amplitude in (1.0, 3.0):
+            outcome = run_hybrid(
+                neural, system.indicator, system.solve, system.solve, Criterion(1e-9, 1)
+            )
+            assert outcome.accepted and outcome.reference_validation == "UNVERIFIED"
+            decisions.append([step["action"] for step in outcome.trace])
+            # Only the offline oracle receives the perturbed reference amplitude.
+            score, _ = assess_prediction(
+                outcome.solution, outcome.execution, {**query, "A": amplitude}
+            )
+            assessments.append(score["status"])
+        assert decisions == [["PREDICT", "CORRECT", "ACCEPT"]] * 2
+        assert assessments == ["PASS", "FAIL"]
+        snapshots = [ds.encode(dn.field_record(f)) for f in candidates]
+
+    # Neither PETSc object destruction nor changing model weights owns the export.
+    with torch.no_grad():
+        model.bias.add_(1.0)
+    assert snapshots == [ds.encode(dn.field_record(f)) for f in candidates]
+
+
 def test_cpu_report_includes_query_preprocessing(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

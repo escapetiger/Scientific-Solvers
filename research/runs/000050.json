@@ -1,0 +1,19 @@
+{
+  "action": "evidence",
+  "begin": "a3afee51fc4b73c07ad28dc1eb859163e0533a1d6ace4f567b0c293391b0a010",
+  "checks": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "claim": "1,440 distinct design groups, 257 known exclusions, retry sensitivity and uncertainty checked. No label generation or training in S09.",
+  "command": "Allocation audit, pilot-cost recomputation and suites in research/evidence/S09/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S09/check-01.md",
+  "hash": "5284a95b8f0218683a68f4840f9586260393601c07b048a6bd12f59fb2d73910",
+  "previous": "8d05bf291f8cbd88a4c398bf6f423c6895b02e8595711d1753934d7a60d13645",
+  "result": "PASS",
+  "sha256": "d52b168b13e6928fa8b92a1e000bf5229dffea01ba4ccb4ba6893bc3f6869384",
+  "task": "S09",
+  "time": "2026-12-14T13:47:13.036621+00:00"
+}

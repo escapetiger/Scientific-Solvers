@@ -1,0 +1,8 @@
+{
+  "action": "note",
+  "previous": "3ca862ae2499308b9d96e9bff51bfc36d54412f90c056ae603e640fffd108d29",
+  "reason": "Uncommitted main ed9c229 with prior planning edits. Verified the S11 model-specific N32 cutoffs, descriptive cost and evidence failures. Next S18 tests actual correction and fallback under controlled faults. Evidence and self-review under research/evidence/S17/.",
+  "sha256": "ebc654488220698c8efc9864bb0496c66ce599c0e20f58bd1cf145b276f72d86",
+  "task": "S17",
+  "time": "2026-12-14T14:20:06.133612+00:00"
+}

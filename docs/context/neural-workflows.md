@@ -1,6 +1,6 @@
 # Context: neural training and inference
 
-Inspect benchmark splits, normalization, input/output representations, model architecture, training/inference scripts and checkpoint schema. The source plan favors a PyTorch/DeepONet route, but installation and actual compatibility must be checked before selecting versions. Do not install every neural framework.
+Inspect benchmark splits, normalization, input/output representations, model architecture, training/inference scripts and checkpoint schema. The [Poisson pilot](../reports/2026-12-08-acceptance.md) uses PyTorch and DeepONet. Verify the selected runtime before reuse.
 
 Separate operator mapping, implementation, model/training state, inference output and PDE Solution. Reuse a suitable existing implementation where justified; checkpoint configuration/normalization and optimizer state have different purposes.
 

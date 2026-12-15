@@ -1,0 +1,24 @@
+{
+  "action": "start",
+  "authority": null,
+  "budget": "Up to two developer days, local CPU. Diagnostics 30 s each. Core and numerical checks under 3 min per suite. No released labels, training or external services.",
+  "by": "codex",
+  "inputs": [
+    "scripts/t004_reference_solvers.py",
+    "scripts/t004_final_numerics.py",
+    "docs/benchmarks/README.md",
+    "docs/benchmarks/dataset-protocol.md",
+    "src/scientific_solvers/dataset.py",
+    "src/scientific_solvers/contracts.py",
+    "pyproject.toml"
+  ],
+  "outputs": [
+    "research/contracts/transport-v1.json",
+    "src/scientific_solvers/transport.py",
+    "tests/test_transport.py"
+  ],
+  "previous": "40f1a9b0080cbbe6722296cb47d5b16a84805cb861695b4ba6770b9c061d88a3",
+  "sha256": "e78f680e7137e2e22cd4889be55e698b13fc284fe0d1c37e1d9b38be2c9e6def",
+  "task": "S07",
+  "time": "2026-12-14T13:39:52.748547+00:00"
+}

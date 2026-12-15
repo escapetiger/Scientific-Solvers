@@ -1,0 +1,1915 @@
+{
+  "scope": "Stage 1 ID validation only, one pair per group, no final labels",
+  "threshold": 0.05,
+  "score_sha256": "526a169445399e3ba7f55831445207233f42d60ddd9bd03b8dcf8cc783a3158c",
+  "job_sha256": "695d575510abfc0fffd9888e36910f2b0bfeec5bd259109802173d72fb65a46f",
+  "execution": {
+    "files": {
+      "execution.json": "f5a0c068ac2ad00b0a83269d2178d74d522b1d2c407cd435cf4591f00fda32e5",
+      "heat.json": "6fd6b1dd3bb24a173ce612065177df88a4e93413b0196c0a0c0257e759d2f021",
+      "poisson.json": "6f66076d51f3df9204d9b12f96750f22e754fbb667ff1bdfb0c1007b2b8102de",
+      "transport.json": "eaf54c1f286cdd4aea49d2285f212ae5f0421a93c6ad9f07f4be0c54d89288e9"
+    },
+    "wall_seconds": 11.861897844006307
+  },
+  "models": {
+    "heat": "db20661691edb54ff2cf467c52b9d53a1b83e09b788178cb2b700280d5c33676",
+    "poisson": "3330fe7aa76043f00d5b0a750f1f3ea23f80af2313b679c25ee99046a9f1b605",
+    "transport": "03c8b0fd642e108ab11b1123ed705aadcec78e405d636fbe29bb9e0cc2ffe284"
+  },
+  "families": {
+    "heat": {
+      "summary": {
+        "classical": {
+          "attempts": 32,
+          "mean": 0.0021143172963818645,
+          "median_seconds": 0.04932556449784897,
+          "p95_seconds": 0.07554108399199322,
+          "pass_interval": [
+            0.8928208017449293,
+            1.0
+          ],
+          "passed": 32,
+          "total_seconds": 2.0088709779665805,
+          "unverified": 0,
+          "worst": 0.002358040309977807
+        },
+        "neural": {
+          "attempts": 32,
+          "mean": 0.0023007727388569895,
+          "median_seconds": 0.0022326030011754483,
+          "p95_seconds": 0.003899567003827542,
+          "pass_interval": [
+            0.8928208017449293,
+            1.0
+          ],
+          "passed": 32,
+          "total_seconds": 0.07558165704540443,
+          "unverified": 0,
+          "worst": 0.002476510159309878
+        }
+      },
+      "load_seconds": 0.006266983997193165,
+      "pairs": [
+        {
+          "case": "4b3be430d9232788f4242bb4f149ae6aa7006a59f8cd5b483d2c377b7634f00f",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0021682137898316888,
+          "wall_seconds": 0.35945632100629155
+        },
+        {
+          "case": "4b3be430d9232788f4242bb4f149ae6aa7006a59f8cd5b483d2c377b7634f00f",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002372727975732977,
+          "wall_seconds": 0.0028635740018216893
+        },
+        {
+          "case": "8ab92057bdb8aea54b9b4b5559b7de839a60de52b8fad6e1c0646105dca9e330",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.002391031955342478,
+          "wall_seconds": 0.0049561610067030415
+        },
+        {
+          "case": "8ab92057bdb8aea54b9b4b5559b7de839a60de52b8fad6e1c0646105dca9e330",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0019128353627014148,
+          "wall_seconds": 0.04695182599243708
+        },
+        {
+          "case": "49ed80ebe9cf53e69d5486cf763663e3ef061990811f355131870e4737d5f596",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0020063620557012087,
+          "wall_seconds": 0.04652792999695521
+        },
+        {
+          "case": "49ed80ebe9cf53e69d5486cf763663e3ef061990811f355131870e4737d5f596",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0023511045160674884,
+          "wall_seconds": 0.0019690790068125352
+        },
+        {
+          "case": "7479add228215327a02f5548b9f7309554900a5493e7f744d426182977531912",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0023327325602474215,
+          "wall_seconds": 0.0015221859939629212
+        },
+        {
+          "case": "7479add228215327a02f5548b9f7309554900a5493e7f744d426182977531912",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0019398269360825166,
+          "wall_seconds": 0.056590403997688554
+        },
+        {
+          "case": "a516f3d0efddf0cbd87af832e009ea6a6bb56b0c9f68f653baad88f0f504a615",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0020345713535622665,
+          "wall_seconds": 0.05472542200004682
+        },
+        {
+          "case": "a516f3d0efddf0cbd87af832e009ea6a6bb56b0c9f68f653baad88f0f504a615",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0023792265760385865,
+          "wall_seconds": 0.0021760969975730404
+        },
+        {
+          "case": "90e9fa8cbf355417785dce80db3b33da5fe57771247328ac0a15ecb1d2ee137c",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.002476510159309878,
+          "wall_seconds": 0.0015617720055161044
+        },
+        {
+          "case": "90e9fa8cbf355417785dce80db3b33da5fe57771247328ac0a15ecb1d2ee137c",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002293455465965631,
+          "wall_seconds": 0.07190159099991433
+        },
+        {
+          "case": "510aac2135fe692ac582d82086d6e5b474c8375d67e35fdb367a4bae1560b980",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0019773091500781483,
+          "wall_seconds": 0.07554108399199322
+        },
+        {
+          "case": "510aac2135fe692ac582d82086d6e5b474c8375d67e35fdb367a4bae1560b980",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002403750120902664,
+          "wall_seconds": 0.0024007239990169182
+        },
+        {
+          "case": "361e230b2fb1e0b7f45d0e60a73aec33e94aa6d81b84953cbd65c34e78c4d02b",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0023560994415308813,
+          "wall_seconds": 0.001873494009487331
+        },
+        {
+          "case": "361e230b2fb1e0b7f45d0e60a73aec33e94aa6d81b84953cbd65c34e78c4d02b",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0020119868082711613,
+          "wall_seconds": 0.05398606300877873
+        },
+        {
+          "case": "ef0bcd6c77192833d296ad92d8164aaa8f46fa95a10e85d153656263702f7a08",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.001947914547505914,
+          "wall_seconds": 0.0692357189982431
+        },
+        {
+          "case": "ef0bcd6c77192833d296ad92d8164aaa8f46fa95a10e85d153656263702f7a08",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002415861491802247,
+          "wall_seconds": 0.002842828005668707
+        },
+        {
+          "case": "3ee70837c208b2a33dd8522e3246ed4a4614e3fa017c385371199585ede7ab5c",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.002445431889693264,
+          "wall_seconds": 0.0017584029992576689
+        },
+        {
+          "case": "3ee70837c208b2a33dd8522e3246ed4a4614e3fa017c385371199585ede7ab5c",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002154755874221934,
+          "wall_seconds": 0.04645704400900286
+        },
+        {
+          "case": "9142485d1665c58c0ce9ad5b79297ed7c46e658ef5cbea4c1fb66707ecabe178",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.002124334363802328,
+          "wall_seconds": 0.047985601995605975
+        },
+        {
+          "case": "9142485d1665c58c0ce9ad5b79297ed7c46e658ef5cbea4c1fb66707ecabe178",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0018856015615474433,
+          "wall_seconds": 0.0019197740039089695
+        },
+        {
+          "case": "abce531b952e77e626c2e630fafcfa5adabe4a21ab5cabdbd1bce342675d926c",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.001875605084797535,
+          "wall_seconds": 0.002289109004777856
+        },
+        {
+          "case": "abce531b952e77e626c2e630fafcfa5adabe4a21ab5cabdbd1bce342675d926c",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.00213458710031044,
+          "wall_seconds": 0.04998214999795891
+        },
+        {
+          "case": "352fd9e4dc4b12eaf2d032c0647fa88c3fb084b9c712d7dae3fe9e0e4861a2a8",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.002244811745523329,
+          "wall_seconds": 0.04590678898966871
+        },
+        {
+          "case": "352fd9e4dc4b12eaf2d032c0647fa88c3fb084b9c712d7dae3fe9e0e4861a2a8",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002426562287533722,
+          "wall_seconds": 0.0026244830078212544
+        },
+        {
+          "case": "e90abc277976473fbd3ce291d46cf5d08097cb081471089dac326052d362a373",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.00247158578439874,
+          "wall_seconds": 0.003117455999017693
+        },
+        {
+          "case": "e90abc277976473fbd3ce291d46cf5d08097cb081471089dac326052d362a373",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002009130909809904,
+          "wall_seconds": 0.05403786500392016
+        },
+        {
+          "case": "39b396be10055901e616e2bd0fa5f7d169728932329c0c6d031595065d4169e0",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.001991425588437799,
+          "wall_seconds": 0.04864109698974062
+        },
+        {
+          "case": "39b396be10055901e616e2bd0fa5f7d169728932329c0c6d031595065d4169e0",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0024431292134524793,
+          "wall_seconds": 0.001952596998307854
+        },
+        {
+          "case": "38fb3fe3261cc8783a50908e56bfab7369f199112d1afd9ab98bea4b418846cf",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0023460182295411505,
+          "wall_seconds": 0.001802714992663823
+        },
+        {
+          "case": "38fb3fe3261cc8783a50908e56bfab7369f199112d1afd9ab98bea4b418846cf",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0020085549384961897,
+          "wall_seconds": 0.04866897899773903
+        },
+        {
+          "case": "6c65b63cbc1b58181d07b0f8cf7e855abaa2cad02ebf71b7f43d7f6b811fa506",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0021831028614413975,
+          "wall_seconds": 0.04738487598660868
+        },
+        {
+          "case": "6c65b63cbc1b58181d07b0f8cf7e855abaa2cad02ebf71b7f43d7f6b811fa506",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002227072572478021,
+          "wall_seconds": 0.0018790269969031215
+        },
+        {
+          "case": "c334e810b0cc433288adbb9e8fa6f1fd7652cf299abcb8244017836b50a45c70",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.002339722052290143,
+          "wall_seconds": 0.0021013530058553442
+        },
+        {
+          "case": "c334e810b0cc433288adbb9e8fa6f1fd7652cf299abcb8244017836b50a45c70",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0022532423470213994,
+          "wall_seconds": 0.0484682270034682
+        },
+        {
+          "case": "04af844e01483233e9ff7fa2c28806b7474c65a3f88f6f53835023589e4c5409",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0021527699124859307,
+          "wall_seconds": 0.04437661499832757
+        },
+        {
+          "case": "04af844e01483233e9ff7fa2c28806b7474c65a3f88f6f53835023589e4c5409",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.00245124356471829,
+          "wall_seconds": 0.0019407190120546147
+        },
+        {
+          "case": "71a43d73a08253f4cd8b7debb74550c6262c1d373be6605eef9c3267628a6b66",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.002438500341147938,
+          "wall_seconds": 0.0014851019950583577
+        },
+        {
+          "case": "71a43d73a08253f4cd8b7debb74550c6262c1d373be6605eef9c3267628a6b66",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002201374591671717,
+          "wall_seconds": 0.04394293000223115
+        },
+        {
+          "case": "628ef20c61e0b7b09e4c708768c438f5bbb3a98c5e33a1f5ea2641d42cb6b6f8",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0019480877696299006,
+          "wall_seconds": 0.04708463299903087
+        },
+        {
+          "case": "628ef20c61e0b7b09e4c708768c438f5bbb3a98c5e33a1f5ea2641d42cb6b6f8",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002336489577918618,
+          "wall_seconds": 0.0025141319929389283
+        },
+        {
+          "case": "e4595104732337f180e5266bb24a05fa69aa3a1e92c5cab4193c07ac2eccf4a1",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0024197314840654818,
+          "wall_seconds": 0.002527201999328099
+        },
+        {
+          "case": "e4595104732337f180e5266bb24a05fa69aa3a1e92c5cab4193c07ac2eccf4a1",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0021532068640685866,
+          "wall_seconds": 0.04555024400178809
+        },
+        {
+          "case": "1f019c06293ad85c0ebd7ca467649fab9f500be32627c5bb0ea14ad66c46fcd2",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.002182980287677858,
+          "wall_seconds": 0.042559058987535536
+        },
+        {
+          "case": "1f019c06293ad85c0ebd7ca467649fab9f500be32627c5bb0ea14ad66c46fcd2",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0024582365379613373,
+          "wall_seconds": 0.002012494995142333
+        },
+        {
+          "case": "d8b33cf415655d058332338606afd0dc6b7f9a14191e07d2c5e405f3a1357814",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0024361590742410172,
+          "wall_seconds": 0.00158361200010404
+        },
+        {
+          "case": "d8b33cf415655d058332338606afd0dc6b7f9a14191e07d2c5e405f3a1357814",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0021187522363262483,
+          "wall_seconds": 0.047495246995822527
+        },
+        {
+          "case": "2b6ee8b5557453e502235581595b1aaa6d89f680305747755922ff884d8701bd",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.002285652613089633,
+          "wall_seconds": 0.05855832199449651
+        },
+        {
+          "case": "2b6ee8b5557453e502235581595b1aaa6d89f680305747755922ff884d8701bd",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002450571254786132,
+          "wall_seconds": 0.002616951009258628
+        },
+        {
+          "case": "bdbd744613587f55e8fac136019c36ff38085bc273a19d13adff815c2f5d1d02",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0019334668149049044,
+          "wall_seconds": 0.0023387539986288175
+        },
+        {
+          "case": "bdbd744613587f55e8fac136019c36ff38085bc273a19d13adff815c2f5d1d02",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0021427738855465403,
+          "wall_seconds": 0.04287549799482804
+        },
+        {
+          "case": "b94629295e841a09d1d96082f49f5299b59753e32ffd1876bbc5e2cf8ab7f632",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.002183621490499812,
+          "wall_seconds": 0.050757903009071015
+        },
+        {
+          "case": "b94629295e841a09d1d96082f49f5299b59753e32ffd1876bbc5e2cf8ab7f632",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0019502691020364094,
+          "wall_seconds": 0.0022912300046300516
+        },
+        {
+          "case": "cb2abf825cd058e4e86779805ba900e6e2ce224c6d1bb6acb7fa4ae02fe4ca49",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.002104752571742363,
+          "wall_seconds": 0.003007496998179704
+        },
+        {
+          "case": "cb2abf825cd058e4e86779805ba900e6e2ce224c6d1bb6acb7fa4ae02fe4ca49",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002358040309977807,
+          "wall_seconds": 0.06330089799303096
+        },
+        {
+          "case": "64278ea12fce09d2618cedaae47d68c84c23231e7dbd6021582ee3a2edfa0158",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0021676557587568747,
+          "wall_seconds": 0.05463273701025173
+        },
+        {
+          "case": "64278ea12fce09d2618cedaae47d68c84c23231e7dbd6021582ee3a2edfa0158",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0019413168079182705,
+          "wall_seconds": 0.002927395995357074
+        },
+        {
+          "case": "b17293c1dd875a9ea1131b63aa44825312d6fa4544ec27d70e546ee552b85936",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.002042323902792875,
+          "wall_seconds": 0.003899567003827542
+        },
+        {
+          "case": "b17293c1dd875a9ea1131b63aa44825312d6fa4544ec27d70e546ee552b85936",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002316514273111946,
+          "wall_seconds": 0.06568219501059502
+        },
+        {
+          "case": "92fc69bb71d2ddb56eebb5306401b1f4604ff310cbbbb9444d0434083b2568ef",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0020781524172859204,
+          "wall_seconds": 0.06601676100399345
+        },
+        {
+          "case": "92fc69bb71d2ddb56eebb5306401b1f4604ff310cbbbb9444d0434083b2568ef",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002411056679356772,
+          "wall_seconds": 0.002041287996689789
+        },
+        {
+          "case": "11742bdfa9062242cf4254114aa992bf93da72f1230e6a7ae94b3a381c728e1d",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0023108364571261374,
+          "wall_seconds": 0.0027848800091305748
+        },
+        {
+          "case": "11742bdfa9062242cf4254114aa992bf93da72f1230e6a7ae94b3a381c728e1d",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0019721498753262224,
+          "wall_seconds": 0.06358894699951634
+        }
+      ]
+    },
+    "poisson": {
+      "summary": {
+        "classical": {
+          "attempts": 32,
+          "mean": 0.0027989866442177974,
+          "median_seconds": 0.03335504900314845,
+          "p95_seconds": 0.13821417500730604,
+          "pass_interval": [
+            0.8928208017449293,
+            1.0
+          ],
+          "passed": 32,
+          "total_seconds": 3.9561212230328238,
+          "unverified": 0,
+          "worst": 0.002971101478872191
+        },
+        "neural": {
+          "attempts": 32,
+          "mean": 0.004078046519309673,
+          "median_seconds": 0.0016541354998480529,
+          "p95_seconds": 0.002762049000011757,
+          "pass_interval": [
+            0.8928208017449293,
+            1.0
+          ],
+          "passed": 32,
+          "total_seconds": 0.05597938002028968,
+          "unverified": 0,
+          "worst": 0.03697836361350597
+        }
+      },
+      "load_seconds": 0.010830924002220854,
+      "pairs": [
+        {
+          "case": "e69a24f96b5e74040745873fce518644346125335775e1f6af60a4ad7d271595",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.002852775561429113,
+          "wall_seconds": 2.7744787380070193
+        },
+        {
+          "case": "e69a24f96b5e74040745873fce518644346125335775e1f6af60a4ad7d271595",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.001900604730200849,
+          "wall_seconds": 0.005304085003444925
+        },
+        {
+          "case": "638ef0db3518efa422993fd91d337c3a734f026c4f8ced82746440740de506d7",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0014972409466517743,
+          "wall_seconds": 0.0020896740024909377
+        },
+        {
+          "case": "638ef0db3518efa422993fd91d337c3a734f026c4f8ced82746440740de506d7",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0027033510750503436,
+          "wall_seconds": 0.033159936996526085
+        },
+        {
+          "case": "3e96b3eba2ff9c55f48f4ca85ebd07f505d1530ef55b0d908be41470061ddd7a",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0028328456241325604,
+          "wall_seconds": 0.03042419299890753
+        },
+        {
+          "case": "3e96b3eba2ff9c55f48f4ca85ebd07f505d1530ef55b0d908be41470061ddd7a",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.017723727829102025,
+          "wall_seconds": 0.0016505280073033646
+        },
+        {
+          "case": "74ac54b2744108d12343b88ff7f18bf94a4e77f31cc5c6365f721eb954277ce4",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.003141235284311085,
+          "wall_seconds": 0.0012629030097741634
+        },
+        {
+          "case": "74ac54b2744108d12343b88ff7f18bf94a4e77f31cc5c6365f721eb954277ce4",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002795707733050587,
+          "wall_seconds": 0.03863864099548664
+        },
+        {
+          "case": "2677ca3daa09d605c64b6fc8c3680df82b5bbb992de6d24584f42d844904614b",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0028895629792695093,
+          "wall_seconds": 0.032018136989790946
+        },
+        {
+          "case": "2677ca3daa09d605c64b6fc8c3680df82b5bbb992de6d24584f42d844904614b",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002166159147302764,
+          "wall_seconds": 0.0017037869984051213
+        },
+        {
+          "case": "8786f75c17b6d3a7b407c2d2587416bfa6f4d78a18106b11f8535357e72defd1",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0018522126020219212,
+          "wall_seconds": 0.0015446480101672933
+        },
+        {
+          "case": "8786f75c17b6d3a7b407c2d2587416bfa6f4d78a18106b11f8535357e72defd1",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0028849900467474805,
+          "wall_seconds": 0.037073801999213174
+        },
+        {
+          "case": "41ee02d46cf3f80a927cb38e12f93e0b6624906fceaf388d0493f06e8fc92377",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0027401506616766937,
+          "wall_seconds": 0.030242223001550883
+        },
+        {
+          "case": "41ee02d46cf3f80a927cb38e12f93e0b6624906fceaf388d0493f06e8fc92377",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0015549637707314033,
+          "wall_seconds": 0.0017933820054167882
+        },
+        {
+          "case": "8d827bab346a4f27977a1152713eac1e70671d38d5c27c6c488d29ebdce1d535",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.002950744199081003,
+          "wall_seconds": 0.001212695991853252
+        },
+        {
+          "case": "8d827bab346a4f27977a1152713eac1e70671d38d5c27c6c488d29ebdce1d535",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0027069668421462515,
+          "wall_seconds": 0.03141285000310745
+        },
+        {
+          "case": "0d609979f126e30f03ca8940c9cc19888f95c9a69aee747a27f2a184d8568c55",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0027036595065701757,
+          "wall_seconds": 0.03205244799028151
+        },
+        {
+          "case": "0d609979f126e30f03ca8940c9cc19888f95c9a69aee747a27f2a184d8568c55",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0015790019057920627,
+          "wall_seconds": 0.00239014599355869
+        },
+        {
+          "case": "664223487c51e165edda32e1e7f174c1f753b5ff2c7b9e19c857b64c4b1bb9ae",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.003157468575898808,
+          "wall_seconds": 0.0013234389916760847
+        },
+        {
+          "case": "664223487c51e165edda32e1e7f174c1f753b5ff2c7b9e19c857b64c4b1bb9ae",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0029162412683132266,
+          "wall_seconds": 0.13821417500730604
+        },
+        {
+          "case": "009dab009ffe793b834ee5d1ac634b8c3f8cef6cfab0e2d7b1cca15afd3d8c58",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0027017768376007556,
+          "wall_seconds": 0.033082294001360424
+        },
+        {
+          "case": "009dab009ffe793b834ee5d1ac634b8c3f8cef6cfab0e2d7b1cca15afd3d8c58",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0012691266141069504,
+          "wall_seconds": 0.0016713049990357831
+        },
+        {
+          "case": "1a00ca281d90e3b98b25b5489298b978ce639fbbe11516c1156c21245d8de0cd",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.00220501403859063,
+          "wall_seconds": 0.0012868920020991936
+        },
+        {
+          "case": "1a00ca281d90e3b98b25b5489298b978ce639fbbe11516c1156c21245d8de0cd",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002709272727974457,
+          "wall_seconds": 0.03729635699710343
+        },
+        {
+          "case": "de6549ccb952991831dff5b19f23b797bc52c0c07ec313116fa239cd0808276d",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0028835156502597225,
+          "wall_seconds": 0.03456318700045813
+        },
+        {
+          "case": "de6549ccb952991831dff5b19f23b797bc52c0c07ec313116fa239cd0808276d",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.009056748041838033,
+          "wall_seconds": 0.0017208830104209483
+        },
+        {
+          "case": "0cac99c4d74601b23bf40b90a0dc2b26b5e31372ded011d4e1daabfc45ed758f",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.00257948787211818,
+          "wall_seconds": 0.0013814440026180819
+        },
+        {
+          "case": "0cac99c4d74601b23bf40b90a0dc2b26b5e31372ded011d4e1daabfc45ed758f",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0028417335274104733,
+          "wall_seconds": 0.032924568993621506
+        },
+        {
+          "case": "d3214260730317f69ef9e58e062a8d846d33c0b6b37101bbb01870b127e83ddb",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0027102927961865685,
+          "wall_seconds": 0.03345586200885009
+        },
+        {
+          "case": "d3214260730317f69ef9e58e062a8d846d33c0b6b37101bbb01870b127e83ddb",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0016358627412896174,
+          "wall_seconds": 0.0017094110080506653
+        },
+        {
+          "case": "0bc7da974c8ffb66f2f9043c0746f2d85582a92b097a0fd5e188187702e7361c",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0022419359500675255,
+          "wall_seconds": 0.0012116870057070628
+        },
+        {
+          "case": "0bc7da974c8ffb66f2f9043c0746f2d85582a92b097a0fd5e188187702e7361c",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0027204202405894462,
+          "wall_seconds": 0.03255130199249834
+        },
+        {
+          "case": "ea7879165befc12b6dbfd7312ff7c459d3e1dbefde01fc98fc286e983936d49d",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0027799375575162087,
+          "wall_seconds": 0.03325423599744681
+        },
+        {
+          "case": "ea7879165befc12b6dbfd7312ff7c459d3e1dbefde01fc98fc286e983936d49d",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0017407726914329714,
+          "wall_seconds": 0.0016438059974461794
+        },
+        {
+          "case": "5a9abc95544fe1150061951535bd104eb0bc856f5be8a17152fb787f5c4f4f28",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.03697836361350597,
+          "wall_seconds": 0.0012746360007440671
+        },
+        {
+          "case": "5a9abc95544fe1150061951535bd104eb0bc856f5be8a17152fb787f5c4f4f28",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002737949984523457,
+          "wall_seconds": 0.031199553995975293
+        },
+        {
+          "case": "9ee97501a323ac8543242912d20e39d9c3c37fa7955a8a2fd6e2ea1e2ae31376",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0029388805972292978,
+          "wall_seconds": 0.03417792799882591
+        },
+        {
+          "case": "9ee97501a323ac8543242912d20e39d9c3c37fa7955a8a2fd6e2ea1e2ae31376",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0026201041291829073,
+          "wall_seconds": 0.0017304439970757812
+        },
+        {
+          "case": "ac10729f8d4a19f80b740578f0771aaba4b6abc653ef9627a53e74daa5c12795",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.002607746929738671,
+          "wall_seconds": 0.001361136994091794
+        },
+        {
+          "case": "ac10729f8d4a19f80b740578f0771aaba4b6abc653ef9627a53e74daa5c12795",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002922662462303191,
+          "wall_seconds": 0.03185747200041078
+        },
+        {
+          "case": "c5763c320d488bbd9963bc7fdcde8a1c0b33e877c37a74ff6dec37bf2c316ed0",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0027739280205825853,
+          "wall_seconds": 0.031963996996637434
+        },
+        {
+          "case": "c5763c320d488bbd9963bc7fdcde8a1c0b33e877c37a74ff6dec37bf2c316ed0",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.003210209111116631,
+          "wall_seconds": 0.001672044993028976
+        },
+        {
+          "case": "a5b657af231d0e7780bf692519e8def806ed5fbb705da782e2e5ff2c74e9d025",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0018051006469679855,
+          "wall_seconds": 0.001327685997239314
+        },
+        {
+          "case": "a5b657af231d0e7780bf692519e8def806ed5fbb705da782e2e5ff2c74e9d025",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0028025156385008475,
+          "wall_seconds": 0.041739621010492556
+        },
+        {
+          "case": "f66c007dbc62d1c4ea8b41e2136309ee385a7c2f1b0fe5d10a52a7ffd6d79d70",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0027412728269025567,
+          "wall_seconds": 0.031672077006078325
+        },
+        {
+          "case": "f66c007dbc62d1c4ea8b41e2136309ee385a7c2f1b0fe5d10a52a7ffd6d79d70",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0011822729854465946,
+          "wall_seconds": 0.0019261120032751933
+        },
+        {
+          "case": "2aeced1b1da6a8fadbb3812f2df1d24b0673aad747d60c49faf9b9afa17bdca6",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.003077416700807228,
+          "wall_seconds": 0.0013066029932815582
+        },
+        {
+          "case": "2aeced1b1da6a8fadbb3812f2df1d24b0673aad747d60c49faf9b9afa17bdca6",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0028396780032594058,
+          "wall_seconds": 0.03190278500551358
+        },
+        {
+          "case": "3564dd69fffbf61abb8d104d8f787189ac8ab1bc4d50a3e280b80757c1538124",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.002719969084093702,
+          "wall_seconds": 0.03154527800506912
+        },
+        {
+          "case": "3564dd69fffbf61abb8d104d8f787189ac8ab1bc4d50a3e280b80757c1538124",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002361221897686098,
+          "wall_seconds": 0.0018264509999426082
+        },
+        {
+          "case": "b2dd431476f9277552d1252ca62aeab1f6e66236115de3120e89db0b020429d6",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.00327482890221809,
+          "wall_seconds": 0.0013324759929673746
+        },
+        {
+          "case": "b2dd431476f9277552d1252ca62aeab1f6e66236115de3120e89db0b020429d6",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0028282092159726325,
+          "wall_seconds": 0.04008382299798541
+        },
+        {
+          "case": "f9d00de503f972fc6fe8ae36a920703bf3b1afb93cf2c49cea7a0c739e17038e",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0028480236574906113,
+          "wall_seconds": 0.03460804300266318
+        },
+        {
+          "case": "f9d00de503f972fc6fe8ae36a920703bf3b1afb93cf2c49cea7a0c739e17038e",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0019764338248818166,
+          "wall_seconds": 0.0016577429923927411
+        },
+        {
+          "case": "221c6d6a76e4298eac98e72a27658b3bb1bb7eb5845e993f941022ce917af682",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.002386706550535094,
+          "wall_seconds": 0.0013534519966924563
+        },
+        {
+          "case": "221c6d6a76e4298eac98e72a27658b3bb1bb7eb5845e993f941022ce917af682",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002784441855661979,
+          "wall_seconds": 0.03863474000536371
+        },
+        {
+          "case": "26b8ebf46e724c7ec456b390f1b2e2f84da3c5ab50c234b10a83d06f92e796fe",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0027425276874935896,
+          "wall_seconds": 0.034566708010970615
+        },
+        {
+          "case": "26b8ebf46e724c7ec456b390f1b2e2f84da3c5ab50c234b10a83d06f92e796fe",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002053448195989279,
+          "wall_seconds": 0.002762049000011757
+        },
+        {
+          "case": "b73b1d22b7d2b8c421a59a02510002cb5632209def467d2ca3a76b94666423cd",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.003025330533685256,
+          "wall_seconds": 0.002238590008346364
+        },
+        {
+          "case": "b73b1d22b7d2b8c421a59a02510002cb5632209def467d2ca3a76b94666423cd",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0027252607552699214,
+          "wall_seconds": 0.03510372601158451
+        },
+        {
+          "case": "ed3a378fa688ae7687fe918bcd2184ace9cb5ae185387a72931a1b43f522bc90",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.002971101478872191,
+          "wall_seconds": 0.05076574700069614
+        },
+        {
+          "case": "ed3a378fa688ae7687fe918bcd2184ace9cb5ae185387a72931a1b43f522bc90",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.002590251520685038,
+          "wall_seconds": 0.0017357500037178397
+        },
+        {
+          "case": "dba5317d072060f1845499f5607dd30a1cf50b7bd644c5c97c75cca0bac9fca6",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0030957461349252584,
+          "wall_seconds": 0.001573490008013323
+        },
+        {
+          "case": "dba5317d072060f1845499f5607dd30a1cf50b7bd644c5c97c75cca0bac9fca6",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0028179507108899832,
+          "wall_seconds": 0.041456773004028946
+        }
+      ],
+      "forced": {
+        "action": "CORRECT",
+        "after": {
+          "boundary": 0.0,
+          "relative_residual": 9.265764104395791e-13,
+          "seconds": 0.017647943997872062
+        },
+        "before": {
+          "boundary": 0.0,
+          "relative_residual": 0.0019035460142390174,
+          "seconds": 0.01991899799031671
+        },
+        "case": "e69a24f96b5e74040745873fce518644346125335775e1f6af60a4ad7d271595",
+        "corrected": {
+          "absolute": [
+            0.0016939815002264167
+          ],
+          "norm": [
+            0.5938011819543155
+          ],
+          "primary": 0.002852775561428142,
+          "quadrature_difference": 3.2959746043559335e-17,
+          "relative": [
+            0.002852775561428142
+          ],
+          "times": [],
+          "weighted_ratio": 0.002852775561428142
+        },
+        "execution": {
+          "details": {
+            "assembly_seconds": 0.03824062799685635,
+            "iterations": 91,
+            "ksp_reason": 2,
+            "max_iterations": 256
+          },
+          "elapsed_seconds": 0.01912036500289105,
+          "message": "CG converged; accuracy assessed separately",
+          "producer_id": "fenicsx-parameterized-poisson",
+          "status": "SUCCESS",
+          "timing_scope": "CG setup/solve/detached export; assembly separate"
+        },
+        "forced": true,
+        "proposal": {
+          "absolute": [
+            0.0011285813352212373
+          ],
+          "norm": [
+            0.5938011819543155
+          ],
+          "primary": 0.001900604730200866,
+          "quadrature_difference": 4.380176776841438e-17,
+          "relative": [
+            0.001900604730200866
+          ],
+          "times": [],
+          "weighted_ratio": 0.001900604730200866
+        },
+        "reason": "Injected refusal of first validation proposal",
+        "wall_seconds": 0.09665490699990187
+      }
+    },
+    "transport": {
+      "summary": {
+        "classical": {
+          "attempts": 32,
+          "mean": 0.005689956826914038,
+          "median_seconds": 0.007308133004698902,
+          "p95_seconds": 0.0137510310014477,
+          "pass_interval": [
+            0.8928208017449293,
+            1.0
+          ],
+          "passed": 32,
+          "total_seconds": 0.2429025170422392,
+          "unverified": 0,
+          "worst": 0.008457853573100195
+        },
+        "neural": {
+          "attempts": 32,
+          "mean": 0.018479641899368304,
+          "median_seconds": 0.0013778379943687469,
+          "p95_seconds": 0.0022050619882065803,
+          "pass_interval": [
+            0.8425573617998744,
+            0.9944621398359969
+          ],
+          "passed": 31,
+          "total_seconds": 0.04518012498738244,
+          "unverified": 0,
+          "worst": 0.09201330261195607
+        }
+      },
+      "load_seconds": 0.006111490001785569,
+      "pairs": [
+        {
+          "case": "01d92859e77518cbcf96e072bdd1a12c172dd8d8e20acbeb6527445b8e1b7fb8",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.004434035603024815,
+          "wall_seconds": 0.00667193099798169
+        },
+        {
+          "case": "01d92859e77518cbcf96e072bdd1a12c172dd8d8e20acbeb6527445b8e1b7fb8",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.004375946736124596,
+          "wall_seconds": 0.0028728380129905418
+        },
+        {
+          "case": "f7f653c5dfffd9a124711114f8eceb08e9819740a67f5547bda6b19ba9616ecc",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.03468292312075322,
+          "wall_seconds": 0.0012757329968735576
+        },
+        {
+          "case": "f7f653c5dfffd9a124711114f8eceb08e9819740a67f5547bda6b19ba9616ecc",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.006199751429980133,
+          "wall_seconds": 0.005186584006878547
+        },
+        {
+          "case": "dd385b2171c6ba4f1bbe79c2fbf2d503019b668d5d49c53a56b31578a01c10cd",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.005254297159754409,
+          "wall_seconds": 0.005005094993975945
+        },
+        {
+          "case": "dd385b2171c6ba4f1bbe79c2fbf2d503019b668d5d49c53a56b31578a01c10cd",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0046053062374377006,
+          "wall_seconds": 0.001463382999645546
+        },
+        {
+          "case": "2d24754f3c8ceb22185bb252ca1e8cedffc09be06b65de26d39b2b1305fd41c0",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.003984371287008229,
+          "wall_seconds": 0.0010663379944162443
+        },
+        {
+          "case": "2d24754f3c8ceb22185bb252ca1e8cedffc09be06b65de26d39b2b1305fd41c0",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.004574381141421719,
+          "wall_seconds": 0.005626774000120349
+        },
+        {
+          "case": "e9b82208767c0581840a269aa70bc9e37b63ce55ac422bea6875d46e08277926",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.00602308876533875,
+          "wall_seconds": 0.011195334998774342
+        },
+        {
+          "case": "e9b82208767c0581840a269aa70bc9e37b63ce55ac422bea6875d46e08277926",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.02163948764513272,
+          "wall_seconds": 0.002001013999688439
+        },
+        {
+          "case": "f118f3ae98cc989bf30e74e740a81ae925e3e2d1e77ee2ec1611ed94c87a6ec1",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.029510446647015947,
+          "wall_seconds": 0.0010246890014968812
+        },
+        {
+          "case": "f118f3ae98cc989bf30e74e740a81ae925e3e2d1e77ee2ec1611ed94c87a6ec1",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0060180697394808524,
+          "wall_seconds": 0.007754714009934105
+        },
+        {
+          "case": "979a7036d6cc26ebc012e6614c39081222d1ed708387f23103a82c8ed85ded21",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.004660201816010949,
+          "wall_seconds": 0.008863805996952578
+        },
+        {
+          "case": "979a7036d6cc26ebc012e6614c39081222d1ed708387f23103a82c8ed85ded21",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.004544783835986011,
+          "wall_seconds": 0.0018782779952744022
+        },
+        {
+          "case": "9805b1f5ae6a6f79a7a7e7d7c0fa2afc6bbab23245df155622ce710f2cf43c9f",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.004144186615722753,
+          "wall_seconds": 0.001668277007411234
+        },
+        {
+          "case": "9805b1f5ae6a6f79a7a7e7d7c0fa2afc6bbab23245df155622ce710f2cf43c9f",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.004768427305864101,
+          "wall_seconds": 0.005397959001129493
+        },
+        {
+          "case": "0ff08a2908acdf59a769d28c56277c29168bf4666be02a1c289bffd960db818a",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.007400740088117483,
+          "wall_seconds": 0.014432208990911022
+        },
+        {
+          "case": "0ff08a2908acdf59a769d28c56277c29168bf4666be02a1c289bffd960db818a",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.04661537993615432,
+          "wall_seconds": 0.0020583389996318147
+        },
+        {
+          "case": "be23bc3dc939966f009549eec45e31f216c55ecadad14a247c57087e68ed1dd3",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.014954814482185844,
+          "wall_seconds": 0.0012215739989187568
+        },
+        {
+          "case": "be23bc3dc939966f009549eec45e31f216c55ecadad14a247c57087e68ed1dd3",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.005563643579638039,
+          "wall_seconds": 0.006794600005378015
+        },
+        {
+          "case": "f5adfee61d8cb50fac6caa6dbba513aa744aff511a359b3a3019b5610d71f336",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.004565977723017309,
+          "wall_seconds": 0.009007155997096561
+        },
+        {
+          "case": "f5adfee61d8cb50fac6caa6dbba513aa744aff511a359b3a3019b5610d71f336",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.004476563298557525,
+          "wall_seconds": 0.0018531820096541196
+        },
+        {
+          "case": "9c963da71046dd6de7140e3ee3f1623771146fcf0999faf13d604dcf85e6ed0a",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.008022077733654785,
+          "wall_seconds": 0.0012297499924898148
+        },
+        {
+          "case": "9c963da71046dd6de7140e3ee3f1623771146fcf0999faf13d604dcf85e6ed0a",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.005443697980487477,
+          "wall_seconds": 0.005445421003969386
+        },
+        {
+          "case": "6a529f8163379b39a67e390117600ba1d1c9c250ca4a7ba391bc707df289cdd8",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.004350250178967919,
+          "wall_seconds": 0.006470241001807153
+        },
+        {
+          "case": "6a529f8163379b39a67e390117600ba1d1c9c250ca4a7ba391bc707df289cdd8",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.004320190126129401,
+          "wall_seconds": 0.00179560600372497
+        },
+        {
+          "case": "3ef07123e087d03488611bf9f96a0ac2db4b47a7b130a2c8fbcc674c49b96188",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.004807186491675353,
+          "wall_seconds": 0.000920535996556282
+        },
+        {
+          "case": "3ef07123e087d03488611bf9f96a0ac2db4b47a7b130a2c8fbcc674c49b96188",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0050199885970448384,
+          "wall_seconds": 0.004434967995621264
+        },
+        {
+          "case": "9683f5175a73d1f7d49687e7b2ac4e001084d31c811bbd42bbbfeef267aac52d",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.006810947681326245,
+          "wall_seconds": 0.008606568997493014
+        },
+        {
+          "case": "9683f5175a73d1f7d49687e7b2ac4e001084d31c811bbd42bbbfeef267aac52d",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.030636713882465805,
+          "wall_seconds": 0.001444745998014696
+        },
+        {
+          "case": "3b2e26daca937f2bacf3a01e63257ec4ea3abe3fe7c77de05fe0f1a79c434aa2",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.005872381615998126,
+          "wall_seconds": 0.0008295580046251416
+        },
+        {
+          "case": "3b2e26daca937f2bacf3a01e63257ec4ea3abe3fe7c77de05fe0f1a79c434aa2",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.005105272113196222,
+          "wall_seconds": 0.003521222999552265
+        },
+        {
+          "case": "4c8b3a9c4cf98f336d1dca007d17043efa6b6453ab6f6bd7b2c2a15abead8e80",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.007296981647000528,
+          "wall_seconds": 0.008571932994527742
+        },
+        {
+          "case": "4c8b3a9c4cf98f336d1dca007d17043efa6b6453ab6f6bd7b2c2a15abead8e80",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0428063798913799,
+          "wall_seconds": 0.0012609850091394037
+        },
+        {
+          "case": "63d0bae92cf32e397cf8d3b268c9d94d36ed520f8dba91be4052592ace6bc433",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.03406593906528358,
+          "wall_seconds": 0.0008250110113294795
+        },
+        {
+          "case": "63d0bae92cf32e397cf8d3b268c9d94d36ed520f8dba91be4052592ace6bc433",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.006167069735778484,
+          "wall_seconds": 0.0044515629997476935
+        },
+        {
+          "case": "ea4c97da74df70103c0e6709b8f3351a51930e3d45f4e72cab5c729ab3e8d8a7",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.0055265556153789395,
+          "wall_seconds": 0.007638268012669869
+        },
+        {
+          "case": "ea4c97da74df70103c0e6709b8f3351a51930e3d45f4e72cab5c729ab3e8d8a7",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.011517017354781561,
+          "wall_seconds": 0.0014139510021777824
+        },
+        {
+          "case": "789967dfcc4270d7a6308ae45702c2a41e62f1d93da78ae4b09d64898abc495d",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.004930924201487726,
+          "wall_seconds": 0.0008736449963180348
+        },
+        {
+          "case": "789967dfcc4270d7a6308ae45702c2a41e62f1d93da78ae4b09d64898abc495d",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.005021318350571267,
+          "wall_seconds": 0.007499883999116719
+        },
+        {
+          "case": "1eb3feeaaa8be7073dec1ff96bc761c9fd678fe9840fd33c973071c96dc8ccea",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.005483949588047302,
+          "wall_seconds": 0.009172582009341568
+        },
+        {
+          "case": "1eb3feeaaa8be7073dec1ff96bc761c9fd678fe9840fd33c973071c96dc8ccea",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.008656080955942636,
+          "wall_seconds": 0.0014404919929802418
+        },
+        {
+          "case": "d9955679cc62e66b7f2bfc5741389e3688a5012c8fd892adcd544b2f0790562c",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.004143125732839525,
+          "wall_seconds": 0.0007812709955032915
+        },
+        {
+          "case": "d9955679cc62e66b7f2bfc5741389e3688a5012c8fd892adcd544b2f0790562c",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.005131380130237447,
+          "wall_seconds": 0.0044514460023492575
+        },
+        {
+          "case": "63a9d6a370188f35305cd06c4af7effc25f68f05f735a1e743d2f6d729df1563",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.005424114505675067,
+          "wall_seconds": 0.007788842005538754
+        },
+        {
+          "case": "63a9d6a370188f35305cd06c4af7effc25f68f05f735a1e743d2f6d729df1563",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.008953691400415695,
+          "wall_seconds": 0.0013744659954681993
+        },
+        {
+          "case": "e979bfabc7888c5c8dfde0f4dd079f6bbbb78c866ef1b9c5d79e70b5c2a0efa2",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.00557314322695908,
+          "wall_seconds": 0.0008287789969472215
+        },
+        {
+          "case": "e979bfabc7888c5c8dfde0f4dd079f6bbbb78c866ef1b9c5d79e70b5c2a0efa2",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.005066775401616746,
+          "wall_seconds": 0.004149376007262617
+        },
+        {
+          "case": "65d84d063b56adcf50cc1c1aec2885869a046275b88b38418b83340273fd2a00",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.007563672645316785,
+          "wall_seconds": 0.011424040989368223
+        },
+        {
+          "case": "65d84d063b56adcf50cc1c1aec2885869a046275b88b38418b83340273fd2a00",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.04456622719134362,
+          "wall_seconds": 0.0022050619882065803
+        },
+        {
+          "case": "9a4e7d9deb712ecd9fc127ffd9cc269e0a8e47649502beea8a5e72c77755049a",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.007280504371046347,
+          "wall_seconds": 0.0014168289926601574
+        },
+        {
+          "case": "9a4e7d9deb712ecd9fc127ffd9cc269e0a8e47649502beea8a5e72c77755049a",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.005046008851897026,
+          "wall_seconds": 0.005905131998588331
+        },
+        {
+          "case": "9a802e610eb5c2e7016276f2bc243c70c93e5683c1f0e04c8c5c90b5a6ebedb2",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.006702397072800885,
+          "wall_seconds": 0.008124833009787835
+        },
+        {
+          "case": "9a802e610eb5c2e7016276f2bc243c70c93e5683c1f0e04c8c5c90b5a6ebedb2",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.032797182916408096,
+          "wall_seconds": 0.0016980910004349425
+        },
+        {
+          "case": "7ef6863f2bd74e7a370e62fefa91e0aca87eb5e7510889b8a865c13624703588",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "FAIL",
+          "relative_error": 0.09201330261195607,
+          "wall_seconds": 0.001311525993514806
+        },
+        {
+          "case": "7ef6863f2bd74e7a370e62fefa91e0aca87eb5e7510889b8a865c13624703588",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.008457853573100195,
+          "wall_seconds": 0.012711090996162966
+        },
+        {
+          "case": "db62cea4ba0cfa3ac98395e309b3a83af7eddd8818019113785fbb41518965d6",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.004577025595448304,
+          "wall_seconds": 0.007116382010281086
+        },
+        {
+          "case": "db62cea4ba0cfa3ac98395e309b3a83af7eddd8818019113785fbb41518965d6",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.0044856159265237025,
+          "wall_seconds": 0.0013812099932692945
+        },
+        {
+          "case": "154a14746efe056eca0493ddbfe8134e6d106f523701f5b14462cb9c46469484",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.008319171300398833,
+          "wall_seconds": 0.0008489880128763616
+        },
+        {
+          "case": "154a14746efe056eca0493ddbfe8134e6d106f523701f5b14462cb9c46469484",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.005673181049620777,
+          "wall_seconds": 0.0061429630004568025
+        },
+        {
+          "case": "f7df998c47f02ef2ef35326e9ecbcc2cabef2f13e53c5e857ce1a5889ef5f237",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.006017236010400263,
+          "wall_seconds": 0.0137510310014477
+        },
+        {
+          "case": "f7df998c47f02ef2ef35326e9ecbcc2cabef2f13e53c5e857ce1a5889ef5f237",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.008796083990433716,
+          "wall_seconds": 0.0018977809959324077
+        },
+        {
+          "case": "959b7e7cdf607c38b7c61636769f233af2aa13355296312c991a0d1e7842f096",
+          "route": "neural",
+          "execution": "SUCCESS",
+          "position": 0,
+          "validation": "PASS",
+          "relative_error": 0.04525139095058333,
+          "wall_seconds": 0.0010181969992117956
+        },
+        {
+          "case": "959b7e7cdf607c38b7c61636769f233af2aa13355296312c991a0d1e7842f096",
+          "route": "classical",
+          "execution": "SUCCESS",
+          "position": 1,
+          "validation": "PASS",
+          "relative_error": 0.006730327785687914,
+          "wall_seconds": 0.009588565008016303
+        }
+      ]
+    }
+  }
+}

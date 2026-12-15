@@ -1,0 +1,8 @@
+{
+  "action": "note",
+  "previous": "9723d82b178e77ab1c3cf5b13b2c172e687ccbab9970283d0d62551d05ce5a8d",
+  "reason": "Uncommitted main ed9c229 with prior planning edits. Verified three isolated trial records and replicas. One transport validation miss. Continue S13 without calibration or final data. Evidence and self-review under research/evidence/S11/.",
+  "sha256": "da5a961109c1e101c46e18a74f12cf66a6fbe942ab8d550f55319e7c59d3cadc",
+  "task": "S11",
+  "time": "2026-12-14T14:06:47.208862+00:00"
+}

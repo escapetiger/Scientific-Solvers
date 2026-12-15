@@ -1,0 +1,35 @@
+{
+  "action": "start",
+  "authority": null,
+  "budget": "Local real float64 CPU one thread, 64 designated calibration trajectories and 8 paired validation groups both signs plus separate faults, shifted and CFL tests. Three preparations or replays per stage at 300 s and 256 MiB outputs each. N512, CFL <=0.5. Gate on cumulative raw midpoint vs upwind state defect with rank 62 excess-error margin. One limited flux correction and one conservative fallback suffix. No final inputs or labels.",
+  "by": "codex",
+  "inputs": [
+    "research/contracts/stage1-models.json",
+    "src/scientific_solvers/strategy.py",
+    "src/scientific_solvers/trajectory.py",
+    "src/scientific_solvers/transport.py",
+    "src/scientific_solvers/contracts.py",
+    "src/scientific_solvers/comparison.py",
+    "src/scientific_solvers/dataset.py",
+    "src/scientific_solvers/splits.py",
+    "src/scientific_solvers/transient_partition.py",
+    "src/scientific_solvers/_spectral_torch.py",
+    "src/scientific_solvers/validation.py",
+    "docs/development/hybrid-routes.md",
+    "docs/project/test-schedule-v2.md",
+    "pyproject.toml"
+  ],
+  "outputs": [
+    "src/scientific_solvers/coordinated_transport.py",
+    "src/scientific_solvers/_transport_torch.py",
+    "scripts/transport_comparison.py",
+    "tests/test_coordinated_transport.py",
+    "docs/development/transport-routes.md",
+    "research/contracts/transport-calibration.json",
+    "research/contracts/transport-routes.json"
+  ],
+  "previous": "63c02c552c24cc2514c32a4859ce7fc077b0153f630c1911724f4e27d3763b77",
+  "sha256": "c271f98478a93dd671fc3475dc873772dfee2397d2cb5b97460e0df05373e423",
+  "task": "S22",
+  "time": "2026-12-14T15:23:47.921486+00:00"
+}

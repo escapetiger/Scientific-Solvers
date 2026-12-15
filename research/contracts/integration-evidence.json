@@ -1,0 +1,2250 @@
+{
+  "denied": 12,
+  "load_seconds": {
+    "heat": 0.021908990005613305,
+    "poisson": 1.051450830011163,
+    "transport": 0.0280638340045698
+  },
+  "matrix_sha256": "2a423b82cf0b19dd9644b23f60c4d5ed7164159b935f5785868e36941687d514",
+  "nominal": {
+    "heat": {
+      "classical": {
+        "id": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0021582408972414774,
+          "measured": 2,
+          "median_seconds": 0.022328997001750395,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0015042749818323727,
+          "measured": 2,
+          "median_seconds": 0.08072247700329171,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.002214548148950334,
+          "measured": 2,
+          "median_seconds": 0.023287777999939863,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0038169180046316855,
+          "measured": 2,
+          "median_seconds": 0.028716539003653452,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      },
+      "cold_correction": {
+        "id": {
+          "accepted": 2,
+          "corrections": 0,
+          "direct": 2,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.002077069606909202,
+          "measured": 2,
+          "median_seconds": 0.019945583000662737,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.001504274981745383,
+          "measured": 2,
+          "median_seconds": 0.04422681350115454,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0022145481485077137,
+          "measured": 2,
+          "median_seconds": 0.035697725499630906,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.003816918004660551,
+          "measured": 2,
+          "median_seconds": 0.043664053999236785,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      },
+      "corrected": {
+        "id": {
+          "accepted": 0,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0021582408969821006,
+          "measured": 2,
+          "median_seconds": 0.21818301199527923,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 0,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.001504274982564347,
+          "measured": 2,
+          "median_seconds": 0.024782363005215302,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 0,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0022145481483295277,
+          "measured": 2,
+          "median_seconds": 0.02152532199397683,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 0,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0038169180035377117,
+          "measured": 2,
+          "median_seconds": 0.027253133499471005,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      },
+      "hybrid": {
+        "id": {
+          "accepted": 2,
+          "corrections": 0,
+          "direct": 2,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.002077069606909202,
+          "measured": 2,
+          "median_seconds": 0.02203824600292137,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.00150427498174539,
+          "measured": 2,
+          "median_seconds": 0.04277693650510628,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.002214548148507736,
+          "measured": 2,
+          "median_seconds": 0.036979581498599146,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.003816918004660421,
+          "measured": 2,
+          "median_seconds": 0.04084600899659563,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      },
+      "neural": {
+        "id": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.002392291538708061,
+          "measured": 2,
+          "median_seconds": 0.0017160575007437728,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0013651869396924326,
+          "measured": 2,
+          "median_seconds": 0.002198424997914117,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.002351481503933192,
+          "measured": 2,
+          "median_seconds": 0.0021721094963140786,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.005174134397785278,
+          "measured": 2,
+          "median_seconds": 0.0029495615017367527,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      },
+      "no_correction": {
+        "id": {
+          "accepted": 2,
+          "corrections": 0,
+          "direct": 2,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.002077069606909202,
+          "measured": 2,
+          "median_seconds": 0.020998132502427325,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 2,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 2,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0015042749818323727,
+          "measured": 2,
+          "median_seconds": 0.030897543001628947,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 2,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 2,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.002214548148950334,
+          "measured": 2,
+          "median_seconds": 0.024125490497681312,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 2,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 2,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0038169180046316855,
+          "measured": 2,
+          "median_seconds": 0.029922835994511843,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      },
+      "no_gate": {
+        "id": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.00215824089728119,
+          "measured": 2,
+          "median_seconds": 0.03758129750349326,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.00150427498174539,
+          "measured": 2,
+          "median_seconds": 0.040785410499665886,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.002214548148507736,
+          "measured": 2,
+          "median_seconds": 0.03632957949594129,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.003816918004660421,
+          "measured": 2,
+          "median_seconds": 0.10354547599126818,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      },
+      "no_partition": {
+        "id": {
+          "accepted": 2,
+          "corrections": 0,
+          "direct": 2,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0020770696069092017,
+          "measured": 2,
+          "median_seconds": 0.019033389995456673,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.001504274982564347,
+          "measured": 2,
+          "median_seconds": 0.02477836050093174,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0022145481483295277,
+          "measured": 2,
+          "median_seconds": 0.0218177829956403,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0038169180035377117,
+          "measured": 2,
+          "median_seconds": 0.029850070000975393,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      }
+    },
+    "poisson": {
+      "classical": {
+        "id": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.002728779489993553,
+          "measured": 2,
+          "median_seconds": 1.100727053497394,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0015591780321507157,
+          "measured": 2,
+          "median_seconds": 0.022307573999569286,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0027143580137779463,
+          "measured": 2,
+          "median_seconds": 0.024258438497781754,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0027383771492387227,
+          "measured": 2,
+          "median_seconds": 0.022870095002872404,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      },
+      "cold_correction": {
+        "id": {
+          "accepted": 2,
+          "corrections": 0,
+          "direct": 2,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.002976600606631099,
+          "measured": 2,
+          "median_seconds": 0.03839851950033335,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0015591783124552295,
+          "measured": 2,
+          "median_seconds": 0.05391228150256211,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0027143580272227493,
+          "measured": 2,
+          "median_seconds": 0.04924012350238627,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0027383772094192933,
+          "measured": 2,
+          "median_seconds": 0.09317767150059808,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      },
+      "corrected": {
+        "id": {
+          "accepted": 0,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.002728779489995523,
+          "measured": 2,
+          "median_seconds": 0.03472214299836196,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 0,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0015591780321635967,
+          "measured": 2,
+          "median_seconds": 0.03392702600103803,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 0,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.002714358013778789,
+          "measured": 2,
+          "median_seconds": 0.03728675449383445,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 0,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0027383771492402124,
+          "measured": 2,
+          "median_seconds": 0.03696331850369461,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      },
+      "hybrid": {
+        "id": {
+          "accepted": 2,
+          "corrections": 0,
+          "direct": 2,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.002976600606631099,
+          "measured": 2,
+          "median_seconds": 0.03845833899686113,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0015591779391487105,
+          "measured": 2,
+          "median_seconds": 0.06764401699183509,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0027143580312635114,
+          "measured": 2,
+          "median_seconds": 0.06670763350120978,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0027383772764646122,
+          "measured": 2,
+          "median_seconds": 0.06032327900175005,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      },
+      "neural": {
+        "id": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0029766006066310672,
+          "measured": 2,
+          "median_seconds": 0.002054446500551421,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0013805605287148604,
+          "measured": 2,
+          "median_seconds": 0.0017569935007486492,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0030735405180506445,
+          "measured": 2,
+          "median_seconds": 0.0021124060003785416,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 0.5,
+          "max_relative_error": 0.2603211769966291,
+          "measured": 2,
+          "median_seconds": 0.0021178440074436367,
+          "miss": 1,
+          "pass": 1,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.09453120573423074,
+            0.9054687942657693
+          ]
+        }
+      },
+      "no_correction": {
+        "id": {
+          "accepted": 2,
+          "corrections": 0,
+          "direct": 2,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.002976600606631099,
+          "measured": 2,
+          "median_seconds": 0.03950786349741975,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 2,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 2,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0015591780321507157,
+          "measured": 2,
+          "median_seconds": 0.053802360002009664,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 2,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 2,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0027143580137779463,
+          "measured": 2,
+          "median_seconds": 0.04878647349687526,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 2,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 2,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0027383771492387227,
+          "measured": 2,
+          "median_seconds": 0.04911194350279402,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      },
+      "no_gate": {
+        "id": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0027287795294829624,
+          "measured": 2,
+          "median_seconds": 0.12278600050194655,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0015591779391487105,
+          "measured": 2,
+          "median_seconds": 0.06424502650042996,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0027143580312635114,
+          "measured": 2,
+          "median_seconds": 0.06425589400168974,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0027383772764646122,
+          "measured": 2,
+          "median_seconds": 0.06352587849687552,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      },
+      "no_partition": {
+        "id": {
+          "accepted": 2,
+          "corrections": 0,
+          "direct": 2,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0029766006066310672,
+          "measured": 2,
+          "median_seconds": 0.07987077499274164,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0015591780321635967,
+          "measured": 2,
+          "median_seconds": 0.06171378099679714,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.002714358013778789,
+          "measured": 2,
+          "median_seconds": 0.060490818512334954,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0027383771492402124,
+          "measured": 2,
+          "median_seconds": 0.05846532500436297,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      }
+    },
+    "transport": {
+      "classical": {
+        "id": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.005027779937642176,
+          "measured": 2,
+          "median_seconds": 0.0076248335026321,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.012175965098379224,
+          "measured": 2,
+          "median_seconds": 0.0076573609985644,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.005572804750645312,
+          "measured": 2,
+          "median_seconds": 0.007888369000284001,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.011835681203173304,
+          "measured": 2,
+          "median_seconds": 0.019981964003818575,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      },
+      "cold_correction": {
+        "id": {
+          "accepted": 2,
+          "corrections": 0,
+          "direct": 2,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0039240625456926715,
+          "measured": 2,
+          "median_seconds": 0.01797872150200419,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.005267067003828744,
+          "measured": 2,
+          "median_seconds": 0.01571657600288745,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0037520531535277174,
+          "measured": 2,
+          "median_seconds": 0.01647394699830329,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.003693384858990497,
+          "measured": 2,
+          "median_seconds": 0.04560129399760626,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      },
+      "corrected": {
+        "id": {
+          "accepted": 0,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.003863450124401328,
+          "measured": 2,
+          "median_seconds": 0.01873797399457544,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 0,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.005491991893122147,
+          "measured": 2,
+          "median_seconds": 0.01872110650583636,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 0,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0037777319194166963,
+          "measured": 2,
+          "median_seconds": 0.01914369199948851,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 0,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.004981834890853707,
+          "measured": 2,
+          "median_seconds": 0.051993764500366524,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      },
+      "hybrid": {
+        "id": {
+          "accepted": 2,
+          "corrections": 0,
+          "direct": 2,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0039240625456926715,
+          "measured": 2,
+          "median_seconds": 0.015836155995202716,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.005491991893122147,
+          "measured": 2,
+          "median_seconds": 0.020113682505325414,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0037777319194166963,
+          "measured": 2,
+          "median_seconds": 0.019574458507122472,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.004981834890853707,
+          "measured": 2,
+          "median_seconds": 0.05266766300337622,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      },
+      "neural": {
+        "id": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.004548820691425452,
+          "measured": 2,
+          "median_seconds": 0.001321659998211544,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.07079190837295041,
+          "measured": 2,
+          "median_seconds": 0.0012026525000692345,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.013065335984373315,
+          "measured": 2,
+          "median_seconds": 0.000987365005130414,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 0,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": null,
+          "false_per_query": 0.0,
+          "fraction": 0.0,
+          "max_relative_error": 0.6404075967723181,
+          "measured": 2,
+          "median_seconds": 0.0011203469985048287,
+          "miss": 2,
+          "pass": 0,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.0,
+            0.6576197724933469
+          ]
+        }
+      },
+      "no_correction": {
+        "id": {
+          "accepted": 2,
+          "corrections": 0,
+          "direct": 2,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0039240625456926715,
+          "measured": 2,
+          "median_seconds": 0.015769464494951535,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 2,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 2,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.012175965098379224,
+          "measured": 2,
+          "median_seconds": 0.009139601497736294,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 2,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 2,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.005572804750645312,
+          "measured": 2,
+          "median_seconds": 0.009493769503023941,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 2,
+          "corrections": 0,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 2,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.011835681203173304,
+          "measured": 2,
+          "median_seconds": 0.02796299049805384,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      },
+      "no_gate": {
+        "id": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.003863450124401328,
+          "measured": 2,
+          "median_seconds": 0.01722698050434701,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.005491991893122147,
+          "measured": 2,
+          "median_seconds": 0.01623903199651977,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0037777319194166963,
+          "measured": 2,
+          "median_seconds": 0.01845908849645639,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.004981834890853707,
+          "measured": 2,
+          "median_seconds": 0.06141511049645487,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      },
+      "no_partition": {
+        "id": {
+          "accepted": 2,
+          "corrections": 0,
+          "direct": 2,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0039240625456926715,
+          "measured": 2,
+          "median_seconds": 0.014964495494496077,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_condition": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.005491991893122147,
+          "measured": 2,
+          "median_seconds": 0.017929219495272264,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_geometry": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.0037777319194166963,
+          "measured": 2,
+          "median_seconds": 0.018336077002459206,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "ood_parameter": {
+          "accepted": 2,
+          "corrections": 2,
+          "direct": 0,
+          "execution_failures": 0,
+          "fallbacks": 0,
+          "false_accepts": 0,
+          "false_per_accepted": 0.0,
+          "false_per_query": 0.0,
+          "fraction": 1.0,
+          "max_relative_error": 0.004981834890853707,
+          "measured": 2,
+          "median_seconds": 0.05256509199534776,
+          "miss": 0,
+          "pass": 2,
+          "scheduled": 2,
+          "unverified": 0,
+          "wilson": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "policy": "a6464e1481865de707e0dfdc393390b20a5dc4697094dd51080680bd516a608f",
+  "record_sha256": "c5e319e3a6cae90bd89621e6a5042690ad744663508baa38ff5a408a656d9c8a",
+  "records": 228,
+  "scope": "Development integration only, two new groups per family and profile",
+  "signature_sha256": "f68317076ce10f763e710fa39b5886e0562ed6a1b6de1cb2b8c1a494d2e37d2f",
+  "stress_dry_run": {
+    "heat": {
+      "accepted": 4,
+      "corrections": 8,
+      "direct": 0,
+      "execution_failures": 8,
+      "fallbacks": 4,
+      "false_accepts": 0,
+      "false_per_accepted": 0.0,
+      "false_per_query": 0.0,
+      "fraction": 0.3333333333333333,
+      "max_relative_error": 0.0021582408972812637,
+      "measured": 4,
+      "median_seconds": 0.011532429991348181,
+      "miss": 0,
+      "pass": 4,
+      "scheduled": 12,
+      "unverified": 8,
+      "wilson": [
+        0.13812009109121315,
+        0.6093779111272004
+      ]
+    },
+    "poisson": {
+      "accepted": 4,
+      "corrections": 8,
+      "direct": 0,
+      "execution_failures": 8,
+      "fallbacks": 4,
+      "false_accepts": 0,
+      "false_per_accepted": 0.0,
+      "false_per_query": 0.0,
+      "fraction": 0.3333333333333333,
+      "max_relative_error": 0.002728779549499238,
+      "measured": 4,
+      "median_seconds": 0.022342994998325594,
+      "miss": 0,
+      "pass": 4,
+      "scheduled": 12,
+      "unverified": 8,
+      "wilson": [
+        0.13812009109121315,
+        0.6093779111272004
+      ]
+    },
+    "transport": {
+      "accepted": 4,
+      "corrections": 8,
+      "direct": 0,
+      "execution_failures": 8,
+      "fallbacks": 4,
+      "false_accepts": 0,
+      "false_per_accepted": 0.0,
+      "false_per_query": 0.0,
+      "fraction": 0.3333333333333333,
+      "max_relative_error": 0.005027779937642176,
+      "measured": 4,
+      "median_seconds": 0.0002801629962050356,
+      "miss": 0,
+      "pass": 4,
+      "scheduled": 12,
+      "unverified": 8,
+      "wilson": [
+        0.13812009109121315,
+        0.6093779111272004
+      ]
+    }
+  }
+}

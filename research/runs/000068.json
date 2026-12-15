@@ -1,0 +1,20 @@
+{
+  "action": "evidence",
+  "begin": "85f9329e18db5d3fa0b28b4ad40f1f32df552da92e1b164492eaffe52d7d8b2a",
+  "checks": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+  ],
+  "claim": "Three bounded CPU trials, validation-only choices, 96 independently rescored fields and exact detached example reloads. One transport validation miss.",
+  "command": "Replay S11 fresh loads, validation audit and regressions in research/evidence/S11/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S11/check-01.md",
+  "hash": "abe0277d01669367019b6491557d7d55f7b5c5fde576aa7faf460863fc15e4ef",
+  "previous": "15c36edb33018389eb692ab3839f0b1820d83a8c2215a6c8d5434796cf66d11e",
+  "result": "PASS",
+  "sha256": "43f696d5cb444b6fe28107a7e51b112710941291e7368ccab99df8760cd88a05",
+  "task": "S11",
+  "time": "2026-12-14T14:06:30.828014+00:00"
+}

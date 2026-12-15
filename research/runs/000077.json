@@ -1,0 +1,23 @@
+{
+  "action": "start",
+  "authority": null,
+  "budget": "Local drafting and numerical examples only. No final evaluation, agreement or external distribution.",
+  "by": "codex",
+  "inputs": [
+    "docs/project/test-conditions.md",
+    "docs/project/decision-log.md",
+    "docs/project/sampling-plan.md",
+    "docs/project/benchmark-cards.md",
+    "docs/development/runtime-checklist.md",
+    "research/contracts/stage1-datasets.json",
+    "docs/reports/stage1-comparison.md"
+  ],
+  "outputs": [
+    "docs/project/test-schedule-v2.md",
+    "research/contracts/test-definition-draft.json"
+  ],
+  "previous": "0f615a145c5ffe15204d7ec69fb78a5d09cf66a4b26c1c0a24a2722c41093f7f",
+  "sha256": "a446417696bd403967e7e7e5b9b9b8be0a8ebfd975ada984bd2e716fa8445355",
+  "task": "S14",
+  "time": "2026-12-14T14:12:20.781751+00:00"
+}

@@ -1,0 +1,297 @@
+{
+  "components_sha256": "c62dbafa9a4228546b79d8ace3a4614523feb7bbd1be8ee59b87de89694c4c77",
+  "original_sha256": "0e606ed6e33b2ca17e4d101ff9a029357945cd4f5b45c681d422960b564aa2cd",
+  "recipe_groups": [
+    [
+      "libptscotch",
+      "libscotch"
+    ],
+    [
+      "freetype",
+      "libfreetype",
+      "libfreetype6"
+    ],
+    [
+      "sqlite",
+      "libsqlite"
+    ],
+    [
+      "conda-gcc-specs",
+      "libgcc-devel_linux-64",
+      "libgcc-ng",
+      "libgfortran",
+      "libsanitizer",
+      "libstdcxx-devel_linux-64",
+      "libstdcxx-ng",
+      "libgcc",
+      "libgfortran5",
+      "libstdcxx",
+      "gcc_impl_linux-64",
+      "gcc"
+    ]
+  ],
+  "scope": "Private component provenance only. No metadata amendment, license selection or permission.",
+  "script_sha256": "ccb00fe65e9c32f59a858213ffe287be2f2d85282401efeec3249fcbcf623821",
+  "shared_parent_recipe": "info/recipe/parent/meta.yaml",
+  "sources": {
+    "conda-gcc-specs": {
+      "archive_sha256": "bd4817e82dd8b8c168ff0ed23de4a51af7c60666983f2ee3eb99922806604983",
+      "archived_notices": {},
+      "declared": "GPL-3.0-only WITH GCC-exception-3.1",
+      "original_gap": true,
+      "payload_members": 1,
+      "recipe_sha256": "cf4f00d1ba0b3853a6a67577ca08dfc2d556adce817e185f63c76089833d1379",
+      "version": "16.2.0"
+    },
+    "freetype": {
+      "archive_sha256": "612a8e0c1a6ecae23da54d81ef395f6ebb5c8e4468ec2611593ebce75876a4e0",
+      "archived_notices": {
+        "info/licenses/docs/FTL.TXT": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f",
+        "info/licenses/docs/GPLv2.TXT": "c4120c6752c910c299e3bd9cb3a46ff262c268303ca2069b61f92f10a5656c18"
+      },
+      "declared": "GPL-2.0-only OR FTL",
+      "original_gap": false,
+      "payload_members": 60,
+      "recipe_sha256": "334760a4bce422805b64ef49b2dbf81cc246fda8069adbb11df61ffd63f7cd0d",
+      "version": "2.14.3"
+    },
+    "gcc": {
+      "archive_sha256": "c5f845589fbe63710e4c84cac980faa38dfc969924dc558b7b53a3742a0d53d4",
+      "archived_notices": {
+        "info/licenses/LICENSE": "344c439ba60e5db75f0c894fdd22e3445db089b3bd936806bdf128c0016c12c7"
+      },
+      "declared": "BSD-3-Clause",
+      "original_gap": false,
+      "payload_members": 9,
+      "recipe_sha256": "cf4f00d1ba0b3853a6a67577ca08dfc2d556adce817e185f63c76089833d1379",
+      "version": "16.2.0"
+    },
+    "gcc_impl_linux-64": {
+      "archive_sha256": "14acaa661e4c4ef6c65606612b8b08f8f079c6a9e6da3ffcb77056685c675651",
+      "archived_notices": {
+        "share/licenses/gcc/RUNTIME.LIBRARY.EXCEPTION": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+      },
+      "declared": "GPL-3.0-only WITH GCC-exception-3.1",
+      "original_gap": false,
+      "payload_members": 867,
+      "recipe_sha256": "cf4f00d1ba0b3853a6a67577ca08dfc2d556adce817e185f63c76089833d1379",
+      "version": "16.2.0"
+    },
+    "libfreetype": {
+      "archive_sha256": "fb12ecb46c30d18d928c0e8fc346ab13b5f6fc8a9cacae4f2f4bb188782586f5",
+      "archived_notices": {},
+      "declared": "GPL-2.0-only OR FTL",
+      "depends": [
+        "libfreetype6 >=2.14.3"
+      ],
+      "original_gap": true,
+      "payload_members": 0,
+      "recipe_sha256": "334760a4bce422805b64ef49b2dbf81cc246fda8069adbb11df61ffd63f7cd0d",
+      "version": "2.14.3"
+    },
+    "libfreetype6": {
+      "archive_sha256": "ec607dd5445dd17ff6bf8b7fe6832e5504c226dd91d3aaea7ba83569808b0ce4",
+      "archived_notices": {},
+      "declared": "GPL-2.0-only OR FTL",
+      "original_gap": true,
+      "payload_members": 2,
+      "recipe_sha256": "334760a4bce422805b64ef49b2dbf81cc246fda8069adbb11df61ffd63f7cd0d",
+      "version": "2.14.3"
+    },
+    "libgcc": {
+      "archive_sha256": "e031634c3a928f9594eba868bc46ef5230d6571a364a0c63215b06c4563bfcea",
+      "archived_notices": {
+        "share/licenses/gcc-libs/RUNTIME.LIBRARY.EXCEPTION": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+      },
+      "declared": "GPL-3.0-only WITH GCC-exception-3.1",
+      "original_gap": false,
+      "payload_members": 15,
+      "recipe_sha256": "cf4f00d1ba0b3853a6a67577ca08dfc2d556adce817e185f63c76089833d1379",
+      "version": "16.2.0"
+    },
+    "libgcc-devel_linux-64": {
+      "archive_sha256": "f1e7465f6b53f89b325e441c30ad7b19407b051eca556b6d0386ec05513b8e76",
+      "archived_notices": {},
+      "declared": "GPL-3.0-only WITH GCC-exception-3.1",
+      "header": {
+        "first_marker_line": 17,
+        "path": "lib/gcc/x86_64-conda-linux-gnu/16.2.0/include/gcov.h",
+        "sha256": "de90fb4ae69cba59d3290fc775809e82e19fbbc03d5edce01b7a2a5a83a34188"
+      },
+      "original_gap": true,
+      "payload_members": 16,
+      "recipe_sha256": "cf4f00d1ba0b3853a6a67577ca08dfc2d556adce817e185f63c76089833d1379",
+      "version": "16.2.0"
+    },
+    "libgcc-ng": {
+      "archive_sha256": "03b54d7008de080a17cc2174b0e4acd6d06e1c981b2eb19846f46d8f59966034",
+      "archived_notices": {},
+      "declared": "GPL-3.0-only WITH GCC-exception-3.1",
+      "depends": [
+        "libgcc 16.2.0 ha9f2e26_7"
+      ],
+      "original_gap": true,
+      "payload_members": 0,
+      "recipe_sha256": "cf4f00d1ba0b3853a6a67577ca08dfc2d556adce817e185f63c76089833d1379",
+      "version": "16.2.0"
+    },
+    "libgfortran": {
+      "archive_sha256": "9682ae4dd11487e10b904b3cb3ab6379cad25233d45fdfdf90d54349df244494",
+      "archived_notices": {},
+      "declared": "GPL-3.0-only WITH GCC-exception-3.1",
+      "depends": [
+        "libgfortran5 16.2.0 h6b99dfc_7"
+      ],
+      "original_gap": true,
+      "payload_members": 0,
+      "recipe_sha256": "cf4f00d1ba0b3853a6a67577ca08dfc2d556adce817e185f63c76089833d1379",
+      "version": "16.2.0"
+    },
+    "libgfortran5": {
+      "archive_sha256": "04dbab12c925b92977bb835dd2f5eda413607afa79f95a554e5a04b07a380322",
+      "archived_notices": {
+        "share/licenses/libgfortran/RUNTIME.LIBRARY.EXCEPTION": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+      },
+      "declared": "GPL-3.0-only WITH GCC-exception-3.1",
+      "original_gap": false,
+      "payload_members": 4,
+      "recipe_sha256": "cf4f00d1ba0b3853a6a67577ca08dfc2d556adce817e185f63c76089833d1379",
+      "version": "16.2.0"
+    },
+    "libglu": {
+      "archive_sha256": "a0105eb88f76073bbb30169312e797ed5449ebb4e964a756104d6e54633d17ef",
+      "archived_notices": {},
+      "declared": "SGI-B-2.0",
+      "header": {
+        "first_marker_line": 2,
+        "path": "include/GL/glu.h",
+        "sha256": "3a9992ccc9d672cfdd07ea862431d943a992d04836570c638a733bf15ec62c54"
+      },
+      "original_gap": true,
+      "payload_members": 6,
+      "version": "9.0.3"
+    },
+    "libptscotch": {
+      "archive_sha256": "1c77300be0d21b395286c409ef535c3cb496a4d488b9552d0a26df68e6a3c76a",
+      "archived_notices": {},
+      "declared": null,
+      "header": {
+        "first_marker_line": 6,
+        "path": "include/ptscotch.h",
+        "sha256": "49c696400768d53a88bac3816f640e5a6ad6441c6c992cda6b634fe2b325bc07"
+      },
+      "original_gap": true,
+      "parent_line": 221,
+      "payload_members": 28,
+      "recipe_sha256": "f41f64bd20ce1570db361fd9c3809384d24872e296fc97e21cfb5cb17214586c",
+      "sibling_dependency": "libscotch 7.0.11 int32_h9a00010_3",
+      "version": "7.0.11"
+    },
+    "libsanitizer": {
+      "archive_sha256": "e383569c331239308a8663facb76208fc0e141131ff3d17c1c2e50f34716a5a9",
+      "archived_notices": {},
+      "declared": "GPL-3.0-only WITH GCC-exception-3.1",
+      "original_gap": true,
+      "payload_members": 15,
+      "recipe_sha256": "cf4f00d1ba0b3853a6a67577ca08dfc2d556adce817e185f63c76089833d1379",
+      "version": "16.2.0"
+    },
+    "libscotch": {
+      "archive_sha256": "54f33d10c77e4c781807a0923796dff01a10df10a5086f61ada794e2d3d7c266",
+      "archived_notices": {
+        "info/licenses/doc/CeCILL-C_V1-en.txt": "b48f5dc16f144cd79ddaadce3cc8ef183778a0b4f75ab4362e134b347ca20f3d"
+      },
+      "declared": "CECILL-C",
+      "original_gap": false,
+      "payload_members": 35,
+      "recipe_sha256": "f41f64bd20ce1570db361fd9c3809384d24872e296fc97e21cfb5cb17214586c",
+      "version": "7.0.11"
+    },
+    "libsqlite": {
+      "archive_sha256": "07b3c98282022f05781122d073f84e944bfb4299946e8457ece3ce6c384ff78e",
+      "archived_notices": {},
+      "declared": "blessing",
+      "header": {
+        "first_marker_line": 4,
+        "path": "include/sqlite3.h",
+        "sha256": "d6c84557261893439b341d2e6c35187ae3ea24fbfd843ad94616f72d89242b8c"
+      },
+      "original_gap": true,
+      "payload_members": 6,
+      "recipe_sha256": "a69ebc22b9d15877f6ea62a489cd2f1be353ae219b8fdca53807c3c47afb295f",
+      "version": "3.54.1"
+    },
+    "libstdcxx": {
+      "archive_sha256": "fa7018298629fc429971fffd6ecba3d27a7b02e4e890d6a93ea01ffebe8cb745",
+      "archived_notices": {
+        "share/licenses/libstdc++/RUNTIME.LIBRARY.EXCEPTION": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+      },
+      "declared": "GPL-3.0-only WITH GCC-exception-3.1",
+      "original_gap": false,
+      "payload_members": 4,
+      "recipe_sha256": "cf4f00d1ba0b3853a6a67577ca08dfc2d556adce817e185f63c76089833d1379",
+      "version": "16.2.0"
+    },
+    "libstdcxx-devel_linux-64": {
+      "archive_sha256": "ebbad84bdebd8a9964020d74dcce0f211f1431878c66326f6115dcb59e4c3469",
+      "archived_notices": {},
+      "declared": "GPL-3.0-only WITH GCC-exception-3.1",
+      "header": {
+        "first_marker_line": 17,
+        "path": "lib/gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/vector",
+        "sha256": "5580a3909d426d831bfcedeed0d6e6e069deb1cdd5be76bf7f7d28039db5e86f"
+      },
+      "original_gap": true,
+      "payload_members": 872,
+      "recipe_sha256": "cf4f00d1ba0b3853a6a67577ca08dfc2d556adce817e185f63c76089833d1379",
+      "version": "16.2.0"
+    },
+    "libstdcxx-ng": {
+      "archive_sha256": "337f481db36cc357884f05f404ccd1b3a7e0fc1ee48ec5c884e4281d213bc863",
+      "archived_notices": {},
+      "declared": "GPL-3.0-only WITH GCC-exception-3.1",
+      "depends": [
+        "libstdcxx 16.2.0 h934c35e_7"
+      ],
+      "original_gap": true,
+      "payload_members": 0,
+      "recipe_sha256": "cf4f00d1ba0b3853a6a67577ca08dfc2d556adce817e185f63c76089833d1379",
+      "version": "16.2.0"
+    },
+    "sqlite": {
+      "archive_sha256": "75d479f5eef99880e81f4502376ace68b6920c02b28212e318f1b5c017c71f1a",
+      "archived_notices": {},
+      "declared": "blessing",
+      "original_gap": true,
+      "payload_members": 1,
+      "recipe_sha256": "a69ebc22b9d15877f6ea62a489cd2f1be353ae219b8fdca53807c3c47afb295f",
+      "version": "3.54.1"
+    },
+    "trove-classifiers": {
+      "archive_sha256": "8b1ff4f9c191b1040b71c37f1e445ab99732911e3cd91de52838453a854d7a17",
+      "archived_notices": {
+        "trove_classifiers-2026.9.21.13.dist-info/licenses/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      "declared": null,
+      "original_gap": true,
+      "title_lines": [
+        1,
+        2
+      ],
+      "version": "2026.9.21.13"
+    },
+    "utfcpp": {
+      "archive_sha256": "18f84366d84b83bb4b2a6e0ac4487a5b4ee33c531faa2d822027fddf8225eed5",
+      "archived_notices": {},
+      "declared": "BSL-1.0",
+      "header": {
+        "first_marker_line": 11,
+        "path": "include/utf8.h",
+        "sha256": "e92f4cff6d49c4a5935b1302bba283fde734ab951e6f8c4ca4008e9c9e6cf5e9"
+      },
+      "original_gap": true,
+      "payload_members": 7,
+      "version": "4.09"
+    }
+  }
+}

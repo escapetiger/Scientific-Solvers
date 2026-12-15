@@ -1,0 +1,8 @@
+{
+  "action": "note",
+  "previous": "db9546a36a231808d2214e2027a0ea6ce1d55e5561612fbca9f6636ed8f046dd",
+  "reason": "Uncommitted main ed9c229 with prior planning edits. Added pilot_probe.py and pilot-training-source.json. About 2 minutes, 27.1 s total external process time, 3644617 retained bytes. Reject the coarse transport label, retain poor training result. Next inspect S09. Evidence and self-review under research/evidence/S08/.",
+  "sha256": "98cc91c0bf5a1a00f0257617e0d6f3303444f1d18c38bcdd002f142b302fa906",
+  "task": "S08",
+  "time": "2026-12-14T13:43:39.222839+00:00"
+}

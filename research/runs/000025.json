@@ -1,0 +1,18 @@
+{
+  "action": "evidence",
+  "begin": "e28d699db55c1919f04640ac7b7f890a51f65670aff8422aa4d70e816c00c00c",
+  "checks": [
+    "C1",
+    "C2"
+  ],
+  "claim": "Reverified S03 including the changed isolated import helper. All 137 core and 39 numerical tests passed with stable actions under offline perturbation.",
+  "command": "Core and numerical selections in research/evidence/S03/check-02.md",
+  "exit_code": 0,
+  "file": "research/evidence/S03/check-02.md",
+  "hash": "07cdb5f266d6b64e416a3fe27a5ba27a53979fab822c787e838b10357e456e35",
+  "previous": "75f38c8ffedb7071b2fd6efadbe3eb149813b50f57e6b0e0cd60c33c59c946e6",
+  "result": "PASS",
+  "sha256": "5710d72716c43e66993b0eea369f51d8dcef38f6d5a66cf424b33c1689102fe7",
+  "task": "S03",
+  "time": "2026-12-14T13:37:05.911110+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "action": "evidence",
+  "begin": "9c21b018f1474bbd8a2b50c8ae91a7c8cb8fd3cfddc44dd0a2fc48e1cd91ec9d",
+  "checks": [
+    "C1",
+    "C2"
+  ],
+  "claim": "Rotated paired fixtures with asynchronous work, retries, timeout, cancellation, unavailable errors and separately charged classical tuning passed.",
+  "command": "Paired timer and reconciliation checks in research/evidence/S12/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S12/check-01.md",
+  "hash": "f3f4da0ac1d4cbb3ae9d6f0d38bf92c44157ab5ea020b92fcf2e966f737d1251",
+  "previous": "a4f7aac76be9ac3a8c8ce3a76bd453b43dd1f770b4b49bf1e16ece3fac8d39c7",
+  "result": "PASS",
+  "sha256": "12eaab1f828ff3c9f19add45a656ec3ff8f72be96c2f6cf5f89cc23424bcda0e",
+  "task": "S12",
+  "time": "2026-12-14T13:49:33.350989+00:00"
+}

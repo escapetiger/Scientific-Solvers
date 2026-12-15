@@ -1,0 +1,19 @@
+{
+  "action": "evidence",
+  "begin": "8cf958ca35270e5748817612a54c3a9f40c4b26b0a75d60c65efd0bb8d539d63",
+  "checks": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "claim": "Combined isolated replay, cost and error audit and all repository checks passed after the forward link repair.",
+  "command": "Run checks recorded in research/evidence/S20/failure-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S20/check-02.md",
+  "hash": "724c63a480e749e0dc24a730314c124ba167b87187f6781570aa52728f023ce0",
+  "previous": "c863ffd62b2a831f043e62eac1b90b4df7290cf513461ee7a314d4a7b82b4532",
+  "result": "PASS",
+  "sha256": "7c120160ae08570b02fada0992f58316bcc5282c4e84662116ae95cb109f29b9",
+  "task": "S20",
+  "time": "2026-12-14T15:15:25.622028+00:00"
+}

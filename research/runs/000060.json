@@ -1,0 +1,30 @@
+{
+  "action": "start",
+  "authority": "2026-12-14 Codex under docs/development/workflow.md delegation, S09 local allocation conditional on reference bounds and isolation checks. No external compute or test release.",
+  "budget": "2026-12-14 delegated local CPU only. Verify S09 projection and runtime isolation first. Maximum 1440 groups, 7200 seconds, 4 GiB including backup, reassess after 8 groups per family. No final release.",
+  "by": "codex",
+  "inputs": [
+    "research/contracts/poisson-v1.json",
+    "research/contracts/heat-v1.json",
+    "research/contracts/transport-v1.json",
+    "src/scientific_solvers/splits.py",
+    "src/scientific_solvers/dataset.py",
+    "scripts/t004_reference_solvers.py",
+    "docs/project/sampling-plan.md",
+    "pyproject.toml"
+  ],
+  "outputs": [
+    "src/scientific_solvers/transport_reference.py",
+    "tests/test_transport_reference.py",
+    "scripts/stage1_datasets.py",
+    "src/scientific_solvers/stage1.py",
+    "tests/test_stage1.py",
+    "scripts/runtime_isolation.py",
+    "research/contracts/stage1-datasets.json",
+    "docs/development/stage1-datasets.md"
+  ],
+  "previous": "2021ead9b8a36a126561be717fe6c81e20dcadf9acd7cf8c4f4d3a30fb762601",
+  "sha256": "3355689d30c3a4500c41d4512d7a791edb3d62c2adb764af6f92d6edc0f454db",
+  "task": "S10",
+  "time": "2026-12-14T13:50:22.187290+00:00"
+}

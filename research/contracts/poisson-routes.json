@@ -1,0 +1,103 @@
+{
+  "faults": [
+    {
+      "actions": [
+        "CORRECT",
+        "ACCEPT"
+      ],
+      "cg_iterations": null,
+      "error": 0.0028527755883347105,
+      "fault": "scale",
+      "status": "SUCCESS",
+      "subsolves": 22
+    },
+    {
+      "actions": [
+        "ADAPT",
+        "CORRECT",
+        "ACCEPT"
+      ],
+      "cg_iterations": null,
+      "error": 0.002852775615262174,
+      "fault": "jump",
+      "status": "SUCCESS",
+      "subsolves": 22
+    },
+    {
+      "actions": [
+        "CORRECT",
+        "FALLBACK",
+        "ACCEPT"
+      ],
+      "cg_iterations": 91,
+      "error": 0.002852775561429113,
+      "fault": "local",
+      "status": "SUCCESS",
+      "subsolves": 2
+    },
+    {
+      "actions": [
+        "CORRECT",
+        "FALLBACK"
+      ],
+      "cg_iterations": 1,
+      "error": null,
+      "fault": "exhausted",
+      "status": "FAILED",
+      "subsolves": 2
+    }
+  ],
+  "members_sha256": "fb8112374a0c606aa3234bb0c1602b8fe1b5b7e50c1c388a475254b0cd93bf48",
+  "mesh": 32,
+  "methods": [
+    "classical",
+    "neural",
+    "corrected",
+    "hybrid"
+  ],
+  "nominal": {
+    "classical": {
+      "corrected": 0,
+      "direct": 0,
+      "fallback": 0,
+      "median_seconds": 0.025801485498959664,
+      "pass_005": 8,
+      "queries": 8,
+      "worst": 0.0028895629792695093
+    },
+    "corrected": {
+      "corrected": 8,
+      "direct": 0,
+      "fallback": 0,
+      "median_seconds": 0.03820557249855483,
+      "pass_005": 8,
+      "queries": 8,
+      "worst": 0.002889562979270893
+    },
+    "hybrid": {
+      "corrected": 0,
+      "direct": 8,
+      "fallback": 0,
+      "median_seconds": 0.03816299150639679,
+      "pass_005": 8,
+      "queries": 8,
+      "worst": 0.01772372782910205
+    },
+    "neural": {
+      "corrected": 0,
+      "direct": 0,
+      "fallback": 0,
+      "median_seconds": 0.0016912409919314086,
+      "pass_005": 8,
+      "queries": 8,
+      "worst": 0.017723727829102025
+    }
+  },
+  "poisson-calibration_sha256": "dfa546310704bd9874f35d9ea113a61496196757b04d16d7dc1fd1376c910ba9",
+  "primary": "continuous relative L2, degree 12 checked against 8",
+  "record_sha256": "d841073c31cf2d3b6e4b1218a12af2bf066059887d6bdfb6859123d4ee3c3681",
+  "replay_sha256": "c9cbdd7f3d4dcfb0c74ae5d66059c83f9938264facf493dc4fb06a77d38cfc2e",
+  "scope": "development validation only. First eight Poisson IDs in roster order with four separate interventions.",
+  "stage1-models_sha256": "99fa7a354cfa2b13ba8860a21c5f591666d8c7bb9317aebee1dc8983c8141ee0",
+  "timing": "synchronous CPU query after provider load. First call includes JIT. Single repeat, no speed claim."
+}

@@ -1,0 +1,56 @@
+{
+  "ablations": [
+    "no_partition",
+    "no_gate",
+    "no_correction",
+    "cold_correction",
+    "no_fallback"
+  ],
+  "contracts": {
+    "heat-calibration": "705cafd439ab17c62297df8eec65ec425ad61ffef1c688b15b1e5f2384f7fc72",
+    "poisson-calibration": "dfa546310704bd9874f35d9ea113a61496196757b04d16d7dc1fd1376c910ba9",
+    "stage1-models": "99fa7a354cfa2b13ba8860a21c5f591666d8c7bb9317aebee1dc8983c8141ee0",
+    "transport-calibration": "94c02066ebb0162cde4126db207ed96446a3a40aacc382363aa8f9b55fd95946"
+  },
+  "default_seconds": 30.0,
+  "device": "cpu",
+  "families": [
+    "poisson",
+    "heat",
+    "transport"
+  ],
+  "max_correction_suffixes": 1,
+  "max_fallback_suffixes": 1,
+  "methods": [
+    "classical",
+    "neural",
+    "corrected",
+    "hybrid"
+  ],
+  "precision": "float64",
+  "ranks": 1,
+  "reference_access": false,
+  "sources": {
+    "__init__": "c95214b1e059660ada672c464d078a7d5d61ce2a99d24fa1ea7128226240ce31",
+    "_heat_fem": "09f005e6b7a4aac08fa15e5fdfd747e08139084d0da22e3c551ce110c8487ced",
+    "_spectral_torch": "ff65dcfa4f82081fda82f1f9fe5b8b1ade7c97ee1d54fcc755fb4482c5d6bf05",
+    "_transport_torch": "1a41ea89860c8429b2d172abdbb67c01e639da767058f6d018a92425cf29f1f2",
+    "benchmark": "8aef7445f7fe6a015d9b351d8939851299443b9a8b334dcd1328a3c69fc36e80",
+    "comparison": "04588ded9d8e3459e697369d63b67d0689e9a911902cd4ebf00fd11763d63328",
+    "contracts": "b5c0c98be7bd9610c410e60ad33c760d237193b84516cc18e0851779e6cc0225",
+    "coordinated_heat": "86cef2be1cca559bc021616e7004918c35d6b459c691fe9870c6c4c8509d20f7",
+    "coordinated_poisson": "19477acf3d2c2bca3bf34c4da4d86c3d803e648edb08dccee73528bf127d22d9",
+    "coordinated_transport": "ea6dfe56c8efd975eca4530c3257c0ec61dd1c13d6841bfc3c4555a4651d313b",
+    "dataset": "e791e226b85691d0bb596d8020a77458e4773e34be25581a728f358153fe03d2",
+    "hybrid": "a81c1b8e1d799053c5fd80d0c969561294a66fc8923b69804a8a941d1585f615",
+    "p1": "e2f0725824accfb588d84597f33a32e7047d521913d3c0bf19dea5c32760f5c7",
+    "poisson": "74431e9326de3795c700205340d311a7299e3125184c0fbc6b144bb4dc1e4c3b",
+    "poisson_recovery": "68a22b0ac17de07fe5c3df1ed901c3f735c2e539a1f818a80703ed85deae1fd4",
+    "poisson_runtime": "1416f3824d18987e13ab90c05a65aeae11ff3cfe215a83dbe6d54033ac79657a",
+    "schwarz": "807e853939417bbf1e9443c58e4ec1908eeb796a93db96d6ed0472b943e8986f",
+    "splits": "45ca859f3cb3142d61d83bd6ef72b4766c1d71d6c636bc3802b83fc01cd1cacf",
+    "strategy": "23e2e6e5d16a16003d189cf06635e6ab5701521968d93ba167b2c43bb0eadb5c",
+    "trajectory": "a34c078404e724f600ddabd6dc7e4079c50f526c543fc4cdbc1266dc3b8800cd"
+  },
+  "version": "three-family-cpu-v1"
+}

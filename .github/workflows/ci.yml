@@ -28,5 +28,12 @@ jobs:
         run: python -m mypy
       - name: Test installed package
         run: python -m pytest -o pythonpath=
+      - name: Check local development OS
+        run: |
+          ruff format --check tools/ss-os tools/ss_os/*.py tools/test_ss_os.py scripts/check_context.py
+          ruff check tools/ss-os tools/ss_os/*.py tools/test_ss_os.py scripts/check_context.py
+          python -m mypy --strict tools/ss_os tools/test_ss_os.py scripts/check_context.py
+          python -B -m unittest discover -s tools -v
+          python -B tools/ss-os validate
       - name: Check context links
         run: python scripts/check_context.py

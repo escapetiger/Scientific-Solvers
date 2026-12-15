@@ -1,0 +1,59 @@
+{
+  "family": "heat",
+  "protocol": "t004-pilot-v1",
+  "revision": 1,
+  "scope": "bounded development only",
+  "producer": "scripts/t004_reference_solvers.py:heat_case",
+  "sha256": {
+    "scripts/t004_reference_solvers.py": "81c1c18f62d05161bbc9e5c0b281c773b1071ab7611a6e1c6c0f67aa65b83f50",
+    "docs/benchmarks/heat.md": "fd977e0d8ea007461afaf3a8ac00029e6d433125b1e5a301fbf09b3f36ad7313",
+    "docs/benchmarks/README.md": "877bfef2175714503ebb7232aaa943607135890e1dde4e2e6293d1926377f1e9",
+    "docs/benchmarks/dataset-protocol.md": "d850225fa357ee12aac53ab3b7047bde82f5ed2b19b3a2003b0db9f9da8b47c7"
+  },
+  "representation": "P1-triangles",
+  "dtype": "float64",
+  "coordinates": "physical",
+  "times": [
+    0,
+    0.0625,
+    0.125,
+    0.25
+  ],
+  "norm": "continuous physical spatial L2",
+  "reference_norm_floor": 1e-12,
+  "admission": "maximum relative error over positive checkpoints with all times available",
+  "id_limit": 0.005,
+  "ood_limit": 0.01,
+  "require": "finite valid field, successful execution and verified reference criteria",
+  "on_failure": "retain attempt, no label",
+  "problem": "heat-two-mode",
+  "method": "P1 backward Euler, serial real PETSc CG/Jacobi",
+  "analytic_reference": "two decaying sine modes with physical eigenvalues and constant ambient offset",
+  "parameters": [
+    "A",
+    "beta",
+    "kappa",
+    "L",
+    "b"
+  ],
+  "spatial_refinement": [
+    8,
+    16,
+    32,
+    64
+  ],
+  "temporal_refinement": [
+    16,
+    32,
+    64,
+    128
+  ],
+  "fixed_grid_time_reference": [
+    1024,
+    2048,
+    4096
+  ],
+  "temporal_reference_scope": "same mesh time discretization only",
+  "energy": "nonincreasing squared physical L2 of field minus ambient",
+  "on_failed_step": "no final trajectory, retain failed step and prefix length"
+}

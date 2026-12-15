@@ -1,0 +1,18 @@
+{
+  "action": "evidence",
+  "begin": "3578a2f5224ab5dcd72175c98013f8363166745ced5231737b667cb6b49d8e29",
+  "checks": [
+    "C1",
+    "C2"
+  ],
+  "claim": "Replayed three distinct CPU inference examples with zero drift. Three verified train fields and one expected input refusal.",
+  "command": "Run the local demonstration and regressions in research/evidence/S15/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S15/check-01.md",
+  "hash": "23882e6189d8404152e86268f777923b56faba6d74a0ac647c3d25509a2c2ae6",
+  "previous": "529720b7349a20ee0c6dd629bf756149895305b73de989e39beba9fc4d81a0fc",
+  "result": "PASS",
+  "sha256": "857e0c58bfe3e1c810d2633ae1ff38ae77d5fae583c6496ffc85ed4a408d8125",
+  "task": "S15",
+  "time": "2026-12-14T14:14:59.834187+00:00"
+}

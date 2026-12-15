@@ -1,0 +1,8 @@
+{
+  "action": "note",
+  "previous": "70e420c0a17e8f020d851e30fb431df73f7323a548c598775dfbeccc639f54b7",
+  "reason": "Uncommitted main ed9c229 with prior planning edits. Verified the unsigned revision 0.2 technical schedule and five examples. Keep agreement, bracketed wording and release open. Continue S15. Evidence and self-review under research/evidence/S14/.",
+  "sha256": "dc52050dea2605ec100c3b943869ec1f97790d1eb26ef15df6a6aaa3a853c195",
+  "task": "S14",
+  "time": "2026-12-14T14:13:22.340259+00:00"
+}

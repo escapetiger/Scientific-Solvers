@@ -1,6 +1,6 @@
 # Context: data, experiments and scientific evidence
 
-Read the task's benchmark specification when it exists and [requirements](../project/requirements.md). Future specifications live at `docs/benchmarks/<id>.md`; T004 creates them. A missing specification must be reported or authored, not imagined.
+Read the applicable [benchmark and dataset protocol](../benchmarks/README.md) and [requirements](../project/requirements.md). Document any proposed extension separately from the approved pilot.
 
 ## Information separation
 Training references supervise training. Validation supports model selection. A separate calibration partition (possibly an explicitly disjoint part of validation) supports reliability/threshold fitting. Final ID/OOD inputs may be run through a frozen method, but their reference labels/errors are restricted to offline evaluation. Split by independent PDE instance/trajectory before extracting patches or time windows. Do not leak neighboring samples, fitted normalization or tuned thresholds across splits.

@@ -1,0 +1,20 @@
+{
+  "accepted": 63,
+  "allocation_sha256": "319f648dc1cbf04bc42fa75cc96f385f56301cbe1bc63202a5e69a5897b773e9",
+  "count": 64,
+  "cutoff": 0.05,
+  "dataset_sha256": "416deba9c5d93471fde9bb175d50e089dc3bf420a30de34ae0cf920ebec2d6ac",
+  "false_accepts": 0,
+  "family": "transport",
+  "highest_score": 0.051238833469323966,
+  "margin": 0.0,
+  "model_sha256": "03c8b0fd642e108ab11b1123ed705aadcec78e405d636fbe29bb9e0cc2ffe284",
+  "offline_seconds": 0.35121413400338497,
+  "policy": "p0-512-periodic-flux-defect-v1",
+  "query_seconds": 1.2704830749571556,
+  "rank": 62,
+  "record_sha256": "92b9f0ab8978c8e60858c39ded55d61e419ba0cc218eadc05b115c4759d9af4c",
+  "source_sha256": "d79b7e99a941bdbfd75f9bb178ee5fae060ada0128839e8afdd17e9e27cb4ca6",
+  "target": 0.05,
+  "worst_error": 0.03471835867016668
+}

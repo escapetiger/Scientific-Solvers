@@ -1,0 +1,33 @@
+{
+  "action": "start",
+  "authority": null,
+  "budget": "2026-12-14 delegated local pilot. One development group per PDE, Poisson 60s n<=64, heat 60s n<=32 M<=128, transport 10s n<=512. CPU-only three training steps on frozen development data, 120s process cap, 2 GiB fit RSS, 64 MiB retained files. No spending.",
+  "by": "codex",
+  "inputs": [
+    "research/contracts/poisson-v1.json",
+    "research/contracts/heat-v1.json",
+    "research/contracts/transport-v1.json",
+    "scripts/t004_reference_solvers.py",
+    "scripts/t004_generate_dataset.py",
+    "scripts/t005_deeponet.py",
+    "src/scientific_solvers/dataset.py",
+    "src/scientific_solvers/deeponet.py",
+    "src/scientific_solvers/_deeponet_torch.py",
+    "src/scientific_solvers/deeponet_assessment.py",
+    "src/scientific_solvers/manifest.py",
+    "src/scientific_solvers/p1.py",
+    "src/scientific_solvers/assessment.py",
+    "src/scientific_solvers/contracts.py",
+    "src/scientific_solvers/poisson.py",
+    "tests/test_dataset.py",
+    "tests/test_deeponet_torch.py"
+  ],
+  "outputs": [
+    "scripts/pilot_probe.py",
+    "research/contracts/pilot-training-source.json"
+  ],
+  "previous": "4c19f2969c83e4dc719d7d226fc9bcc0e873e5bbf84424a2c08dd5b207fe44e2",
+  "sha256": "c45710b3e2afb54f851d5907204505da041e581788dcd412b483214a6cc5a348",
+  "task": "S08",
+  "time": "2026-12-14T13:41:48.850552+00:00"
+}

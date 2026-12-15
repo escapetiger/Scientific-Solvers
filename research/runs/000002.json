@@ -1,0 +1,19 @@
+{
+  "action": "evidence",
+  "begin": "948106fe58d0309ec56da7ccbdccc65a178df932161804c1b83f4f52ffd07a52",
+  "checks": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "claim": "Brief digest and clause mapping reviewed. All 13 open decisions and three undated review windows identify affected work. Internal days 39, 65 and 96 verified. Absolute dates NOT RUN pending start.",
+  "command": "Manual C1-C3 checklist and local commands in research/evidence/S01/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S01/check-01.md",
+  "hash": "9ceaadab2c7af0af7868413ed3d97fb1f6968e35e3eb9b8b6894b7af73e8d8a8",
+  "previous": "fb2a3c7f30ba864d7a94128ec9f23a169c6dca7bb3179b6f6bd10a1379b6791c",
+  "result": "PASS",
+  "sha256": "67565d59b26cb3ee3d198344fdd8bd4c6040a9f71e8f3351747a191971874661",
+  "task": "S01",
+  "time": "2026-12-14T12:39:17.776690+00:00"
+}

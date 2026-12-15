@@ -1,0 +1,4 @@
+{
+  "dataset_contract": "research/contracts/stage1-datasets.json",
+  "model_bundle": "research/contracts/stage1-models.json"
+}

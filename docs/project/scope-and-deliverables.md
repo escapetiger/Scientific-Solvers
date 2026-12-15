@@ -1,28 +1,22 @@
 # Scope and deliverables
 
-## Purpose
-Develop a research-grade Python PDE toolbox combining classical numerical solvers and neural operators, with reliability assessment, strategy scheduling, and hybrid computation. Deliver working methods and reproducible evidence rather than a full production platform.
+The [December brief](../references/sources.md) defines the planning scope. The owner approved a [six-month solo schedule](roadmap.md) with early completion where feasible. The brief retains three reviews over eight months. Record any agreed changes separately.
 
-## Current source basis
-The supplied **15 October 2026 Statement of Work** specifies **three representative parameterized PDE classes: elliptic, parabolic, and hyperbolic**. Earlier target/clarification documents and v10-v13 used two or two-to-three classes. This development baseline uses the later supplied three-class plan; it does not assert that a signed contract has been inspected. See [source register](../references/sources.md).
-
-Representative candidates in that plan are Poisson, heat conduction, and transport. First validate Poisson, then add the other classes incrementally. Do not reduce the delivery scope to the first pilot or implement all three at once. Final equations, parameter ranges, boundary/initial conditions, and dataset sizes require benchmark specifications.
+Build a Python research toolbox for parameterised Poisson, heat and transport problems. Evaluate accuracy, latency and reliability under common conditions. Use the [approved pilot benchmarks](../benchmarks/README.md) within their documented limits. Confirm the final populations, reference budgets and evaluation conditions in Stage 1.
 
 ## Research and delivery obligations
 - Common problem/result and experiment contracts for independently usable classical and neural routes.
 - Numerically justified reference solutions, reproducible data generators and benchmark datasets for the three agreed classes.
-- A representative neural-operator training, checkpoint, loading, inference, and evaluation path, with trained weights and configurations as deliverables.
+- A reproducible neural-operator training, checkpoint, loading, inference and evaluation path for each family, with trained weights and configurations as deliverables.
 - Reliability assessment and accept/adapt/correct/fallback behavior, with explicit failures and controlled costs.
-- Investigation of domain-decomposition hybrid computation, interface coupling and strategy scheduling; start with the elliptic pilot and extend to time-dependent cases where specified.
+- Investigation of domain-decomposition hybrid computation, interface coupling and strategy scheduling; start with the elliptic pilot and extend the complete workflow to heat and transport.
 - Four-way comparisons: classical-only, neural-only, neural plus correction/adaptation, and the complete hybrid strategy; include ablations, repetitions, OOD tests, and cost accounting.
-- Source, environments, examples, technical documentation, trained models, data/generators, and an English research report describing findings and limits.
+- Source, environments, examples, technical documentation, trained models, data/generators, automated validation, two interim reports, client reproduction and an English research report describing findings and limits.
 
 The Statement of Work proposes ID error no more than 5% and agreed OOD error no more than 10% as reference targets, with test conditions finalized after baseline experiments. Define the norm, near-zero-reference handling, time checkpoints, aggregation, and failure treatment before evaluation. Never loosen an agreed criterion unilaterally or claim uniform acceleration/certified error bounds without evidence.
 
 ## Implementation priorities
-FEniCSx is the first classical integration, already smoke-tested locally. The source plan favors PyTorch and DeepONet/DeepXDE for neural work; these remain to be installed/validated for this project, not mandatory core imports. FNO/GNO, JAX, PyMFEM and other alternatives are added only when a task justifies them.
-
-No mandatory full AutoML/NAS system, autonomous scientific agent, broad production deployment, public leaderboard, or universal PDE coverage. Optional capabilities must not displace the scientific checks and deliverables above.
+The existing Poisson pilot uses optional FEniCSx and PyTorch DeepONet integrations. Recheck them against the current requirements before extending them. Additional model families and accelerator work depend on a measured need and available time.
 
 ## Governance boundary
 Repository hosting under a personal account does not decide IP, licensing, publication, budget, or contracting rights. Keep those materials outside agent startup context. Scope changes require owner/client confirmation as applicable; this package itself changes no contract.

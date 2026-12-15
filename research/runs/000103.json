@@ -1,0 +1,19 @@
+{
+  "action": "evidence",
+  "begin": "04860c87f276ace16ee44bee211f68b6eb6877b498ae0291b2a251f8200d9f65",
+  "checks": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "claim": "Compared 54 solves under three overlaps and two tolerances. Measured 18 jumps of 0.25, 18 rejected pairs and 18 recoveries.",
+  "command": "Run the isolated strip comparison and independent record audit in research/evidence/S19/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S19/check-01.md",
+  "hash": "43ae33bd386632b5fb41cd38aeb54239645cd5852bd4ca636635ab14cb5ff8a9",
+  "previous": "d838f634c91258ffe5aec2d4a4c1b0727699897cd9013b69bcd6b04a9b4158e5",
+  "result": "PASS",
+  "sha256": "5d08d78c2e3e0805f0a2cb9708ca336369c9ce65f2c7f3b5b6390c48c588ba8d",
+  "task": "S19",
+  "time": "2026-12-14T15:05:49.515937+00:00"
+}

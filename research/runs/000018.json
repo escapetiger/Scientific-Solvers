@@ -1,0 +1,25 @@
+{
+  "action": "start",
+  "authority": null,
+  "budget": "1 developer day maximum. Local read-only environment inspection and isolated tests under 3 minutes per command. No installations.",
+  "by": "codex",
+  "inputs": [
+    "docs/COMMANDS.md",
+    "docs/development/reconstruction.md",
+    "docs/architecture/decisions/ADR-0002-repository-and-environment.md",
+    "pyproject.toml",
+    "environments/environment.yml",
+    "environments/conda-linux-64-explicit.txt",
+    "environments/reconstruction-cpu-pip.txt",
+    "src/scientific_solvers/fenicsx.py",
+    "src/scientific_solvers/poisson.py"
+  ],
+  "outputs": [
+    "docs/development/runtime-checklist.md",
+    "tests/test_import.py"
+  ],
+  "previous": "4f896d21a0132907bbcf1aa3b508a80bb12f94b55cacbfb27db140abe50240a9",
+  "sha256": "11cd542aa20229c406325f30b6b1690e9bcbaf5bb631322c13c0bc0ddc4cdf9e",
+  "task": "S04",
+  "time": "2026-12-14T13:34:25.329194+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "action": "evidence",
+  "begin": "3c0a455bd2cae13c6b043b80a2f25343b2fa7462adb2e40d9ee61eac95be1b00",
+  "checks": [
+    "C1",
+    "C2"
+  ],
+  "claim": "Recomputed 64 calibration trajectories and all paired checkpoints including same-step rollback, energy and failure.",
+  "command": "Run the isolated heat replay and raw audit in research/evidence/S21/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S21/check-01.md",
+  "hash": "d2af94629745bf566c7485abec0dfbe581fbb3a7632ffaccb468f9c4139cd3ab",
+  "previous": "f2499cc7d959eb37aebfec81108c87d10bd4013b25f897371935ccdf7d0647ef",
+  "result": "PASS",
+  "sha256": "f773a8d8c45f8342469f839f99f9b71aa41c26c7ca95acf1a57dc189a4e595a4",
+  "task": "S21",
+  "time": "2026-12-14T15:23:14.403394+00:00"
+}

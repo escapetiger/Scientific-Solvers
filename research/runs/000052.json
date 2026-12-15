@@ -1,0 +1,8 @@
+{
+  "action": "note",
+  "previous": "cde90eb3e0f34491eac67f7f9cd34dfb2d6b2ce41c529a630139a9285992c159",
+  "reason": "Uncommitted main ed9c229 with prior planning edits. Added splits.py, test_splits.py and sampling-plan.md. About 3 minutes including local suites. Metadata only. Check S10 authority and S12 eligibility next. Evidence and self-review under research/evidence/S09/.",
+  "sha256": "ff8828eeb6b8bcbee5667e938d3f8e285d2e8a1dcd5995e9f6d3eb01a9ff3510",
+  "task": "S09",
+  "time": "2026-12-14T13:47:14.031577+00:00"
+}

@@ -1,0 +1,8 @@
+{
+  "action": "note",
+  "previous": "ae14d26273e37b8403bbfef4d8b64cfc02eabbdc0814e02136c6177efae2fd87",
+  "reason": "Use spectral-response-v1 learned shared multipliers on known forcing or initial Fourier modes. Optimize relative squared physical field loss with trapezoidal checkpoint weights, batch 16 and Adam 0.003. Every 100 steps from step zero select strict minimum validation mean of per-group relative spatial L2 against the numerical field, maximum over positive times, ties earliest. Require fresh CPU prediction max absolute drift <=1e-12. Enforce train and validation mounts only. Local CPU serial.",
+  "sha256": "15c36edb33018389eb692ab3839f0b1820d83a8c2215a6c8d5434796cf66d11e",
+  "task": "S11",
+  "time": "2026-12-14T14:01:41.279455+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "action": "evidence",
+  "begin": "1acba7c4ac8986f8a3dea974eaab612da95543376ced3017c37537117e92cebc",
+  "checks": [
+    "C1",
+    "C2"
+  ],
+  "claim": "Two runs agreed with independent native outcomes on all six paths. No failed field accepted. All reference states remain unverified.",
+  "command": "Repeat the isolated recovery example, native audit and regressions in research/evidence/S18/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S18/check-01.md",
+  "hash": "cc9b639c5335a98058b512487e82a9894d1f845dacfb815100f9ba69aedcaa4a",
+  "previous": "58624379ef4480c969c4ec14d8a93b9fe73cbac3a76abd74c8cc36c5232ed016",
+  "result": "PASS",
+  "sha256": "3d3c7a651dd4e74fcef55a0bf9114391f624b5845ed3aed6e72b3851c283a9b1",
+  "task": "S18",
+  "time": "2026-12-14T14:22:53.549961+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "action": "start",
+  "authority": null,
+  "budget": "2 developer days maximum, local document and consistency checks only, no scientific jobs",
+  "by": "codex",
+  "inputs": [
+    "docs/project/roadmap.md",
+    "docs/benchmarks/README.md",
+    "docs/benchmarks/dataset-protocol.md",
+    "docs/benchmarks/poisson.md",
+    "docs/benchmarks/heat.md",
+    "docs/benchmarks/transport.md",
+    "docs/delivery/README.md",
+    "docs/development/reconstruction.md",
+    "docs/reports/2026-12-08-acceptance.md"
+  ],
+  "outputs": [
+    "docs/project/decision-log.md",
+    "docs/project/test-conditions.md"
+  ],
+  "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+  "sha256": "fb2a3c7f30ba864d7a94128ec9f23a169c6dca7bb3179b6f6bd10a1379b6791c",
+  "task": "S01",
+  "time": "2026-12-14T12:35:42.170262+00:00"
+}

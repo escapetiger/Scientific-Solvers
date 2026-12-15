@@ -1,0 +1,283 @@
+{
+  "case": "e69a24f96b5e74040745873fce518644346125335775e1f6af60a4ad7d271595",
+  "mesh": 32,
+  "model_sha256": "3330fe7aa76043f00d5b0a750f1f3ea23f80af2313b679c25ee99046a9f1b605",
+  "native": {
+    "CORRECT-1": [
+      "FAILED",
+      1,
+      -3
+    ],
+    "CORRECT-256": [
+      "SUCCESS",
+      91,
+      2
+    ],
+    "FALLBACK-1": [
+      "FAILED",
+      1,
+      -3
+    ],
+    "FALLBACK-1000": [
+      "SUCCESS",
+      91,
+      2
+    ]
+  },
+  "records": {
+    "cancel": {
+      "accepted": false,
+      "elapsed_seconds": 1.4345001545734704e-05,
+      "execution": "CANCELLED",
+      "has_field": false,
+      "reference_validation": "UNVERIFIED",
+      "runtime_validation": "UNVERIFIED",
+      "trace": []
+    },
+    "correction": {
+      "accepted": true,
+      "elapsed_seconds": 0.15233503399940673,
+      "execution": "SUCCESS",
+      "has_field": true,
+      "reference_validation": "UNVERIFIED",
+      "runtime_validation": "PASS",
+      "trace": [
+        {
+          "action": "PREDICT",
+          "execution": {
+            "details": {
+              "output_scale": 0.5
+            },
+            "elapsed_seconds": 0.0014734849974047393,
+            "message": "Controlled half-scale proposal",
+            "producer_id": "spectral-response-v1",
+            "status": "SUCCESS",
+            "timing_scope": "grid, inference, detached export"
+          },
+          "indicator": {
+            "boundary": 0.0,
+            "relative_residual": 0.4993216072594722,
+            "seconds": 0.013732752006035298
+          },
+          "runtime_pass": false,
+          "seconds": 0.04821973900834564
+        },
+        {
+          "action": "CORRECT",
+          "execution": {
+            "details": {
+              "assembly_seconds": 0.025897344006807543,
+              "iterations": 91,
+              "ksp_reason": 2,
+              "max_iterations": 256
+            },
+            "elapsed_seconds": 0.01484782800253015,
+            "message": "CG converged; accuracy assessed separately",
+            "producer_id": "fenicsx-parameterized-poisson",
+            "status": "SUCCESS",
+            "timing_scope": "CG setup/solve/detached export; assembly separate"
+          },
+          "indicator": {
+            "boundary": 0.0,
+            "relative_residual": 9.198806272224696e-13,
+            "seconds": 0.08225478099484462
+          },
+          "runtime_pass": true,
+          "seconds": 0.10385315700841602
+        },
+        {
+          "action": "ACCEPT",
+          "scope": "runtime calibrated residual/boundary only"
+        }
+      ]
+    },
+    "failed": {
+      "accepted": false,
+      "elapsed_seconds": 0.059045635993243195,
+      "execution": "FAILED",
+      "has_field": false,
+      "reference_validation": "UNVERIFIED",
+      "runtime_validation": "UNVERIFIED",
+      "trace": [
+        {
+          "action": "PREDICT",
+          "execution": {
+            "details": {
+              "output_scale": 0.5
+            },
+            "elapsed_seconds": 0.0013909620029153302,
+            "message": "Controlled half-scale proposal",
+            "producer_id": "spectral-response-v1",
+            "status": "SUCCESS",
+            "timing_scope": "grid, inference, detached export"
+          },
+          "indicator": {
+            "boundary": 0.0,
+            "relative_residual": 0.4993216072594722,
+            "seconds": 0.01292465699953027
+          },
+          "runtime_pass": false,
+          "seconds": 0.04398565700103063
+        },
+        {
+          "action": "CORRECT",
+          "execution": {
+            "details": {
+              "assembly_seconds": 0.023509695995016955,
+              "iterations": 1,
+              "ksp_reason": -3,
+              "max_iterations": 1
+            },
+            "elapsed_seconds": 0.014488852000795305,
+            "message": "CG did not converge within budget",
+            "producer_id": "fenicsx-parameterized-poisson",
+            "status": "FAILED",
+            "timing_scope": "CG setup/solve/detached export; assembly separate"
+          },
+          "indicator": {},
+          "runtime_pass": false,
+          "seconds": 0.014507537009194493
+        },
+        {
+          "action": "FALLBACK",
+          "execution": {
+            "details": {
+              "assembly_seconds": 0.023509695995016955,
+              "iterations": 1,
+              "ksp_reason": -3,
+              "max_iterations": 1
+            },
+            "elapsed_seconds": 0.00020612899970728904,
+            "message": "CG did not converge within budget",
+            "producer_id": "fenicsx-parameterized-poisson",
+            "status": "FAILED",
+            "timing_scope": "CG setup/solve/detached export; assembly separate"
+          },
+          "indicator": {},
+          "runtime_pass": false,
+          "seconds": 0.00021410400222521275
+        }
+      ]
+    },
+    "fallback": {
+      "accepted": true,
+      "elapsed_seconds": 0.07001351699000224,
+      "execution": "SUCCESS",
+      "has_field": true,
+      "reference_validation": "UNVERIFIED",
+      "runtime_validation": "PASS",
+      "trace": [
+        {
+          "action": "PREDICT",
+          "execution": {
+            "details": {
+              "output_scale": 0.5
+            },
+            "elapsed_seconds": 0.0015915719995973632,
+            "message": "Controlled half-scale proposal",
+            "producer_id": "spectral-response-v1",
+            "status": "SUCCESS",
+            "timing_scope": "grid, inference, detached export"
+          },
+          "indicator": {
+            "boundary": 0.0,
+            "relative_residual": 0.4993216072594722,
+            "seconds": 0.011685663004755042
+          },
+          "runtime_pass": false,
+          "seconds": 0.039869453001301736
+        },
+        {
+          "action": "CORRECT",
+          "execution": {
+            "details": {
+              "assembly_seconds": 0.020626173994969577,
+              "iterations": 1,
+              "ksp_reason": -3,
+              "max_iterations": 1
+            },
+            "elapsed_seconds": 0.011039928998798132,
+            "message": "CG did not converge within budget",
+            "producer_id": "fenicsx-parameterized-poisson",
+            "status": "FAILED",
+            "timing_scope": "CG setup/solve/detached export; assembly separate"
+          },
+          "indicator": {},
+          "runtime_pass": false,
+          "seconds": 0.011051865003537387
+        },
+        {
+          "action": "FALLBACK",
+          "execution": {
+            "details": {
+              "assembly_seconds": 0.020626173994969577,
+              "iterations": 91,
+              "ksp_reason": 2,
+              "max_iterations": 1000
+            },
+            "elapsed_seconds": 0.0007312649977393448,
+            "message": "CG converged; accuracy assessed separately",
+            "producer_id": "fenicsx-parameterized-poisson",
+            "status": "SUCCESS",
+            "timing_scope": "CG setup/solve/detached export; assembly separate"
+          },
+          "indicator": {
+            "boundary": 0.0,
+            "relative_residual": 8.419830919890719e-13,
+            "seconds": 0.012270400009583682
+          },
+          "runtime_pass": true,
+          "seconds": 0.018722837994573638
+        },
+        {
+          "action": "ACCEPT",
+          "scope": "runtime calibrated residual/boundary only"
+        }
+      ]
+    },
+    "nominal": {
+      "accepted": true,
+      "elapsed_seconds": 2.4119447900011437,
+      "execution": "SUCCESS",
+      "has_field": true,
+      "reference_validation": "UNVERIFIED",
+      "runtime_validation": "PASS",
+      "trace": [
+        {
+          "action": "PREDICT",
+          "execution": {
+            "details": {
+              "output_scale": 1
+            },
+            "elapsed_seconds": 0.003104421994066797,
+            "message": "Nominal proposal",
+            "producer_id": "spectral-response-v1",
+            "status": "SUCCESS",
+            "timing_scope": "grid, inference, detached export"
+          },
+          "indicator": {
+            "boundary": 0.0,
+            "relative_residual": 0.0019035460142388513,
+            "seconds": 0.012043816008372232
+          },
+          "runtime_pass": true,
+          "seconds": 2.4118042640038766
+        },
+        {
+          "action": "ACCEPT",
+          "scope": "runtime calibrated residual/boundary only"
+        }
+      ]
+    },
+    "timeout": {
+      "accepted": false,
+      "elapsed_seconds": 5.990700447000563e-05,
+      "execution": "TIMED_OUT",
+      "has_field": false,
+      "reference_validation": "UNVERIFIED",
+      "runtime_validation": "UNVERIFIED",
+      "trace": []
+    }
+  },
+  "threshold": 0.047434668758532195
+}

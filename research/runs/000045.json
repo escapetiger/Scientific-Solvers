@@ -1,0 +1,19 @@
+{
+  "action": "evidence",
+  "begin": "88eb6bdd9552c6f0c4772b84f079cb943e0039056d50a984d53ed99296d50eda",
+  "checks": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "claim": "Pilot procedure passed. One transport label rejected at 0.63345%, failed heat attempt cost retained, four fresh predictions matched. Three-step Poisson validation missed target.",
+  "command": "Bounded data, neural replay and cost checks in research/evidence/S08/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S08/check-01.md",
+  "hash": "5f8d356aeebd6f751e9924959a2860c8137910e3cb00a71f38eda5149570592d",
+  "previous": "c45710b3e2afb54f851d5907204505da041e581788dcd412b483214a6cc5a348",
+  "result": "PASS",
+  "sha256": "ebb1e73ecbeaa6e0391f64da207769a10d5e32f7fa9741b7ca9a7d1dc87c54b8",
+  "task": "S08",
+  "time": "2026-12-14T13:43:28.634094+00:00"
+}

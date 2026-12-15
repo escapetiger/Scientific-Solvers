@@ -1,0 +1,8 @@
+{
+  "action": "note",
+  "previous": "a7d59e0eb67889ac034a0880eebdfd84f2ec377adbd7e3e1de1b1a92570c39b1",
+  "reason": "Uncommitted main ed9c229 with prior planning edits. Added comparison.py, test_comparison.py and paired-comparisons.md. About 2 min, controlled clock tests only. Next address the S10 transport and storage gates. Evidence and self-review under research/evidence/S12/.",
+  "sha256": "7f4e90748213c24f1040130069b2ec2c8b92d970a40406abfec88e189fe0e0a6",
+  "task": "S12",
+  "time": "2026-12-14T13:49:34.128969+00:00"
+}

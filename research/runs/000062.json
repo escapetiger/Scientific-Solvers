@@ -1,0 +1,18 @@
+{
+  "action": "evidence",
+  "begin": "8bed942bc6119d9b709d8d40f1a6608cf9b5597f07da34cffd3556a2eacecfab",
+  "checks": [
+    "C1",
+    "C2"
+  ],
+  "claim": "Reconciled all 1440 labels across 21 strata. Both private trees, training replays, normalization and denial checks passed.",
+  "command": "Run the offline audit and regressions in research/evidence/S10/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S10/check-01.md",
+  "hash": "1b586c309407250086209c0dd2e97962fb1f9a92794e67dcb1180f6789012bd8",
+  "previous": "74a678f50a4d1bb3b5effc0221c282e395b4e471e12d336f008852b33d2be06a",
+  "result": "PASS",
+  "sha256": "1471172d16f8cde430c916df0b559d023b4c30602f9d44b6528a2c23188e7164",
+  "task": "S10",
+  "time": "2026-12-14T13:59:57.825491+00:00"
+}

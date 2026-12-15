@@ -1,0 +1,19 @@
+{
+  "action": "evidence",
+  "begin": "8cf958ca35270e5748817612a54c3a9f40c4b26b0a75d60c65efd0bb8d539d63",
+  "checks": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "claim": "Paired eight validation cases across four methods. Reconciled fields, error, costs, actions and two isolated repetitions including a failed rescue.",
+  "command": "Repeat the double execution audit and repository suite in research/evidence/S20/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S20/check-01.md",
+  "hash": "1015f313e8d619a6820854b68302e7dc6b103c853c57b373cbab282c6b6550a6",
+  "previous": "33e64fb53ddef0f5bc2c063f1d12e453858489f9807a7beb68a903d6cb32901b",
+  "result": "PASS",
+  "sha256": "015f71eb86765e94b21612cb13d3ee4f4d8f92c32c45580e34987f790190dbc0",
+  "task": "S20",
+  "time": "2026-12-14T15:14:29.397553+00:00"
+}

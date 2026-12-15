@@ -1,0 +1,8 @@
+{
+  "action": "note",
+  "previous": "3355689d30c3a4500c41d4512d7a791edb3d62c2adb764af6f92d6edc0f454db",
+  "reason": "Pilot in .local/s10-pilot-01 qualified 8 train cases per family and replayed the first fields. Whole process 5.39 s, 4679225 family bytes. At 60x with 25 percent margin expect 404.25 s and 701883750 bytes for two copies. Proceed under existing serial cap with private stores. Transport uses transport-analytic-translated-p0-n512-v2. No final evaluation.",
+  "sha256": "74a678f50a4d1bb3b5effc0221c282e395b4e471e12d336f008852b33d2be06a",
+  "task": "S10",
+  "time": "2026-12-14T13:54:44.088229+00:00"
+}

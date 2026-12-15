@@ -1,0 +1,19 @@
+{
+  "action": "evidence",
+  "begin": "22b4cc388e5a5958d0386f917272118ee073f2ade174e83551f9490d2d3b44b7",
+  "checks": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "claim": "The combined check stopped at the local link check after the fresh field replay.",
+  "command": "Run checks recorded in research/evidence/S20/failure-01.md",
+  "exit_code": 1,
+  "file": "research/evidence/S20/failure-01.md",
+  "hash": "f1a421b6eac72729cd95c87a6bd9b2005f29bbf8553394b866a8f88ca6230715",
+  "previous": "abb89bf1393de3efdf179a5ae0504cf29872430a237e4a91abd7ecad250de837",
+  "result": "FAIL",
+  "sha256": "33e64fb53ddef0f5bc2c063f1d12e453858489f9807a7beb68a903d6cb32901b",
+  "task": "S20",
+  "time": "2026-12-14T15:13:39.990456+00:00"
+}

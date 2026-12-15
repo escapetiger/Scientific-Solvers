@@ -1,0 +1,105 @@
+{
+  "assembled_sha256": "1416f3824d18987e13ab90c05a65aeae11ff3cfe215a83dbe6d54033ac79657a",
+  "dataset_sha256": "416deba9c5d93471fde9bb175d50e089dc3bf420a30de34ae0cf920ebec2d6ac",
+  "diagnostic_sha256": "c3acf0c12497f2a1af55935d42fafb9297b2eb3a99171e7a8a600ed22d118093",
+  "family": "poisson",
+  "mesh": 32,
+  "methods": {
+    "assembled": {
+      "calibration": {
+        "accepted": 64,
+        "accepted_membership_sha256": "7ce0b0195141ac6bc20f6380828eab8ac02590f749e5653db1e378993f19bbcb",
+        "boundary_failures": 0,
+        "coverage_interval": [
+          0.9433759402071946,
+          1.0
+        ],
+        "diagnostic_seconds": 2.1207842750591226,
+        "false_accepts": 0,
+        "false_per_accepted_interval": [
+          0.0,
+          0.05662405979280534
+        ],
+        "false_per_query_interval": [
+          0.0,
+          0.05662405979280534
+        ],
+        "measured_misses": 0,
+        "n": 64
+      },
+      "cutoff": 0.047434668758532195,
+      "validation": {
+        "accepted": 32,
+        "accepted_membership_sha256": "ef32e0584bab05ed46666d37c77d1772bca853aac0269af70bdc63effd143551",
+        "boundary_failures": 0,
+        "coverage_interval": [
+          0.8928208017449293,
+          1.0
+        ],
+        "diagnostic_seconds": 3.2632828000205336,
+        "false_accepts": 0,
+        "false_per_accepted_interval": [
+          0.0,
+          0.1071791982550706
+        ],
+        "false_per_query_interval": [
+          0.0,
+          0.1071791982550706
+        ],
+        "measured_misses": 0,
+        "n": 32
+      }
+    },
+    "stencil": {
+      "calibration": {
+        "accepted": 64,
+        "accepted_membership_sha256": "7ce0b0195141ac6bc20f6380828eab8ac02590f749e5653db1e378993f19bbcb",
+        "boundary_failures": 0,
+        "coverage_interval": [
+          0.9433759402071946,
+          1.0
+        ],
+        "diagnostic_seconds": 0.5884250360250007,
+        "false_accepts": 0,
+        "false_per_accepted_interval": [
+          0.0,
+          0.05662405979280534
+        ],
+        "false_per_query_interval": [
+          0.0,
+          0.05662405979280534
+        ],
+        "measured_misses": 0,
+        "n": 64
+      },
+      "cutoff": 0.04866442637861364,
+      "validation": {
+        "accepted": 32,
+        "accepted_membership_sha256": "ef32e0584bab05ed46666d37c77d1772bca853aac0269af70bdc63effd143551",
+        "boundary_failures": 0,
+        "coverage_interval": [
+          0.8928208017449293,
+          1.0
+        ],
+        "diagnostic_seconds": 0.2726488659827737,
+        "false_accepts": 0,
+        "false_per_accepted_interval": [
+          0.0,
+          0.1071791982550706
+        ],
+        "false_per_query_interval": [
+          0.0,
+          0.1071791982550706
+        ],
+        "measured_misses": 0,
+        "n": 32
+      }
+    }
+  },
+  "model_sha256": "3330fe7aa76043f00d5b0a750f1f3ea23f80af2313b679c25ee99046a9f1b605",
+  "primary": "assembled",
+  "rank": 62,
+  "record_sha256": "f06033c9916304c0b16fbb48b4c5cbdf1a8690142b40257fc159dce0bb01ad9b",
+  "source": "S10 calibration only",
+  "target": 0.05
+}

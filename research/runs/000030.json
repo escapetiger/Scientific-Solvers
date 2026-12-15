@@ -1,0 +1,19 @@
+{
+  "action": "evidence",
+  "begin": "b2509d563cc0ea856cb87bb44aedb06bd772ca581ea3e40d6e4e63a7382d5e0c",
+  "checks": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "claim": "Three positive-time spatial and temporal refinement checks passed, 18 trajectories inspected, two failures retained with three completed checkpoints.",
+  "command": "Heat refinement and failure commands in research/evidence/S06/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S06/check-01.md",
+  "hash": "f1ec753a7b634882878dffa57fd886a7a7e7812a6737ed67dc0bf504835f6c79",
+  "previous": "3647900bbcbd48f8d88de774e70f1edbb0cb6d51e6e141db2ac878b6792af45a",
+  "result": "PASS",
+  "sha256": "d2c9505bb835b31314fa09d13254221da95b58de95f6df4689847a9f7bf695f9",
+  "task": "S06",
+  "time": "2026-12-14T13:38:53.573693+00:00"
+}

@@ -1,0 +1,20 @@
+{
+  "action": "start",
+  "authority": null,
+  "budget": "Up to 2 developer days. Local serial CPU. Each diagnostic capped at 60 s. Four-grid refinement and deterministic fixtures only.",
+  "by": "codex",
+  "inputs": [
+    "scripts/t004_reference_solvers.py",
+    "scripts/t004_final_numerics.py",
+    "docs/benchmarks/README.md",
+    "docs/benchmarks/dataset-protocol.md",
+    "src/scientific_solvers/dataset.py"
+  ],
+  "outputs": [
+    "research/contracts/poisson-v1.json"
+  ],
+  "previous": "6c1ebf3e3f3552c7ba46e79b88ec0c76354e0575e5a7327a67517cbef3f91fca",
+  "sha256": "9d7b6b086a580e99b749ba4e7fa2b8efaf5c0aa628f58865cdea858b9d671643",
+  "task": "S05",
+  "time": "2026-12-14T13:39:18.334798+00:00"
+}

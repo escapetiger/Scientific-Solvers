@@ -1,0 +1,37 @@
+{
+  "revision": 1,
+  "scope": "private Stage 1 internal review",
+  "external_disposition": null,
+  "review_minutes": null,
+  "written_conditions": null,
+  "final_access": false,
+  "sha256": {
+    "research/contracts/poisson-v1.json": "74e105e5d5a34a72799290f2434a4ed85698a2c7927eecc3e8be14fd5f84c6ae",
+    "research/contracts/heat-v1.json": "3bcda64b8a6142357d440cb6ac3cea87c1ec9e3a39b91a46b2e0a66e97246850",
+    "research/contracts/transport-v1.json": "a026f2b21e4e20e183ffe2cb00c05117d874c806cdb9f5a6a91f1a98004bb69f",
+    "research/contracts/stage1-datasets.json": "8c67c66b5541c9b100e826ba4816d21c27db852a261824e2e3c9de66c5a07ce9",
+    "research/contracts/stage1-models.json": "99fa7a354cfa2b13ba8860a21c5f591666d8c7bb9317aebee1dc8983c8141ee0",
+    "research/contracts/validation-results.json": "90705d7513fadfdb65ee3af48c339bc38bca85b7ababe1ae2772f5f510ec09cf",
+    "research/contracts/test-definition-draft.json": "6f2af11ef381722324e6a6ea51a70cd4c117f9288741e0e6008604a52d2a3da6",
+    "docs/project/test-schedule-v2.md": "452540372c9d2f642406b3aa17523c564f8cfebf6dfaf7a9f43679a099128b56",
+    "docs/reports/stage1-comparison.md": "0e78435dc8774f536832828be15a494645aa52a686393adbb0c1e221b5e7e89c",
+    "docs/development/stage1-demo.md": "dbafa7c6cafd607701a7df5b69213e8247b049cbf803d9514b4d36bd84051fa4",
+    "docs/project/decision-log.md": "75ceb0e71faa433cb374dde4897f53901a57913659bc9c465e2b16c023720c68",
+    "docs/project/benchmark-cards.md": "122a1b22bc661782ecb799bedfa2b22422d43be0f99551c0a1dc9ec616f5f7bc",
+    "docs/development/runtime-checklist.md": "6486453e5601911a04fb6c7f97fdb34d8365f7c81aec8cc3d0a8679faa48c4d6",
+    "docs/architecture/solver-boundaries.md": "1afa4a54ceb0c6a5e8b815a8f1e4d6a98751f93603ccea1340526e605fd79794",
+    "research/evidence/S08/check-01.md": "5f8d356aeebd6f751e9924959a2860c8137910e3cb00a71f38eda5149570592d",
+    "research/evidence/S10/check-01.md": "1b586c309407250086209c0dd2e97962fb1f9a92794e67dcb1180f6789012bd8",
+    "research/evidence/S11/check-01.md": "abe0277d01669367019b6491557d7d55f7b5c5fde576aa7faf460863fc15e4ef",
+    "research/evidence/S13/check-01.md": "0bfee3b4a50d88cde718e18bd33ea21c708462566965562478972efaa63b726c",
+    "research/evidence/S15/check-01.md": "23882e6189d8404152e86268f777923b56faba6d74a0ac647c3d25509a2c2ae6",
+    "docs/reports/interim-1.md": "c08abe4fd640769feb6f261e366d02e95f8b94131bf53de2c245985037e2f17b",
+    "docs/reports/stage1-review.md": "7ff1376987f824fec36a2aee8455608059683084051867f70228e3a78bedfc64"
+  },
+  "sources": {
+    "table_1": "research/contracts/stage1-datasets.json",
+    "training": "research/contracts/stage1-models.json",
+    "table_2_and_forced_case": "research/contracts/validation-results.json",
+    "certificate_draft": "research/contracts/test-definition-draft.json"
+  }
+}

@@ -1,0 +1,419 @@
+# Scientific Solvers development plan. Run tools/ss-os status --write after changes.
+version = 1
+working_days_per_month = 20
+early_target_days = 100
+
+[stages.G1]
+name = "Toolbox, reference data and neural baselines"
+review_month = 4
+tasks = ["S01","S02","S03","S04","S05","S06","S07","S08","S09","S10","S11","S12","S13","S14","S15","S16"]
+
+[stages.G2]
+name = "Three integrated hybrid methods"
+review_month = 6
+tasks = ["S17","S18","S19","S20","S21","S22","S23","S24"]
+
+[stages.G3]
+name = "Comparative evaluation, reproduction and delivery"
+review_month = 8
+tasks = ["S25","S26","S27","S28","S29","S30","S31","S32"]
+
+# First entry publishes a digest. Each consumer independently reports its input digest.
+[interfaces]
+poisson_reference = ["S05", "S08", "S10"]
+heat_reference = ["S06", "S08", "S10"]
+transport_reference = ["S07", "S08", "S10"]
+dataset_contract = ["S10", "S11", "S13", "S25"]
+model_bundle = ["S11", "S17", "S20", "S21", "S22", "S23", "S25"]
+test_definition = ["S14", "S25", "S26", "S27", "S28"]
+hybrid_policy = ["S23", "S25"]
+frozen_protocol = ["S25", "S26", "S27", "S28"]
+result_tables = ["S28", "S29", "S30", "S31", "S32"]
+
+[tasks.S01]
+title = "Project terms and review calendar"
+month = 1
+area = "Coordination"
+days = 2
+needs = []
+requirements = ["R11", "R12"]
+reads = ["docs/project/requirements.md", "docs/references/sources.md"]
+output = "Draft initial test conditions for early client feedback. Record the start-date source, review windows, solo availability, daily compute and storage budgets, differences from the brief’s team description, early review and reproduction requests, client environment, delivery form, IP inventory and unresolved agreement fields in a decision log."
+checks = ["Trace each entry to a supplied clause or dated response.", "Mark missing answers open and identify which work each blocks.", "Verify M4, M6 and M8 dates only against a confirmed start."]
+boundary = "Do not infer signature, transfer permission or a named investigator."
+
+[tasks.S02]
+title = "Research questions and benchmark design"
+month = 1
+area = "Science"
+days = 2
+needs = ["S01"]
+requirements = ["R02", "R05"]
+reads = ["docs/project/requirements.md", "docs/context/experiments-and-evidence.md", "docs/benchmarks/README.md"]
+output = "Draft three benchmark cards with parameter ranges, boundary and initial data, domain maps, norms, independent references and proposed ID and OOD strata."
+checks = ["Check one analytical identity per family, units, transformed volume factors and a near-zero case.", "Map each proposed shift to a PDE and flag incompatible geometry."]
+boundary = "Keep approved v1 definitions intact. Record proposed changes separately."
+
+[tasks.S03]
+title = "Independent solver and evaluation interfaces"
+month = 1
+area = "Integration"
+days = 2
+needs = ["S02"]
+requirements = ["R01", "R07"]
+reads = ["docs/context/engineering-baseline.md", "docs/context/math-api.md", "docs/architecture/decisions/ADR-0001-baseline-decisions.md"]
+output = "Specify common problem, field, execution, validation and run-record boundaries. Demonstrate two interchangeable producers and an offline evaluator on a small fixture."
+checks = ["Test classical and neural paths separately, core import isolation, dtype and ownership, malformed fields, cancellation and successful execution with unknown accuracy.", "Perturb hidden labels and compare actions."]
+boundary = "Preserve accepted contracts and avoid a mandatory framework import."
+
+[tasks.S04]
+title = "Environment and automated validation"
+month = 1
+area = "Integration"
+days = 1
+needs = ["S01"]
+requirements = ["R01", "R11", "R12"]
+reads = ["docs/context/engineering-baseline.md", "docs/context/math-api.md", "docs/development/environment.md"]
+output = "Inventory the target runtime, component versions, licences, hardware and host dependencies. Prepare the minimal install guide and automated validation entry points."
+checks = ["Check the documented commands against the registry, exercise an isolated import and a missing optional backend.", "Record target-platform gaps including host libraries."]
+boundary = "Inventory only until any required environment change is approved."
+
+[tasks.S05]
+title = "Elliptic classical reference"
+month = 1
+area = "Numerics"
+days = 2
+needs = ["S02", "S03", "S04"]
+requirements = ["R02", "R03"]
+reads = ["docs/context/numerical-methods.md", "docs/context/backends-and-adapters.md", "docs/benchmarks/poisson.md"]
+output = "Implement or requalify parameterised Poisson FEM with physical-domain error and a repeatable reference generator."
+checks = ["Check four-grid rates against the declared order band, nonzero boundary lifting and geometry scaling.", "Force a failed linear solve and exclude its label."]
+boundary = "A converged linear solve alone cannot qualify a reference."
+
+[tasks.S06]
+title = "Parabolic classical reference"
+month = 1
+area = "Numerics"
+days = 3
+needs = ["S02", "S03", "S04"]
+requirements = ["R02", "R03"]
+reads = ["docs/context/numerical-methods.md", "docs/context/backends-and-adapters.md", "docs/benchmarks/heat.md"]
+output = "Produce heat trajectories with independently checked spatial and temporal refinement at all declared checkpoints."
+checks = ["Separate spatial and temporal error budgets.", "Compare continuous reference errors, boundary values and energy.", "Force mid-trajectory failure and retain its prefix status."]
+boundary = "Fixed-mesh extrapolation alone cannot establish continuous accuracy."
+
+[tasks.S07]
+title = "Hyperbolic classical reference"
+month = 1
+area = "Numerics"
+days = 2
+needs = ["S02", "S03", "S04"]
+requirements = ["R02", "R03"]
+reads = ["docs/context/numerical-methods.md", "docs/context/backends-and-adapters.md", "docs/benchmarks/transport.md"]
+output = "Produce periodic transport cell averages and flux records for signed velocities, lengths and declared time windows."
+checks = ["Check positive and negative propagation against exact translated averages, mass conservation, CFL rejection and separate space and time refinement."]
+boundary = "Do not infer long-time stability from one short trajectory."
+
+[tasks.S08]
+title = "Pilot data and neural integration"
+month = 1
+area = "Data"
+days = 2
+needs = ["S05", "S06", "S07"]
+requirements = ["R04", "R05", "R10"]
+reads = ["docs/benchmarks/dataset-protocol.md", "docs/context/experiments-and-evidence.md", "docs/benchmarks/README.md"]
+output = "Run small development batches for all families and one train, save, reload and predict cycle. Measure bytes, attempts, peak memory and wall time by family."
+checks = ["Follow the pilot caps in the dataset protocol.", "Verify group identity across meshes and time windows, checksum rejection, and a fresh-process prediction.", "Include failed attempts in costs."]
+boundary = "Keep all pilot identities out of confirmatory testing."
+
+[tasks.S09]
+title = "Sample size and split design"
+month = 2
+area = "Science"
+days = 2
+needs = ["S08"]
+requirements = ["R02", "R05", "R06", "R10"]
+reads = ["docs/project/requirements.md", "docs/context/experiments-and-evidence.md", "docs/benchmarks/README.md"]
+output = "Use pilot costs, variability and intended risk precision to propose counts by family and stratum, qualification rules, seeds, training budgets and a replacement policy."
+checks = ["Recompute storage and time including retries.", "Check independent group counts, disjoint physical parameters and exclusion of every exposed pilot.", "Document uncertainty at the feasible sample size."]
+boundary = "Obtain approval for full generation and compute budgets before spending them."
+
+[tasks.S10]
+title = "Three reference datasets"
+month = 2
+area = "Data"
+days = 5
+needs = ["S09"]
+requirements = ["R02", "R03", "R05", "R11"]
+reads = ["docs/benchmarks/dataset-protocol.md", "docs/context/experiments-and-evidence.md", "docs/benchmarks/README.md"]
+output = "Generate versioned train, validation, calibration and sealed ID and OOD datasets for all three families. Deliver generators, loaders, split manifests and a quality ledger."
+checks = ["Reconcile attempted, rejected and qualified counts by stratum.", "Regenerate a sample, verify hashes and reference bounds, deny forbidden reads and fit transforms on train only."]
+boundary = "Stop on a breached quality or compute cap. Never replace a difficult case silently."
+authority = "Full generation scope and compute budget"
+
+[tasks.S11]
+title = "Three neural baselines"
+month = 2
+area = "Learning"
+days = 6
+needs = ["S10"]
+requirements = ["R04", "R10"]
+reads = ["docs/context/neural-workflows.md", "docs/context/experiments-and-evidence.md", "docs/benchmarks/README.md"]
+output = "Train one reproducible baseline per family. Save model and preprocessing versions, optimizer state, seeds, selection logs, weights and inference examples."
+checks = ["Select on validation only.", "Reload each model in a new process and compare outputs to declared tolerances.", "Test bad configuration, time-coordinate handling and boundary errors.", "Record all trials."]
+boundary = "No inference or checkpoint selection from sealed labels."
+authority = "Training scope and compute budget"
+
+[tasks.S12]
+title = "Comparable accuracy and timing"
+month = 2
+area = "Integration"
+days = 3
+needs = ["S09", "S03"]
+requirements = ["R09", "R10", "R12"]
+reads = ["docs/context/engineering-baseline.md", "docs/context/math-api.md"]
+output = "Build a paired experiment runner with stage timers, memory metrics, failure records and reproducible summary tables on development fixtures."
+checks = ["Use controlled delays and known errors to detect double counts, unsynchronised timings and dropped failures.", "Reconcile all route totals and record classical tuning effort."]
+boundary = "No performance claim from synthetic delays or shared warm caches."
+
+[tasks.S13]
+title = "Baseline comparison and preliminary hybrid"
+month = 3
+area = "Science"
+days = 2
+needs = ["S11", "S12"]
+requirements = ["R04", "R06", "R09", "R10"]
+reads = ["docs/project/requirements.md", "docs/context/experiments-and-evidence.md", "docs/benchmarks/README.md"]
+output = "Compare classical and neural validation results across families. Demonstrate a preliminary Poisson prediction and bounded correction with a forced rejection."
+checks = ["Show per-case accuracy, cost and generalisation on declared development populations.", "Separate forced from nominal events and quantify uncertainty.", "Check that references enter after execution."]
+boundary = "No final evaluation or post hoc change of target."
+
+[tasks.S14]
+title = "Stage 1 test conditions"
+month = 3
+area = "Coordination"
+days = 2
+needs = ["S13"]
+requirements = ["R02", "R05", "R09", "R12"]
+reads = ["docs/project/requirements.md", "docs/references/sources.md", "docs/benchmarks/README.md"]
+output = "Revise the initial bilateral test schedule for the Stage 1 Acceptance Certificate with problems, counts, metrics, thresholds, hardware, methods and reproduction tolerances."
+checks = ["Walk through one pass, near-zero, transient, timeout and failed case.", "Show how each affects the agreed statistic.", "Track the bracketed Stage 3 clause and written agreement separately."]
+boundary = "An unsigned draft leaves the agreement open."
+
+[tasks.S15]
+title = "Stage 1 demonstration"
+month = 3
+area = "Integration"
+days = 1
+needs = ["S13", "S04"]
+requirements = ["R01", "R04", "R11", "R12"]
+reads = ["docs/context/engineering-baseline.md", "docs/context/math-api.md", "docs/development/environment.md"]
+output = "Assemble install and interface notes, examples, validation commands, data loading and model inference demonstrations for three families."
+checks = ["In a fresh process replay the development examples from the guide, including a bad input.", "Compare hashes or numerical tolerances and list environment exceptions."]
+boundary = "Do not claim client reproduction from a local run."
+
+[tasks.S16]
+title = "Stage 1 report and midterm review"
+month = 3
+area = "Coordination"
+days = 2
+needs = ["S14", "S15"]
+requirements = ["R02", "R04", "R05", "R11", "R12"]
+reads = ["docs/project/requirements.md", "docs/references/sources.md"]
+output = "Prepare the first interim technical report package for authorized review with benchmark settings, dataset sizes, quality checks, baseline results, preliminary hybrid evidence and the certificate draft."
+checks = ["Trace each figure to a manifest.", "Check all Stage 1 requirements and record available review minutes, written conditions, outstanding deviations and disposition separately."]
+boundary = "Keep formal acceptance open until supported by the applicable records."
+
+[tasks.S17]
+title = "Poisson reliability indicators"
+month = 3
+area = "Learning"
+days = 4
+needs = ["S16"]
+requirements = ["R06", "R10"]
+reads = ["docs/context/neural-workflows.md", "docs/context/experiments-and-evidence.md", "docs/architecture/decisions/ADR-0001-baseline-decisions.md", "docs/context/hybrid-solving.md"]
+output = "Compare assembled residual and a lower-cost query-only diagnostic on development cases. Fit thresholds on disjoint calibration data under a declared risk rule."
+checks = ["Report coverage, false accepts with denominators and intervals, boundary failures and total diagnostic cost.", "Reject missing or nonfinite evidence and test label perturbation."]
+boundary = "Recalibrate after model, mesh or diagnostic changes using permitted data."
+
+[tasks.S18]
+title = "Bounded correction and fallback"
+month = 3
+area = "Integration"
+days = 2
+needs = ["S17"]
+requirements = ["R01", "R07", "R10"]
+reads = ["docs/context/engineering-baseline.md", "docs/context/math-api.md", "docs/architecture/decisions/ADR-0001-baseline-decisions.md", "docs/context/hybrid-solving.md"]
+output = "Integrate direct acceptance, bounded numerical correction and full classical fallback into Poisson with an explicit action and cost trace."
+checks = ["Exercise direct accept, exhausted correction, fallback success and failure, timeout and cancellation.", "Compare status and iteration counts with the underlying solver."]
+boundary = "Never promote a failed fallback or unknown reference error to a verified pass."
+
+[tasks.S19]
+title = "Poisson domain decomposition"
+month = 3
+area = "Numerics"
+days = 2
+needs = ["S16"]
+requirements = ["R08", "R10"]
+reads = ["docs/context/numerical-methods.md", "docs/context/backends-and-adapters.md", "docs/architecture/decisions/ADR-0001-baseline-decisions.md", "docs/context/hybrid-solving.md", "docs/benchmarks/poisson.md"]
+output = "Implement or requalify a decomposed Poisson solve with explicit interface exchange, neural local proposals and a classical local control."
+checks = ["Vary overlap and interface tolerances.", "Compare against a monolithic reference, track jumps and iteration counts and inject a bad local proposal.", "Count every classical rescue."]
+boundary = "Report rejected neural proposals even if the global solution converges."
+
+[tasks.S20]
+title = "End-to-end Poisson hybrid"
+month = 3
+area = "Integration"
+days = 2
+needs = ["S18", "S19"]
+requirements = ["R06", "R07", "R08", "R09"]
+reads = ["docs/context/engineering-baseline.md", "docs/context/math-api.md", "docs/architecture/decisions/ADR-0001-baseline-decisions.md", "docs/context/hybrid-solving.md", "docs/benchmarks/poisson.md"]
+output = "Join diagnostics, scheduling, subdomain computation, correction and fallback in one runnable Poisson example. Freeze its transient interface requirements."
+checks = ["On paired development inputs compare the full route with three controls.", "Reconcile actions with fields, cost traces and offline errors.", "Reproduce one failure trace."]
+boundary = "A negative timing result is reportable. Missing paths require repair."
+
+[tasks.S21]
+title = "Transient hybrid heat solve"
+month = 4
+area = "Numerics"
+days = 5
+needs = ["S20"]
+requirements = ["R06", "R07", "R08"]
+reads = ["docs/context/numerical-methods.md", "docs/context/backends-and-adapters.md", "docs/architecture/decisions/ADR-0001-baseline-decisions.md", "docs/context/hybrid-solving.md", "docs/benchmarks/heat.md"]
+output = "Extend the hybrid to heat with time-aware prediction, interface exchange, calibrated checks and restart from the last trusted state."
+checks = ["Compare against global integration at each checkpoint.", "Test energy, accumulation of error, step rejection, same-step classical recovery and permanent failure."]
+boundary = "Calibrate by trajectory and keep failed prefixes in the record."
+
+[tasks.S22]
+title = "Conservative hybrid transport solve"
+month = 4
+area = "Numerics"
+days = 5
+needs = ["S20"]
+requirements = ["R06", "R07", "R08"]
+reads = ["docs/context/numerical-methods.md", "docs/context/backends-and-adapters.md", "docs/architecture/decisions/ADR-0001-baseline-decisions.md", "docs/context/hybrid-solving.md", "docs/benchmarks/transport.md"]
+output = "Extend the hybrid to transport with shared face flux, signed propagation, calibrated acceptance and conservative fallback."
+checks = ["Check both velocity signs, periodic flux balance, mass drift, CFL handling, corrupted interface proposals and exact recovery time indices."]
+boundary = "Do not mix old and new states across an interface."
+
+[tasks.S23]
+title = "Three-family integration and freeze rehearsal"
+month = 4
+area = "Integration"
+days = 4
+needs = ["S21", "S22"]
+requirements = ["R01", "R06", "R07", "R08", "R09", "R10"]
+reads = ["docs/context/engineering-baseline.md", "docs/context/math-api.md", "docs/benchmarks/README.md", "docs/architecture/decisions/ADR-0001-baseline-decisions.md", "docs/context/hybrid-solving.md"]
+output = "Run all four routes on development inputs for every family. Draft the final run matrix, fault suite, ablations and resource budget."
+checks = ["Check the twelve family and method combinations, action traces, compatible field units, failure accounting and blocked final reads.", "Dry-run table generation with a failed case."]
+boundary = "Use only development fixtures for rehearsals."
+
+[tasks.S24]
+title = "Stage 2 report and technical review"
+month = 4
+area = "Coordination"
+days = 2
+needs = ["S23"]
+requirements = ["R06", "R07", "R08", "R11", "R12"]
+reads = ["docs/project/requirements.md", "docs/references/sources.md"]
+output = "Compile the second interim technical report with algorithms, coupling assumptions, calibrated policies, demonstrations, interim comparisons, negative findings and risks."
+checks = ["Trace three complete hybrid examples to evidence including correction and fallback.", "Record available review findings, unresolved deviations and the status of final testing authorization."]
+boundary = "Seek prior written approval for material changes before adopting them."
+
+[tasks.S25]
+title = "Confirmatory experiment freeze"
+month = 5
+area = "Science"
+days = 2
+needs = ["S24", "S14"]
+requirements = ["R05", "R09", "R12"]
+reads = ["docs/project/requirements.md", "docs/context/experiments-and-evidence.md", "docs/benchmarks/README.md"]
+output = "Seal model, preprocessing, calibration, solver, data, source, environment, protocol, analysis and run-order identities. Record access authority and the test release log."
+checks = ["Independently verify identity disjointness, Stage 1 written conditions, allocation, statistical plan, run budget and denied pre-freeze access.", "Test a changed hash."]
+boundary = "Block test release on any mismatch or unresolved test condition."
+authority = "Written test conditions and final access authority"
+
+[tasks.S26]
+title = "Paired final experiment"
+month = 5
+area = "Data"
+days = 6
+needs = ["S25"]
+requirements = ["R05", "R09", "R10"]
+reads = ["docs/benchmarks/dataset-protocol.md", "docs/context/experiments-and-evidence.md"]
+output = "Execute the frozen three-family four-route matrix on ID and each designated OOD group. Save immutable fields, traces, failures and repeat-level timings."
+checks = ["Reconcile every scheduled trial with exactly one result or explicit failure.", "Audit ordering, synchronisation, cold and warm scopes, reference access and pairing."]
+boundary = "No tuning after release. Preserve interrupted runs and follow the frozen retry rule."
+
+[tasks.S27]
+title = "Mechanism ablations and robustness"
+month = 5
+area = "Learning"
+days = 4
+needs = ["S25"]
+requirements = ["R06", "R08", "R09", "R10"]
+reads = ["docs/context/neural-workflows.md", "docs/context/experiments-and-evidence.md"]
+output = "Execute preregistered variants changing one mechanism at a time, with classical safety controls and separately identified stress cases."
+checks = ["Pair ablations with the same cases and seeds.", "Check effects on error, coverage, recovery, interface iterations and total cost.", "Report every inconclusive contrast."]
+boundary = "Keep injected faults separate from measured nominal failure frequencies."
+
+[tasks.S28]
+title = "Statistics and lifecycle cost"
+month = 5
+area = "Science"
+days = 4
+needs = ["S26", "S27"]
+requirements = ["R06", "R09", "R10", "R12"]
+reads = ["docs/project/requirements.md", "docs/context/experiments-and-evidence.md"]
+output = "Produce tables, uncertainty intervals, error and latency curves and cost versus query count for each family and shift."
+checks = ["Recompute selected rows independently from raw data.", "Resample independent groups, retain failures, separate training and online costs and check for a finite break-even point."]
+boundary = "Limit claims to supported populations and flag inadequate precision."
+
+[tasks.S29]
+title = "Reproduction and client replay"
+month = 6
+area = "Integration"
+days = 5
+needs = ["S28"]
+requirements = ["R01", "R04", "R11", "R12"]
+reads = ["docs/context/engineering-baseline.md", "docs/context/math-api.md", "docs/development/environment.md", "docs/delivery/README.md"]
+output = "Reconstruct the agreed environment under authorization against the frozen S28 tables. Replay examples and core experiments with the client or prepare a client-run kit and record its results when available. Verify the kit locally before S31 even if client scheduling is pending."
+checks = ["Verify package origins, dependency notices, weights and dataset hashes.", "Compare client or witnessed outcomes with frozen tolerances and log discrepancies."]
+boundary = "Separate local rehearsal, target environment evidence and client witnessing."
+authority = "Reconstruction scope and approved environment"
+
+[tasks.S30]
+title = "English final research report"
+month = 6
+area = "Science"
+days = 5
+needs = ["S28"]
+requirements = ["R09", "R10", "R11", "R12"]
+reads = ["docs/project/requirements.md", "docs/context/experiments-and-evidence.md"]
+output = "Write the English report covering methods, benchmarks, quality, comparisons, OOD, ablations, statistics, limitations and recommendations for use."
+checks = ["Trace tables and figures to scripts, inputs and archived observations.", "S32 checks the final text against S29 results.", "Verify stated conclusions against failures, precision, cost assumptions and accuracy conditions."]
+boundary = "Do not omit adverse outcomes or imply uniform acceleration."
+
+[tasks.S31]
+title = "Delivery inventory and restore"
+month = 6
+area = "Integration"
+days = 3
+needs = ["S29", "S30"]
+requirements = ["R11", "R12"]
+reads = ["docs/context/engineering-baseline.md", "docs/context/math-api.md", "docs/development/environment.md", "docs/delivery/README.md"]
+output = "Prepare the six deliverable groups, source and IP inventory, third-party notices, user guide, replay commands and recipient-specific transfer checklist."
+checks = ["Restore a separate copy and verify hashes, examples and complete data and weight coverage.", "Review secrets, permissions and third-party service cleanup obligations."]
+boundary = "Keep restricted materials private until the exact transfer is authorized."
+
+[tasks.S32]
+title = "Final demonstration and technical review"
+month = 6
+area = "Coordination"
+days = 2
+needs = ["S31"]
+requirements = ["R11", "R12"]
+reads = ["docs/project/requirements.md", "docs/references/sources.md", "docs/delivery/README.md"]
+output = "Rehearse and, when authorized, present the toolbox, three hybrid examples, model and data loading, reproducibility record, research conclusions and deviation register. Prepare delivery receipts."
+checks = ["Check the full acceptance matrix against actual evidence.", "Track client review, transfer, receipt, open issues and applicable service deletion records independently."]
+boundary = "No external action, deletion, publication or claim of acceptance without authority and evidence."

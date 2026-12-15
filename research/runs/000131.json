@@ -1,0 +1,18 @@
+{
+  "action": "evidence",
+  "begin": "5e71907995deba2a8ffc6c687d52026bd910f5410b1e999c7c7d0d6ccffd1675",
+  "checks": [
+    "C1",
+    "C2"
+  ],
+  "claim": "Replayed all three solver paths with recovery and exhausted budgets, validated report tables, and recorded unsigned status and remaining review limits.",
+  "command": "Run the exact demonstration and independent Stage 2 index and table audit in research/evidence/S24/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S24/check-01.md",
+  "hash": "f5fba109ebfa37ddbd8962a7cd46a4f9b5baffc264479ebef97bd92e866b681a",
+  "previous": "8f1b95dbdf7426ce498132f4968a49dfd4cab6ae2fed3a639a06570002a3b445",
+  "result": "PASS",
+  "sha256": "1a8da45612eef5ee0cf255a50062aa4fb3619173e727dd52225a4a6d7fee67d2",
+  "task": "S24",
+  "time": "2026-12-14T15:44:07.571139+00:00"
+}

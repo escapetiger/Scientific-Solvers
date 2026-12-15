@@ -1,0 +1,6 @@
+{
+  "poisson_reference": "research/contracts/poisson-v1.json",
+  "heat_reference": "research/contracts/heat-v1.json",
+  "transport_reference": "research/contracts/transport-v1.json",
+  "dataset_contract": "research/contracts/stage1-datasets.json"
+}

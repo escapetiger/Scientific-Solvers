@@ -1,0 +1,8 @@
+{
+  "action": "note",
+  "previous": "baf0e3fb16fa848126df177e3acc0be01fe8a30d6f12fd821aabadc222061e23",
+  "reason": "Formal S25 remains blocked by missing bilateral written conditions and final access authority. No reserved labels were opened and no formal G3 credit is claimed. Private development results and the 16-page English report are linked in docs/delivery/development-review.md. Numerical replay matched all 6154 returned fields in 6178 queries including interventions. Units 892 and 1070 remain skipped. The 12-requirement study review is bound in research/rehearsal/review.json. Continue only local kit, separate restore, reproduction and documentation checks under event 136. No transfer or external action.",
+  "sha256": "fb302e4db23c85d4b5e9a5cf8e2c698c7e24dc2225773977185962fbaabb8d4c",
+  "task": "S25",
+  "time": "2026-12-14T21:45:39.904428+00:00"
+}

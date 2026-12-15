@@ -1,0 +1,8 @@
+{
+  "action": "note",
+  "previous": "4c1ae2b7e8caa849f6218e153d9ba5aaf2e0ff211262c150a3e252db86f14a6d",
+  "reason": "Uncommitted main ed9c229 with prior planning edits. Added benchmark-cards.md and test_benchmark_design.py. Fixed third-mode amplitude in t004_reference_solvers.py and transient_partition.py. About 3 minutes, no training. Rebuild affected labels before reuse. Next inspect S03. Evidence and self-review under research/evidence/S02/.",
+  "sha256": "4e9692e46facf3a8b818e83a265a6a61fb33b76c4bcd99ab138133863a769f21",
+  "task": "S02",
+  "time": "2026-12-14T13:31:12.971112+00:00"
+}

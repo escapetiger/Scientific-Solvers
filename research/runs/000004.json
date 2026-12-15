@@ -1,0 +1,8 @@
+{
+  "action": "note",
+  "previous": "34affdc1f2e1b25974ce56ffa1ad933128fb030745fcf9bbf537b8efc9fa1d51",
+  "reason": "Uncommitted main ed9c229 with prior planning edits. Added docs/project/decision-log.md and docs/project/test-conditions.md, S01 evidence and OS events/views. About 4 min since start, zero scientific jobs. C1-C3 checked in research/evidence/S01/check-01.md. Self-review in research/evidence/S01/review-01.md. Contract start, quotas and client terms OPEN. Run tools/ss-os context build S01 and obtain owner acceptance before S02.",
+  "sha256": "464734118f545f84dbdc0e18b85f70d162db53f1cbf31ccf901b726f1d160c8e",
+  "task": "S01",
+  "time": "2026-12-14T12:39:48.471076+00:00"
+}

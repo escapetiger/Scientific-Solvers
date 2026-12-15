@@ -1,0 +1,12 @@
+{
+  "scope": "S08 local Poisson training smoke test only, existing exposed development groups",
+  "catalog_sha256": "37955b75f945643f512734bb78796ad44ffb229e0183db097b47d16dd1fa784a",
+  "memberships_sha256": "135d3a7191adb053166b5e9d471820cef86a203a9428768ec9308a58b0f8dc9d",
+  "train_groups": 8,
+  "validation_groups": 4,
+  "steps": 3,
+  "seed": 20261021,
+  "device": "cpu",
+  "dtype": "float64",
+  "exclude_from_final": true
+}

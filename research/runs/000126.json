@@ -1,0 +1,18 @@
+{
+  "action": "evidence",
+  "begin": "124c9b4c03e3eaa6fcd0ebc2c3700bfe6e4c0553a4787608eddb60399b3a2fe6",
+  "checks": [
+    "C1",
+    "C2"
+  ],
+  "claim": "Replayed all primary combinations and ablations on 24 development groups and 36 stress trials. Preserved failures and denied all 12 held-out role reads.",
+  "command": "Run the development-only replay, disjointness and observation audits in research/evidence/S23/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S23/check-01.md",
+  "hash": "37a004b2ed8ec518ac1f527c60a53a537a6a6e331fdbdb2c769d7cb728526a84",
+  "previous": "fc8d2fc44133512dd995ebf52bb7ffecf47b7ff2fc610ce1e423c7f2c277c52f",
+  "result": "PASS",
+  "sha256": "d93172c75831a31926cb929e61b16d7d6184840dbbe7074f22252b5382338bec",
+  "task": "S23",
+  "time": "2026-12-14T15:39:57.815810+00:00"
+}

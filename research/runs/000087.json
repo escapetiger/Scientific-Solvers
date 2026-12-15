@@ -1,0 +1,31 @@
+{
+  "action": "start",
+  "authority": null,
+  "budget": "Local report and source trace review only. No external exchange, signatures or final results.",
+  "by": "codex",
+  "inputs": [
+    "research/contracts/poisson-v1.json",
+    "research/contracts/heat-v1.json",
+    "research/contracts/transport-v1.json",
+    "research/contracts/stage1-datasets.json",
+    "research/contracts/stage1-models.json",
+    "research/contracts/validation-results.json",
+    "research/contracts/test-definition-draft.json",
+    "docs/project/test-schedule-v2.md",
+    "docs/reports/stage1-comparison.md",
+    "docs/development/stage1-demo.md",
+    "docs/project/decision-log.md",
+    "docs/project/benchmark-cards.md",
+    "docs/development/runtime-checklist.md",
+    "docs/architecture/solver-boundaries.md"
+  ],
+  "outputs": [
+    "docs/reports/interim-1.md",
+    "docs/reports/stage1-review.md",
+    "research/contracts/interim-1.json"
+  ],
+  "previous": "7564c3b217133b6cd9c1fa8028e67d518d53feaa6120b6b32565cf69aded43d8",
+  "sha256": "f08263159e471f275e9946c2793d6d018355b0c4ed4c6b86fc160a2a1d25ed06",
+  "task": "S16",
+  "time": "2026-12-14T14:15:20.044372+00:00"
+}

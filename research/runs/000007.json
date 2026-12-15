@@ -1,0 +1,13 @@
+{
+  "action": "accept",
+  "approval": "Codex internal acceptance under the 2026-12-14 owner delegation (docs/development/workflow.md#codex-delegation)",
+  "by": "codex",
+  "file": "research/evidence/S01/review-01.md",
+  "hash": "e23024a0dfee4ee33dc1c0bd47be8c457715eb0c0f41a60e11448a078ed93263",
+  "previous": "50e3a64b69c547efcea0f154094004214c22f2d2af966255915656040ea3806f",
+  "review_mode": "self",
+  "sha256": "2a5f28926983fda83b0344ef45782ed520cdc9ff2064f7f6f0a8581651cb05e3",
+  "subject": "d22fd6a0db72d0724e4f65e2bad1bb152fbb1ec572f2485bdd72886fd62ce499",
+  "task": "S01",
+  "time": "2026-12-14T13:27:09.555338+00:00"
+}

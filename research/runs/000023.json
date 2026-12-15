@@ -1,0 +1,8 @@
+{
+  "action": "reopen",
+  "previous": "748205c635191771b62579db31b443040c562e627b7db961ecf11417e257bb4a",
+  "reason": "S04 shared the isolated subprocess helper and added a negative case to tests/test_import.py. Recheck S03 against that file.",
+  "sha256": "5a37aa38f9ce089b17e1909058dbdef27bfdb5ec5e6666729a354c96b2500d30",
+  "task": "S03",
+  "time": "2026-12-14T13:36:34.576465+00:00"
+}

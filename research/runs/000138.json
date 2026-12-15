@@ -1,0 +1,8 @@
+{
+  "action": "note",
+  "previous": "880b0b815cd959828df495307432d6841fdd64663d8db632e06570c6ca36fd99",
+  "reason": "Formal S25 remains blocked by absent bilateral written conditions and final access authority. During the separate development run the launcher exited 143 at unit 892 before any outputs. Preserve all four missing attempts without rerun. Resumed in 320-worker segments using the original digest in research/rehearsal/README.md. Recheck the live process before continuing. No G3 credit or access to official labels.",
+  "sha256": "9e645c47bfc4cb353eb766bed2e207503a8114253a2702595ab42e4d5111ddf0",
+  "task": "S25",
+  "time": "2026-12-14T16:46:18.662046+00:00"
+}

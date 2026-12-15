@@ -1,0 +1,8 @@
+{
+  "action": "note",
+  "previous": "015f71eb86765e94b21612cb13d3ee4f4d8f92c32c45580e34987f790190dbc0",
+  "reason": "The link repair and paired audit passed. Retest the original combined command using a fresh third private output with the same 300 s and 256 MiB output cap for the unresolved command pair. No additional physical cases.",
+  "sha256": "c863ffd62b2a831f043e62eac1b90b4df7290cf513461ee7a314d4a7b82b4532",
+  "task": "S20",
+  "time": "2026-12-14T15:14:39.690285+00:00"
+}

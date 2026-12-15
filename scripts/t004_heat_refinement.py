@@ -93,6 +93,7 @@ def study(n, counts):
         current.array[:] = initial_array
         max_boundary, max_balance, max_iterations, min_reason = 0.0, 0.0, 0, 100
         checkpoint_errors = []
+        snapshots[steps] = {}
         setup_seconds = perf_counter() - started
         stepping_started = perf_counter()
         for step in range(1, steps + 1):
@@ -121,6 +122,7 @@ def study(n, counts):
             max_balance = max(max_balance, abs(balance))
             assert energy <= old_energy + 1e-12 and abs(balance) <= 1e-10
             if step in (steps // 4, steps // 2, steps):
+                snapshots[steps][step * dt] = current.array.copy()
                 field.x.array[:] = current.array
                 time.value = np.float64(step * dt)
                 norm2 = float(fem.assemble_scalar(norm_form))
@@ -134,7 +136,6 @@ def study(n, counts):
                 ]
                 assert abs(measured[0] - measured[1]) <= 1e-10
                 checkpoint_errors.append(dict(time=step * dt, relative_l2=measured[0]))
-        snapshots[steps] = current.array.copy()
         output.append(
             dict(
                 n=n,
@@ -156,6 +157,25 @@ def study(n, counts):
     return output, snapshots, l2
 
 
+def temporal_check(snapshots, norm, time):
+    """Isolate time error on the same mesh at a single observation time."""
+    at_time = {steps: fields[time] for steps, fields in snapshots.items()}
+    reference = 2 * at_time[4096] - at_time[2048]
+    earlier = 2 * at_time[2048] - at_time[1024]
+    scale = norm(reference)
+    uncertainty = norm(reference - earlier) / scale
+    errors = [norm(at_time[m] - reference) / scale for m in (16, 32, 64, 128)]
+    assert uncertainty <= 0.1 * min(errors)
+    rates = order(errors)
+    assert all(0.8 <= p <= 1.2 for p in rates[-2:])
+    return dict(
+        time=time,
+        relative_errors_to_extrapolated=errors,
+        rates=rates,
+        reference_uncertainty=uncertainty,
+    )
+
+
 if __name__ == "__main__":
     started = perf_counter()
     spatial = []
@@ -163,50 +183,51 @@ if __name__ == "__main__":
     for n in (8, 16, 32, 64):
         counts = (2048, 4096) if n != 64 else (16, 32, 64, 128, 1024, 2048, 4096)
         rows, snapshots, norm = study(n, counts)
-        final_ref_norm = math.sqrt(
-            (
-                math.exp(-0.4 * math.pi**2 * 0.25)
-                + 0.25**2 * math.exp(-(math.pi**2) * 0.25)
-            )
-            / 4
-        )
         finer = next(r for r in rows if r["steps"] == 4096)
-        dt_difference = norm(snapshots[2048] - snapshots[4096]) / final_ref_norm
-        assert dt_difference <= 0.1 * finer["relative_l2"]
+        differences = []
+        for check in finer["checkpoint_errors"]:
+            t = check["time"]
+            ref_norm = (
+                math.sqrt(
+                    math.exp(-0.4 * math.pi**2 * t)
+                    + 0.25**2 * math.exp(-(math.pi**2) * t)
+                )
+                / 2
+            )
+            delta = norm(snapshots[2048][t] - snapshots[4096][t]) / ref_norm
+            ratio = delta / check["relative_l2"]
+            assert ratio <= 0.1
+            differences.append(dict(time=t, dt_difference=delta, dominance_ratio=ratio))
         spatial.append(
             dict(
                 n=n,
                 rows=rows[-2:],
-                dt_difference=dt_difference,
-                dominance_ratio=dt_difference / finer["relative_l2"],
+                checkpoints=differences,
+                dt_difference=differences[-1]["dt_difference"],
+                dominance_ratio=differences[-1]["dominance_ratio"],
             )
         )
         if n == 64:
-            extrapolated = 2 * snapshots[4096] - snapshots[2048]
-            earlier_extrapolated = 2 * snapshots[2048] - snapshots[1024]
-            reference_uncertainty = norm(extrapolated - earlier_extrapolated) / norm(
-                extrapolated
-            )
-            time_errors = [
-                norm(snapshots[m] - extrapolated) / norm(extrapolated)
-                for m in (16, 32, 64, 128)
-            ]
-            assert reference_uncertainty <= 0.1 * min(time_errors)
+            checks = [temporal_check(snapshots, norm, t) for t in (0.0625, 0.125, 0.25)]
             temporal = dict(
                 rows=rows[:4],
-                relative_errors_to_extrapolated=time_errors,
-                rates=order(time_errors),
-                reference_uncertainty=reference_uncertainty,
+                checkpoints=checks,
+                **checks[-1],
                 reference="fixed n=64 native first-order Richardson time extrapolation",
             )
-            assert all(0.8 <= p <= 1.2 for p in temporal["rates"][-2:])
-    space_rates = order([s["rows"][-1]["relative_l2"] for s in spatial])
-    assert all(1.7 <= p <= 2.3 for p in space_rates[-2:])
+    space_rates = []
+    for i, t in enumerate((0.0625, 0.125, 0.25)):
+        checks = [s["rows"][-1]["checkpoint_errors"][i] for s in spatial]
+        assert all(c["time"] == t for c in checks)
+        rates = order([c["relative_l2"] for c in checks])
+        assert all(1.7 <= p <= 2.3 for p in rates[-2:])
+        space_rates.append(dict(time=t, rates=rates))
     report = dict(
         experiment="T004-native-heat-space-time-v1",
         status="PASS",
         spatial=spatial,
-        spatial_rates=space_rates,
+        spatial_rates=space_rates[-1]["rates"],
+        spatial_rates_by_time=space_rates,
         temporal=temporal,
         seconds_excluding_imports=perf_counter() - started,
         scope="one parameter point, native matrix reuse, no parameter/OOD claim",

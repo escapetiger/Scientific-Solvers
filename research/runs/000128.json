@@ -1,0 +1,8 @@
+{
+  "action": "note",
+  "previous": "5a833a95b7f03696dfce429471527a07be82ff4571cb6a4993cff835a837a28b",
+  "reason": "Uncommitted main ed9c229 with prior planning edits. S23 passed two 228-trial integrations. Model hashes agree through S23, S25 remains pending. Prepare the second interim report next. Evidence and self-review under research/evidence/S23/.",
+  "sha256": "37c98e67e6228d9dc721cdc67a0d5423448c66a0019a4bd3e38d905a0186c3dd",
+  "task": "S23",
+  "time": "2026-12-14T15:40:18.957894+00:00"
+}

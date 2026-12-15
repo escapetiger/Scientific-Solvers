@@ -1,0 +1,22 @@
+{
+  "action": "start",
+  "authority": null,
+  "budget": "2 developer days or less. Metadata only, no field generation or model training. Local proof and checks under 120 seconds each.",
+  "by": "codex",
+  "inputs": [
+    "src/scientific_solvers/dataset.py",
+    "docs/benchmarks/dataset-protocol.md",
+    "docs/project/benchmark-cards.md",
+    "docs/reports/t005-t008-research.md",
+    "pyproject.toml"
+  ],
+  "outputs": [
+    "docs/project/sampling-plan.md",
+    "src/scientific_solvers/splits.py",
+    "tests/test_splits.py"
+  ],
+  "previous": "e6eb64c284eb9f6b6e4a6a1a7c31d81542ee98d8e2862f3712f31779d1de914b",
+  "sha256": "8d05bf291f8cbd88a4c398bf6f423c6895b02e8595711d1753934d7a60d13645",
+  "task": "S09",
+  "time": "2026-12-14T13:44:43.736860+00:00"
+}

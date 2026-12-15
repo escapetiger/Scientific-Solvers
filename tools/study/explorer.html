@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{SCRIPT_HASH}}'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Scientific Solvers | Study explorer</title>
+<style>
+:root{
+ --paper:#f3f5f4;--card:#fff;--ink:#172e3e;--muted:#506777;--line:#dbe4e6;
+ --primary:#006e61;--dark:#102a38;--accent:#bbf6d8;--alert:#a33f19;--note:#e3f3eb;
+ font-family:Inter,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.55;
+ font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper)
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,dl,dd,fieldset{margin:0}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #e87533;outline-offset:3px}
+main,.wrap{max-width:1220px;margin:auto;padding:0 40px}
+header{background:var(--dark);color:white;overflow:hidden}
+header .wrap{position:relative;padding-top:25px;padding-bottom:38px;isolation:isolate}
+header svg{position:absolute;height:135%;right:-30px;top:-18%;opacity:.48;z-index:-1}
+.brand,.tag,.section-no{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;font-weight:720}
+.brand{color:var(--accent);display:flex;align-items:center;gap:12px}
+.brand::before{content:"";width:11px;height:11px;border:2px solid currentColor;transform:rotate(45deg)}
+h1{font:normal clamp(2.2rem,4vw,3.8rem)/1.01 Georgia,serif;letter-spacing:-.032em;margin:28px 0 16px}
+header p{max-width:680px;color:#d9e7eb;font-size:1.02rem}
+.tag{display:inline-block;letter-spacing:.05em;border:1px solid #47707a;border-radius:4px;padding:3px 8px;color:#cae8e1;font-size:.67rem}
+.controls{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;margin:28px 0 18px;flex-wrap:wrap}
+fieldset{padding:0;border:0;min-width:0}
+legend,.label{font-weight:670;font-size:.84rem;margin:0 0 6px;padding:0}
+.segment{display:flex;gap:3px;flex-wrap:wrap;padding:4px;border-radius:9px;background:#e4e9e9}
+button{border:0;border-radius:6px;padding:.44rem 1rem;cursor:pointer;background:transparent;font-size:.91rem;font-weight:610}
+button:hover{background:#f8faf9}
+button[aria-pressed=true]{color:white;background:var(--primary);box-shadow:0 1px 3px #102a3830}
+#context{color:var(--muted);font-size:.92rem;margin:4px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:11px;box-shadow:0 1px 3px #092b3512}
+.card{padding:18px 22px}
+.card dt{font-size:.83rem;color:var(--muted);font-weight:600}
+.card dd{font-size:clamp(1.7rem,2.4vw,2.35rem);line-height:1.15;letter-spacing:-.04em;font-weight:650;margin:7px 0}
+.card small{display:block;color:var(--muted);font-size:.8rem}
+.panel{padding:26px 28px;margin:20px auto}
+h2{font-size:1.3rem;letter-spacing:-.028em;line-height:1.28;margin-bottom:8px}
+h3{font-size:1rem;margin:0 0 12px}
+h2 .section-no{color:var(--primary);margin-right:12px;font-size:.82rem}
+.panel>p,figcaption,.muted,footer,details p{color:var(--muted);font-size:.88rem}
+.stretch{overflow:auto;max-width:100%;margin:16px 0 8px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.89rem}
+th{font-size:.8rem;color:var(--muted);font-weight:600}
+th,td{padding:12px 10px;text-align:right;border-bottom:1px solid var(--line)}
+tbody th{font-weight:620;font-size:.89rem;color:var(--ink)}
+th:first-child{text-align:left;padding-left:4px}
+tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tbody tr:hover{background:#f6faf8}
+.swatch{width:10px;height:10px;display:inline-block;border-radius:50%;margin-right:9px;background:var(--c)}
+.rate{font-weight:650;color:var(--primary)}
+.warn{color:var(--alert);font-weight:650}
+.pill{display:inline-block;border-radius:4px;padding:2px 6px;background:var(--note);font-size:.75rem;font-weight:620;color:#065d4c}
+.pill.warn{color:#963d19;background:#feecdf}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.split .panel{min-width:0;width:100%;margin:0}
+.mini{display:flex;align-items:baseline;gap:12px;justify-content:space-between;margin-top:18px}
+.mini select{font-size:.85rem;max-width:60%;padding:5px 25px 5px 10px;background:white;border:1px solid #aebfc2;border-radius:5px}
+.track{height:9px;border-radius:3px;background:#edf2f2;overflow:hidden}
+.track i{display:block;min-width:1px;background:var(--c);height:100%;border-radius:3px}
+#budget{display:flex;align-items:center;gap:14px;font-weight:600;margin:22px 0 12px;flex-wrap:wrap}
+#queries{padding:8px 10px;min-width:105px;border:1px solid #afbec1;border-radius:5px;background:white;width:9rem;text-align:right}
+input[type=range]{accent-color:var(--primary);flex:1;min-width:150px;cursor:pointer}
+#cost-bars{padding:2px 0 8px;font-size:.9rem}
+#cost-bars .mini{margin:10px 0 3px}
+#cost-bars span{font-size:.85rem}
+#cost-bars b{font-weight:650}
+#cost-note{margin-top:9px}
+details{border-top:1px solid var(--line);padding:16px 0 4px;margin-top:18px}
+summary{font-size:.93rem;font-weight:640;cursor:pointer}
+details p{margin:10px 0 4px;max-width:92ch}
+details code,footer code{overflow-wrap:anywhere;white-space:normal}
+#trade-off{display:block;color:#15493f;background:#edf6f1;margin:14px 0 0;border-radius:6px;padding:11px 14px;font-weight:540}
+footer{padding:0 0 40px;margin-top:24px}
+footer p{margin:6px auto}
+@media(max-width:990px){
+ .grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}
+ .controls{justify-content:flex-start;gap:12px}
+ header svg{opacity:.23}
+}
+@media(max-width:650px){
+ main,.wrap{padding-left:16px;padding-right:16px}
+ .grid{gap:9px}.card{padding:13px 12px}.card dt{font-size:.775rem}
+ .panel{padding:18px 15px}.panel h2{font-size:1.18rem}
+ h1{max-width:12ch}.segment button{font-size:.8rem;padding:7px 8px}
+ .controls fieldset{width:100%}.segment button{flex:1}
+ .brand{font-size:.66rem}.tag{font-size:.56rem}
+ #budget input[type=range]{width:100%;flex-basis:100%}
+ table{font-size:.82rem}th,td{padding:9px 7px}
+}
+@media print{
+ :root{font-size:12px;background:white}
+ header{background:white;color:var(--ink)}header svg,header p{display:none}
+ .brand,.tag{color:var(--primary)}button[aria-pressed=true]{color:var(--ink);font-weight:800;border:1px solid}
+ button[aria-pressed=false],input[type=range]{display:none}
+ .panel,.card{break-inside:avoid;box-shadow:none}
+ main,.wrap{padding:0 10px}
+ .split{display:block}.split .panel{margin-top:12px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<svg viewBox="0 0 540 330" aria-hidden="true" fill="none" stroke="#88e8c1" stroke-width="1.1" id="ripple"></svg>
+<div class="brand">Scientific Solvers <span class="tag" id="scope">Development study</span></div>
+<h1>Solver comparison</h1>
+<p>Explore accuracy, recovery and latency on the same physical queries. Change the workload to see when training costs pay off.</p>
+</div>
+</header>
+<main>
+<noscript>Enable local JavaScript for the interactive controls. The accompanying report and CSV tables are readable without it.</noscript>
+<section aria-label="Select study population" class="controls">
+<fieldset><legend>Equation</legend><div class="segment" id="family"></div></fieldset>
+<fieldset><legend>Population</legend><div class="segment" id="profile"></div></fieldset>
+</section>
+<p id="context" aria-live="polite"></p>
+<dl class="grid" id="cards" aria-label="Hybrid summary"></dl>
+<section class="panel">
+<h2><span class="section-no">01</span>Accuracy and speed</h2>
+<p>Compare four routes. A group passes only when it returns a complete solution within the error target.</p>
+<div class="stretch" tabindex="0" role="region" aria-label="Scrollable primary results">
+<table><thead><tr><th>Route</th><th>Passed</th><th>95% Wilson</th><th>Median error</th><th>Worst error</th><th>Cold ms</th><th>Warm ms</th><th>Warm p95</th></tr></thead><tbody id="results"></tbody></table>
+</div>
+<p class="muted" id="trade-off"></p>
+<details>
+<summary>Timing boundaries and uncertainty</summary>
+<p>Times include the solver, adaptation, recovery and a detached CPU field. Cold starts a query in a new process with a fresh JIT cache. Process launch, model loading and writing the result are separate. Warm values use three repeats per group. The median and p95 summarize group medians.</p>
+<div class="stretch" tabindex="0" role="region" aria-label="Time and error intervals"><table>
+<thead><tr><th>Route</th><th>First use (s)</th><th>Mean error</th><th>95% interval</th><th>Warm median 95% (ms)</th><th>Peak MiB</th></tr></thead>
+<tbody id="uncertainty"></tbody></table></div>
+</details>
+</section>
+<div class="split">
+<section class="panel">
+<h2><span class="section-no">02</span>Total compute time</h2>
+<p>Change the query count for one retained process. Bar length represents total seconds relative to the slowest route.</p>
+<div id="budget"><label for="queries">Queries</label><input id="queries" type="number" min="1" max="1000000" step="1" value="1000"><input type="range" min="0" max="6" step=".01" id="volume" value="3" aria-label="Query count on log scale"></div>
+<div id="cost-bars" aria-live="polite"></div>
+<p id="cost-note"></p>
+<details>
+<summary>Cost assumptions and crossover</summary>
+<p>One-time charges include data generation and training for learned routes, plus calibration for the hybrid. Add first use and the remaining warm queries. Training and setup vary across systems. A lower time on a method with misses is an arithmetic saving only.</p>
+<div class="stretch" tabindex="0" role="region" aria-label="Charges and crossover"><table>
+<thead><tr><th>Route</th><th>One-time fees (s)</th><th>Crossover Q</th></tr></thead>
+<tbody id="charges"></tbody></table></div>
+</details>
+</section>
+<section class="panel">
+<h2><span class="section-no">03</span>Hybrid decisions</h2>
+<p>Runtime acceptance is a policy action. Reference error is measured after execution in a separate process.</p>
+<div class="stretch" tabindex="0" role="region" aria-label="Policy counts">
+<table><thead><tr><th>Event</th><th>Count</th><th>Share</th></tr></thead><tbody id="policy"></tbody></table></div>
+<p id="policy-note"></p>
+<details>
+<summary>Time inside the hybrid query</summary>
+<div class="stretch"><table><thead><tr><th>Stage</th><th>Mean ms</th><th>Share</th></tr></thead><tbody id="stages"></tbody></table></div>
+<p>Stages are exclusive. Nested calls are already counted.</p>
+</details>
+</section>
+</div>
+<section class="panel">
+<h2><span class="section-no">04</span>Paired effects</h2>
+<p>Each row subtracts the reference route on matching groups. A negative error or time difference favours the first route. Positive pass differences favour it.</p>
+<div class="mini"><label for="metric">Measure</label><select id="metric"></select></div>
+<div class="stretch" tabindex="0" role="region" aria-label="Paired differences"><table>
+<thead><tr><th>Comparison</th><th>Pairs</th><th>Difference</th><th>95% interval</th><th>Direction</th></tr></thead>
+<tbody id="effects"></tbody></table></div>
+<p>Paired resampling uses 2,000 draws within the declared strata. Intervals that span zero are inconclusive. A zero-width interval cannot establish equivalence. No adjustment for multiple comparisons was applied.</p>
+</section>
+<section class="panel">
+<h2><span class="section-no">05</span>Stress controls</h2>
+<p>Controlled failures reuse ID queries for the selected equation. They have separate denominators and do not estimate the ordinary failure rate.</p>
+<div class="stretch" tabindex="0" role="region" aria-label="Stress outcomes"><table>
+<thead><tr><th>Intervention</th><th>Route</th><th>Execution</th><th>Validation</th><th>Observed</th><th>Issues</th></tr></thead>
+<tbody id="stress"></tbody></table></div>
+</section>
+<footer>
+<p><strong>Private development rehearsal.</strong> The client schedule remains unsigned. Official labels stayed sealed. This comparison uses independent development cases and a shared local CPU host.</p>
+<p id="trace"></p>
+</footer>
+</main>
+<script type="application/json" id="observations">{{DATA}}</script>
+<script>{{SCRIPT}}</script>
+</body>
+</html>

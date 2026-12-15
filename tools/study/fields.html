@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{SCRIPT_HASH}}'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Solution fields · Scientific Solvers</title>
+<style>
+:root{
+ --paper:#f0f4f3; --white:#fff; --dark:#102a38; --sea:#006b5d; --ink:#192f41; --slate:#4c6573;
+ --line:#d3dfe1; --mint:#e1f4ec; --amber:#a33f19; --teal:#9aeacb;
+ font:16px/1.5 "Segoe UI","Ubuntu",system-ui,sans-serif;
+ font-variant-numeric:tabular-nums; background:var(--paper); color:var(--ink)
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,dl,dd,figure,fieldset,legend{margin:0}
+main,header>div,footer{max-width:1230px;padding-inline:34px;margin:auto}
+header{background:var(--dark);padding-block:21px 24px;color:var(--white)}
+header>div,.row,.tagline,.options,.end{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.tagline,.eyebrow,dt{font-weight:600;letter-spacing:.11em;font-size:.74rem;text-transform:uppercase}
+.tagline{color:var(--teal);justify-content:flex-start}
+.tagline::before{content:"";width:10px;height:10px;display:inline-block;border:2px solid currentColor;transform:rotate(45deg)}
+h1{font:400 clamp(2.1rem,3.8vw,3rem)/1.07 Georgia,"DejaVu Serif",serif;letter-spacing:-.03em;margin-top:8px}
+h2{font-size:1.28rem;font-weight:550;letter-spacing:-.012em}
+h3{font-size:1rem;font-weight:550}
+header p{max-width:470px;color:#d9e7eb;font-size:.93rem}
+button,select,input{font:inherit;color:inherit;accent-color:var(--sea)}
+button,select{cursor:pointer;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:8px 13px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e87533;outline-offset:3px}
+button:hover,select:hover{border-color:var(--sea)}
+[hidden]{display:none!important}
+small,.small,figcaption,.note,footer{font-size:.875rem;line-height:1.5;color:var(--slate)}
+.eyebrow,dt{color:var(--sea)}
+.filters{display:grid;grid-template-columns:1fr 1.15fr 2.2fr;gap:16px;margin-block:21px 14px}
+.filters label{min-width:0;font-size:.87rem;font-weight:500;color:var(--slate)}
+select{width:100%;margin-top:5px;height:44px;color:var(--ink);font-weight:400;font-size:1rem;text-overflow:ellipsis}
+#equation{display:flex;align-items:center;gap:12px 19px;flex-wrap:wrap;color:var(--slate);font-size:.91rem}
+#equation strong{font-family:"DejaVu Serif",serif;color:var(--ink);font-weight:400}
+#equation b{color:var(--ink);font-weight:500}
+.panel{padding:21px 23px;margin-block:17px;border-radius:13px;border:1px solid var(--line);background:var(--white);min-width:0}
+fieldset{border:0;min-width:0;padding:0}
+.controls{margin:5px 0 11px;gap:8px}
+#times{display:flex;gap:5px;flex-wrap:wrap}
+#times button{padding:6px 12px;font-size:.9rem}
+#times button[aria-pressed=true]{background:var(--dark);color:white;border-color:var(--dark)}
+#routes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#routes button{display:grid;grid-template-columns:auto auto;align-items:center;gap:4px;text-align:left;padding:10px 14px;background:#fcfdfd}
+#routes button[aria-pressed=true]{background:#edf8f3;border-color:var(--sea);box-shadow:0 0 0 1px var(--sea)}
+#routes h3{display:flex;gap:8px;align-items:center;grid-column:1/-1}
+#routes b{font-size:1.35rem;font-weight:500}
+.dot{display:inline-block;border-radius:50%;width:10px;height:10px;background:var(--mark)}
+.badge{font-size:.7rem;letter-spacing:.05em;font-weight:600;background:#e2f5eb;color:var(--sea);padding:3px 6px;border-radius:4px;justify-self:end}
+.fail{color:var(--amber);background:#fcece1}
+.unknown{background:#e5e9ec;color:#405568}
+.metrics{grid-column:1/-1;font-size:.78rem;color:var(--slate)}
+.subline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:10px 0 15px}
+.maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:16px 0 10px}
+.maps figure{min-width:0}
+.maps canvas{display:block;width:100%;touch-action:manipulation;cursor:crosshair}
+figcaption{color:var(--ink);font-weight:500;margin-bottom:8px}
+.track{height:8px;background:linear-gradient(to right,#f6f7dd,#7ac8bf,#1e9189,#17546a,#162c43);border-radius:4px;margin-top:12px}
+#deltaScale{background:linear-gradient(to right,#1e568c,#6babc7,#f6f5ee,#edab78,#ac4022)}
+.bounds{display:flex;justify-content:space-between;font-size:.8rem;color:var(--slate);margin-top:4px}
+#slice{margin-top:10px}
+#slice canvas{width:100%;height:265px;display:block;cursor:crosshair;touch-action:manipulation}
+.options{gap:7px 17px;font-size:.9rem}
+.options label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.options input{width:17px;height:17px}
+#legend{display:flex;flex-wrap:wrap;gap:4px 21px;justify-content:center;margin-block:0 15px}
+#legend span{font-size:.84rem;display:flex;gap:6px;align-items:center;color:var(--slate)}
+#legend span::before{content:"";width:20px;border-top:solid 3px var(--mark)}
+#legend span:first-child::before{border-top-style:dashed}
+.probe{background:#f2f7f6;padding:14px 17px;border:1px solid #dde8e7;border-radius:8px}
+.probe label{font-size:.9rem;display:flex;gap:10px;align-items:center;flex:1}
+.probe output{min-width:78px;font-weight:500}
+.probe input{min-width:60px;width:100%}
+dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+dd{font-weight:500}
+#sample{margin-top:14px}
+#sample dd{font:1rem "Ubuntu Mono","DejaVu Sans Mono",monospace}
+#sample small{display:block;font:0.8rem "Ubuntu",sans-serif;margin-top:3px}
+#notice{border-left:3px solid var(--sea);padding:10px 16px;background:#f0f8f6;margin-top:12px}
+#path{margin:15px 0;padding:0;list-style:none;display:grid;gap:9px}
+#path li{display:flex;gap:22px;align-items:baseline;color:var(--slate);font-size:.92rem}
+#path strong{color:var(--sea);min-width:96px;font-size:.78rem;letter-spacing:.05em}
+#facts{padding:14px 0 17px;border-block:1px solid var(--line);margin-block:12px}
+#facts dd{font-size:1.1rem;margin-top:3px}
+details{margin-top:16px}
+summary{font-weight:500;cursor:pointer}
+details p{font-size:.9rem;margin-top:10px}
+.overflow{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:.87rem}
+td,th{padding:7px 10px;border-bottom:1px solid #dfe6e9;text-align:left;white-space:nowrap}
+th{background:#eff6f5;color:var(--slate);font-weight:500}
+code{font-size:.82rem;overflow-wrap:anywhere}
+footer{padding-bottom:32px}
+@media (max-width:950px){
+ header p{max-width:580px}
+ #routes{grid-template-columns:1fr 1fr}
+ .maps{gap:12px}
+ dl{grid-template-columns:repeat(3,minmax(0,1fr))}
+ main,header>div,footer{padding-inline:19px}
+}
+@media (max-width:660px){
+ main,header>div,footer{padding-inline:13px}
+ header{padding-block:18px}
+ .panel{padding:14px 11px;margin-block:13px}
+ .filters{grid-template-columns:1fr 1fr;gap:10px}
+ .filters label:last-child{grid-column:1/-1}
+ select{font-size:.87rem;padding:6px}
+ .maps{grid-template-columns:1fr 1fr;gap:14px}
+ .maps figure:last-child{grid-column:1/-1;width:70%;margin:auto}
+ #routes{gap:7px}
+ #routes button{padding:7px;gap:2px}
+ #routes b{font-size:1.12rem}
+ #routes h3{font-size:.89rem}
+ .badge{font-size:.62rem;padding:2px 3px}
+ .metrics{font-size:.72rem}
+ #equation{gap:5px 13px;font-size:.83rem}
+ .options{font-size:.85rem}
+ .probe{padding:9px}
+ .probe .row{display:block}
+ dl{grid-template-columns:1fr 1fr;gap:10px}
+ dt{font-size:.69rem}
+ #path li{gap:2px;display:block}
+ #path strong{display:block}
+ #legend{gap:5px 12px}
+ #times button{padding:6px 11px}
+ .end{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div>
+  <div><div class="tagline">Scientific Solvers <span id="scope"></span></div><h1>Solution fields</h1></div>
+  <p>Inspect a single physical input across four routes. Compare each archived field with the analytic solution and follow the hybrid controller’s decisions.</p>
+</div></header>
+<main>
+<noscript>Enable JavaScript locally to inspect these archived development outputs.</noscript>
+<section aria-label="Case selection">
+<div class="filters">
+  <label>Equation<select id="family"></select></label>
+  <label>Population<select id="profile"></select></label>
+  <label>Displayed case<select id="group"></select></label>
+</div>
+<p id="equation"></p>
+</section>
+<section class="panel" aria-labelledby="inspector">
+  <div class="row controls">
+    <div><span class="eyebrow">01 &nbsp; / &nbsp; Snapshot</span><h2 id="inspector">Choose a route</h2></div>
+    <div id="times" role="group" aria-label="Observation time"></div>
+  </div>
+  <div id="routes" role="group" aria-label="Route and offline validation"></div>
+  <div class="subline note"><span id="metric"></span><span id="target"></span></div>
+  <p id="missing" hidden class="note">No field was returned. The original observation remains unverified.</p>
+  <div class="maps" id="maps">
+    <figure><figcaption>Analytic solution</figcaption><canvas id="reference" aria-label="Analytic field"></canvas>
+      <div class="track"></div><div class="bounds" id="refScale"></div></figure>
+    <figure><figcaption id="selected"></figcaption><canvas id="result" aria-label="Selected P1 field"></canvas>
+      <div class="track"></div><div class="bounds" id="solScale"></div></figure>
+    <figure><figcaption>Signed error · field − analytic</figcaption><canvas id="residual" aria-label="Pointwise signed error"></canvas>
+      <div class="track" id="deltaScale"></div><div class="bounds" id="errScale"></div></figure>
+  </div>
+  <p class="note" id="mapCaption"></p>
+  <div id="slice">
+    <div class="row">
+      <h3 id="axisTitle"></h3>
+      <div class="options">
+        <label><input id="showError" type="checkbox">Signed error</label>
+        <label><input id="all" type="checkbox" checked>All routes</label>
+        <label><input id="zoom" type="checkbox">Zoom at x</label>
+      </div>
+    </div>
+    <canvas id="plot" role="img" aria-label="Field or signed error against physical x"></canvas>
+    <div id="legend"></div>
+    <div class="probe">
+      <div class="row">
+        <label>Probe <output id="xValue" for="x">x</output><input id="x" type="range" min="0" max="2048" value="800" aria-label="Horizontal position"></label>
+        <label id="heightControl">Slice <output id="yValue" for="y">y</output><input id="y" type="range" min="0" max="1024" value="448" aria-label="Cross section height"></label>
+      </div>
+      <dl id="sample"></dl>
+    </div>
+    <p class="note" id="notice"></p>
+  </div>
+</section>
+<section class="panel" aria-labelledby="decisions">
+  <span class="eyebrow">02 &nbsp; / &nbsp; Full query</span><h2 id="decisions">Hybrid decisions</h2>
+  <ol id="path"></ol>
+  <dl id="facts"></dl>
+  <p class="note" id="policy"></p>
+  <details id="faults"><summary>Forced interventions for this equation</summary>
+    <p>These are separate development probes on the first ID inputs. Expected failures test the response to an injected fault. They do not estimate how often a fault occurs.</p>
+    <div class="overflow"><table><thead><tr><th>Unit</th><th>Probe</th><th>Actions</th><th>Execution</th><th>Accuracy</th><th>As designed</th></tr></thead><tbody id="events"></tbody></table></div>
+  </details>
+</section>
+<section class="panel">
+  <span class="eyebrow">03 &nbsp; / &nbsp; Evidence</span>
+  <h2>Which cases are shown</h2>
+  <p id="selection" class="note"></p>
+  <details><summary>Inputs, raw unit numbers and SHA256</summary>
+    <p id="origin"></p><div id="receipts"></div>
+  </details>
+</section>
+</main>
+<footer>Private development data · no network access required · no official test release or client verification</footer>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>{{SCRIPT}}</script>
+</body>
+</html>

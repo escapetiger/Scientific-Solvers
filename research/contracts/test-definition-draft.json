@@ -1,0 +1,45 @@
+{
+  "version": "0.2",
+  "status": "UNSIGNED_PROPOSAL",
+  "schedule": "docs/project/test-schedule-v2.md",
+  "schedule_sha256": "452540372c9d2f642406b3aa17523c564f8cfebf6dfaf7a9f43679a099128b56",
+  "written_agreement": null,
+  "final_access": false,
+  "stage3_bracket_resolution": null,
+  "families": [
+    "poisson",
+    "heat",
+    "transport"
+  ],
+  "population_counts": {
+    "final_id": 64,
+    "final_ood_parameter": 64,
+    "final_ood_condition": 64,
+    "final_ood_geometry": 64
+  },
+  "methods": [
+    "classical",
+    "neural",
+    "corrected",
+    "full_hybrid"
+  ],
+  "attainment_method": "full_hybrid",
+  "required_fraction": 1,
+  "id_limit": 0.05,
+  "ood_limit": 0.1,
+  "norm_floor": 1e-12,
+  "transient_times": [
+    0,
+    0.0625,
+    0.125,
+    0.25
+  ],
+  "transient_primary": "maximum over positive times",
+  "timeout_seconds": 30,
+  "peak_rss_bytes": 2147483648,
+  "accuracy_run": "warm-1",
+  "warm_repeats": 3,
+  "field_atol": 1e-10,
+  "field_rtol": 1e-08,
+  "scalar_atol": 1e-08
+}

@@ -1,0 +1,21 @@
+{
+  "action": "start",
+  "authority": null,
+  "budget": "Up to 3 developer days. Local serial CPU. Refinement capped at 60 s per run and two runs. Development diagnostic cases only, no training.",
+  "by": "codex",
+  "inputs": [
+    "scripts/t004_reference_solvers.py",
+    "scripts/t004_final_numerics.py",
+    "docs/benchmarks/README.md",
+    "docs/benchmarks/dataset-protocol.md",
+    "src/scientific_solvers/dataset.py"
+  ],
+  "outputs": [
+    "research/contracts/heat-v1.json",
+    "scripts/t004_heat_refinement.py"
+  ],
+  "previous": "98afd718bb8f45eba33f336c1c4180c59e2d678dc03f8725c52bc5264b277df2",
+  "sha256": "3647900bbcbd48f8d88de774e70f1edbb0cb6d51e6e141db2ac878b6792af45a",
+  "task": "S06",
+  "time": "2026-12-14T13:37:43.586035+00:00"
+}

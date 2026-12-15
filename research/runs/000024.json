@@ -1,0 +1,34 @@
+{
+  "action": "start",
+  "authority": null,
+  "budget": "Reverification under S03 budget, local tests only",
+  "by": "codex",
+  "inputs": [
+    "src/scientific_solvers/contracts.py",
+    "src/scientific_solvers/manifest.py",
+    "src/scientific_solvers/hybrid.py",
+    "src/scientific_solvers/poisson_runtime.py",
+    "src/scientific_solvers/deeponet.py",
+    "src/scientific_solvers/deeponet_assessment.py",
+    "src/scientific_solvers/_deeponet_torch.py",
+    "src/scientific_solvers/assessment.py",
+    "src/scientific_solvers/poisson.py",
+    "src/scientific_solvers/p1.py",
+    "src/scientific_solvers/dataset.py",
+    "tests/test_import.py",
+    "tests/test_p1_contracts.py",
+    "tests/test_manifest.py",
+    "tests/test_hybrid.py",
+    "tests/test_hybrid_numerical.py",
+    "docs/architecture/decisions/ADR-0003-poisson-pilot-api.md",
+    "pyproject.toml"
+  ],
+  "outputs": [
+    "docs/architecture/solver-boundaries.md",
+    "tests/test_deeponet_torch.py"
+  ],
+  "previous": "5a37aa38f9ce089b17e1909058dbdef27bfdb5ec5e6666729a354c96b2500d30",
+  "sha256": "75f38c8ffedb7071b2fd6efadbe3eb149813b50f57e6b0e0cd60c33c59c946e6",
+  "task": "S03",
+  "time": "2026-12-14T13:36:35.040483+00:00"
+}

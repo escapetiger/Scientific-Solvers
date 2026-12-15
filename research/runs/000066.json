@@ -1,0 +1,27 @@
+{
+  "action": "start",
+  "authority": "2026-12-14 delegated internal local CPU trials per S09 after S10. No external compute or held-out labels.",
+  "budget": "Three trials, one per family, first measure one training minibatch. Each at most 2000 updates, CPU float64 seed 20261215, 30 min wall, 2 GiB peak RSS, 1 GiB total retained. No calibration or final mounts.",
+  "by": "codex",
+  "inputs": [
+    "research/contracts/stage1-datasets.json",
+    "docs/project/sampling-plan.md",
+    "src/scientific_solvers/stage1.py",
+    "src/scientific_solvers/dataset.py",
+    "src/scientific_solvers/_deeponet_torch.py",
+    "src/scientific_solvers/splits.py",
+    "pyproject.toml"
+  ],
+  "outputs": [
+    "src/scientific_solvers/_spectral_torch.py",
+    "scripts/stage1_train.py",
+    "scripts/stage1_trial.py",
+    "tests/test_spectral_torch.py",
+    "docs/development/stage1-models.md",
+    "research/contracts/stage1-models.json"
+  ],
+  "previous": "f5ae74cfe8307069ea72a86817fa1d339f8d4ce35c2517e6c614964b43565511",
+  "sha256": "ae14d26273e37b8403bbfef4d8b64cfc02eabbdc0814e02136c6177efae2fd87",
+  "task": "S11",
+  "time": "2026-12-14T14:00:52.375584+00:00"
+}

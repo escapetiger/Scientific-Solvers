@@ -1,13 +1,12 @@
 # Bounded neural, reliability and decomposition study
 
 The [December acceptance record](2026-12-08-acceptance.md) updates the task
-dispositions and verifies the frozen results. The study below retains the
-original protocol, timings and handoff history.
+dispositions and verifies the frozen results. This study records the original protocol and timings.
 
 2026-10-22. Local research evidence on Python 3.14.8, PyTorch 2.14.1+cu132,
 DOLFINx 0.11.0, one real-float64 MPI rank. This is a development delivery draft,
 not a public release, population certificate or independently approved report.
-The [execution plan](../tasks/execution-plan.md) records failures and continuity.
+The original execution log is preserved at `ed9c229:docs/tasks/execution-plan.md`.
 
 ## Protocol and information boundaries
 
@@ -194,112 +193,6 @@ assumptions**. Earlier discarded experiments, extra failed preflights, QA and
 unmeasured project work are excluded; it is not total project cost or measured
 large-pool throughput. Figure/CSV/JSON are under `.local/t008-delivery-01/`.
 
-## Reproduction and delivery gates
+## Reproduction and delivery
 
-Exact commands and prior failure/recovery records are in the owning task cards
-and [command registry](../COMMANDS.md). Raw immutable evidence lives in
-`.local/t005-autonomous-01/`, `.local/t006-autonomous-03/`,
-`.local/t007-transient-02/`, `.local/t008-comparison-01/` and
-`.local/t008-delivery-01/`. No weights or generated datasets enter Git.
-
-Delivery includes source, tests, configurations, generators/readers, trained
-weights, protocol/criterion freezes, access audits, raw predictions, stratified
-CSV/JSON, lifecycle figure, and private checksum/backup/restore evidence. The
-source snapshot is dirty and uncommitted; no commit identity is fabricated.
-Installed dependency metadata is inventoried, but no project license or owner/IP
-distribution permission is invented. No publication or upload is authorized.
-
-The earlier delivery snapshot had not reconstructed the scientific environment;
-the authorized CPU reconstruction below now supplies that bounded evidence.
-Public CPU/GPU adapter portability, multi-rank MPI, remote CI, population accuracy/risk claims, broad three-PDE neural
-comparisons and final owner/client review remain unverified or pending. Existing-
-environment source replay is distinct from clean-environment reproduction.
-T005's development target remains unmet; independent T006/T007 work does not
-erase that limitation. See the task acceptance matrices for current statuses.
-
-## Requirement evidence index
-
-| Requirement | Evidence and limit |
-|---|---|
-| R01 | T003 shared contracts/core-only import; current optional boundaries tested |
-| R02 | Approved T004 three-PDE definitions/references; bounded transient coupling above |
-| R03 | T002 unchanged convergence plus T004 reference matrices; new native correction tests |
-| R04 | T005 checkpoint/resume/fresh inference; explicit CUDA adapter parity; 5% development target unmet |
-| R05 | Frozen original memberships, separate calibration, predeclared final-role access audits |
-| R06 | Four-case calibrated criterion, empirical limitations, seven-case offline false acceptance |
-| R07 | Bounded controller/failure tests, native correction/fallback, explicit runtime/reference statuses |
-| R08 | Fixed Schwarz global comparison, failed blocks, short classical transient extensions |
-| R09 | Frozen paired Poisson six-method comparison; no full-population/three-PDE neural claim |
-| R10 | Scoped process/stage costs, slow repeats retained, lifecycle scenario; no speedup |
-| R11 | Private source/config/model/data inventory and backup/restore; rights review pending |
-| R12 | Local regressions, restored source and new isolated installed-wheel CPU reconstruction; final review pending |
-
-## Final local verification
-
-Current-tree regression:126 core tests and32 numerical/optional tests, no skips;
-Ruff lint/format and strict mypy33 files pass. CPU execution reporting now times
-preprocessing as well as forward/export. Historical comparison outer timings were
-already inclusive; historical inner execution fields are narrower and unchanged.
-
-Private archive `.local/t008-backup-02/source-model-data.tar.gz` contains679 files
-and10078110 bytes, SHA256
-`777b3b32d24ac4a1f3db32f228820afe8cff76e1e6a4b307aa8041eba751a41b`.
-Every restored byte matches inventory. Six restored-source checks passed:126 core,
-32 native/optional tests including CUDA, fresh inference with exact prediction
-equality, hybrid example, context, and no ancestor-Git reliance. This uses existing
-dependencies and does not certify clean scientific reconstruction. Archive capture
-precedes this documentation-only outcome record. No source changed after capture.
-
-Final task dispositions: T005 Ready for review (5% development target unmet),
-T006/T007 Done for their documented bounded engineering criteria, T008 Blocked
-on authorized clean reconstruction and owner/rights/final review. All remaining
-limits above remain in force; no released final-label tuning or publication.
-
-## Authorized isolated CPU reconstruction
-
-The owner's follow-up authorized the procedure in
-[the reconstruction record](../development/reconstruction.md), which was written
-before installation. A new prefix reconstructed all425 exact Conda native
-artifacts, then seven reviewed hash-pinned pip additions and a newly built project
-wheel. Python3.14.8/DOLFINx0.11.0/PETSc3.25.6/OpenMPI5.0.11/NumPy2.5.4 match;
-Torch2.14.1+cpu intentionally replaces the CUDA build only in this new CPU replay.
-No protected environment changes. Actual loaded native libraries and installed
-package originate in the new prefix; JIT caches and source are isolated.
-
-Installed-wheel replay:126 core pass;31 numerical pass, one CUDA-only skip.
-Fresh neural and hybrid outputs have max nodal difference0, below predeclared
-1e-12/1e-10 tolerances, with equal canonical field hashes and identical hybrid
-actions/statuses. Four-grid Poisson errors/rates exactly match the original record.
-The checkpoint, query, criterion and original snapshot/metadata hashes are unchanged.
-No calibration, final or OOD labels enter tuning or the inference replay.
-
-Measured artifact fetch/verification135.14s; native installation88.73s; pip wheel
-download3.98s/install16.78s, with an earlier metadata/network preflight20.49s.
-Wheel build/install.77/.92s; core test2.40s, numerical test19.16s; fresh inference
-3.28s, hybrid5.34s whole processes. Cached public Conda archives were checksum-
-verified and copied, not installed-environment cloning; no cold-network throughput
-claim follows. Numerical process peak685308KiB. All failures and setup omissions
-are retained in the reconstruction record, including a corrected test-only
-installed-wheel isolation assumption. No production numerical code changed.
-
-T008's clean-environment acceptance gate is now PASS for serial Linux x86_64 CPU
-on this host. GPU environment reconstruction, another OS/architecture, multi-rank
-MPI and remote CI remain unverified. The native import maps host libcudart13.3.29;
-its optional/required status on a CUDA-free host has not been tested. Runtime
-hashes/import sequence are recorded, not a CUDA-free-machine or GPU certificate.
-T008 stays Blocked at final owner/rights and
-explicit-limit acceptance; the neural5% target remains unmet. Earlier statements
-of reconstruction pending describe the pre-authorization snapshot.
-
-## Current source/evidence inventory boundary
-
-The [refreshed inventory](../delivery/README.md) selects current source, tests,
-configuration, approved benchmark/protocol documents, report and reviewed
-aggregate/test evidence. It replaces backup02 as the active selection, retaining
-earlier private archives unchanged. Weights, datasets, private experiment trees,
-installed environments and raw snapshots are intentionally excluded pending
-owner review; this inventory is not a complete trained-model/data distribution.
-The detached verification receipt identifies the exact checked snapshot/counts/
-hashes. Rights review remains incomplete: the six-package metadata sample is not
-a complete transitive-license/notice audit or an ownership/redistribution approval.
-T008 remains Blocked and the5% development target remains unmet.
+The [December review](2026-12-08-acceptance.md) records the verified training lineage, local reproduction and test outcomes. See the [reconstruction evidence](../development/reconstruction.md) for platform limits and the [handoff record](../delivery/README.md) for artifact scope. The original methods, launchers and commands are preserved at revision `ed9c229`. Retain the frozen test groups exclusively for historical evaluation.

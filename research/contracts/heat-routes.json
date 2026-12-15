@@ -1,0 +1,176 @@
+{
+  "calibration_sha256": "705cafd439ab17c62297df8eec65ec425ad61ffef1c688b15b1e5f2384f7fc72",
+  "faults": {
+    "exhausted": {
+      "actions": [
+        "CORRECT",
+        "FALLBACK"
+      ],
+      "committed": 32,
+      "final_ksp": {
+        "iterations": 1,
+        "ksp_reason": -3,
+        "max_iterations": 1
+      },
+      "modes_at_33": [
+        "proposal",
+        "correction",
+        "fallback"
+      ],
+      "primary": null
+    },
+    "jump": {
+      "actions": [
+        "CORRECT",
+        "ACCEPT"
+      ],
+      "committed": 64,
+      "final_ksp": null,
+      "modes_at_33": [
+        "proposal",
+        "correction"
+      ],
+      "primary": 0.002138127785608481
+    },
+    "recover": {
+      "actions": [
+        "CORRECT",
+        "FALLBACK",
+        "ACCEPT"
+      ],
+      "committed": 64,
+      "final_ksp": {
+        "iterations": 11,
+        "ksp_reason": 2,
+        "max_iterations": 1000
+      },
+      "modes_at_33": [
+        "proposal",
+        "correction",
+        "fallback"
+      ],
+      "primary": 0.002138127785484423
+    },
+    "scale": {
+      "actions": [
+        "CORRECT",
+        "ACCEPT"
+      ],
+      "committed": 64,
+      "final_ksp": null,
+      "modes_at_33": [
+        "proposal",
+        "correction"
+      ],
+      "primary": 0.0021381277856084993
+    }
+  },
+  "largest_balance": 1.1100452154688689e-13,
+  "minimum_energy_drop": 0.013747393578304914,
+  "nominal": {
+    "classical": {
+      "corrections": 0,
+      "fallbacks": 0,
+      "groups": 8,
+      "median_seconds": 0.027426762993854936,
+      "nodal_max_vs_global": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pass_005": 8,
+      "relative_max": [
+        0.0022193665095810882,
+        0.0022439770643801387,
+        0.002262319235409892,
+        0.0022934554661482565
+      ]
+    },
+    "corrected": {
+      "corrections": 8,
+      "fallbacks": 0,
+      "groups": 8,
+      "median_seconds": 0.030012525501661003,
+      "nodal_max_vs_global": [
+        0.0,
+        9.161782443811717e-12,
+        1.028510610012745e-11,
+        9.637957099073446e-12
+      ],
+      "pass_005": 8,
+      "relative_max": [
+        0.0022193665095810882,
+        0.002243977064183082,
+        0.0022623192349680928,
+        0.002293455464574768
+      ]
+    },
+    "hybrid": {
+      "corrections": 0,
+      "fallbacks": 0,
+      "groups": 8,
+      "median_seconds": 0.024433238002529833,
+      "nodal_max_vs_global": [
+        0.0,
+        0.00024106959413050522,
+        0.00025496726397544744,
+        0.00040767252842061064
+      ],
+      "pass_005": 8,
+      "relative_max": [
+        0.0022193665095810882,
+        0.0022240837684329123,
+        0.0022132521301083366,
+        0.00216674299164394
+      ]
+    },
+    "neural": {
+      "corrections": 0,
+      "fallbacks": 0,
+      "groups": 8,
+      "median_seconds": 0.002589160496427212,
+      "nodal_max_vs_global": [
+        8.881784197001252e-16,
+        0.000302210445362161,
+        0.0007103159490410293,
+        0.0006138960510854163
+      ],
+      "pass_005": 8,
+      "relative_max": [
+        0.0022193665095810496,
+        0.002067281961164075,
+        0.002403750120902664,
+        0.002476510159309878
+      ]
+    },
+    "no_gate": {
+      "corrections": 8,
+      "fallbacks": 0,
+      "groups": 8,
+      "median_seconds": 0.04431383700284641,
+      "nodal_max_vs_global": [
+        0.0,
+        4.9942827651250354e-12,
+        5.68251001809017e-12,
+        7.349898467623461e-12
+      ],
+      "pass_005": 8,
+      "relative_max": [
+        0.0022193665095810882,
+        0.002243977064267585,
+        0.0022623192352350893,
+        0.002293455465959157
+      ]
+    }
+  },
+  "record_sha256": "72863d87330b40b3e706681901619c03b3dba636ba51bfc92f1c28d94c095510",
+  "scope": "Eight validation trajectories, additional unconditional strip suffix and four separate interventions",
+  "signature_sha256": "c8bc134f63af4ff38cb515853081223399bbce9150da1889ad9a2ea5c485c279",
+  "times": [
+    0.0,
+    0.0625,
+    0.125,
+    0.25
+  ]
+}

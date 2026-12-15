@@ -171,10 +171,12 @@ def transport_partition(
     h = p["L"] / n
     dt = 0.25 / dt_steps
     x = (np.arange(n) + 0.5) / n
-    values = p["A"] * sum(
-        a * np.sinc(m / n) * np.sin(2 * np.pi * m * (x - p["phase"]))
-        for m, a in [(1, 1.0), (2, p["beta"]), (3, p.get("gamma", 0.0))]
+    theta = 2 * np.pi * (x - p["phase"])
+    values = p["A"] * (
+        np.sinc(1 / n) * np.sin(theta) + p["beta"] * np.sinc(2 / n) * np.sin(2 * theta)
     )
+    # Gamma is the additive amplitude of the condition shift, independent of A.
+    values += p.get("gamma", 0.0) * np.sinc(3 / n) * np.sin(3 * theta)
     mass0 = h * float(values.sum())
     max_drift = 0.0
     outputs = []

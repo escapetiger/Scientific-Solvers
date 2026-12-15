@@ -1,0 +1,8 @@
+{
+  "action": "note",
+  "previous": "467834dc75d8f67f5330507befed5cb610d874fb39ba7393d85ad4195284bf14",
+  "reason": "Formal S25 remains blocked by absent bilateral written conditions and final access authority. The separate development study closed at 2026-12-14 21:18 UTC with 6180 units and 24612 scheduled attempts. Two interrupted ablations at 892 and 1070 remain failures without replacement. All 80 continuation segments matched their receipts in research/rehearsal/segments.json. Continue the independent assessment, replay, report and private restore under event 136. No official labels, release, transfer or G3 credit.",
+  "sha256": "baf0e3fb16fa848126df177e3acc0be01fe8a30d6f12fd821aabadc222061e23",
+  "task": "S25",
+  "time": "2026-12-14T21:19:21.413894+00:00"
+}

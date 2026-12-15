@@ -1,0 +1,18 @@
+{
+  "action": "evidence",
+  "begin": "deb5fd8ff40a7dff12ea64e3ee68431cf869c255ff46805faca3122ff93fe2c5",
+  "checks": [
+    "C1",
+    "C2"
+  ],
+  "claim": "Matched both tables and the forced trace to 21 hashed inputs and documents. All client records remain open.",
+  "command": "Run the report source and review audit in research/evidence/S16/check-01.md",
+  "exit_code": 0,
+  "file": "research/evidence/S16/check-01.md",
+  "hash": "70b0a6f87f6ac291e3c36a90a31ac6ed19e2b19f8097aa188df4510665379101",
+  "previous": "f08263159e471f275e9946c2793d6d018355b0c4ed4c6b86fc160a2a1d25ed06",
+  "result": "PASS",
+  "sha256": "62e51bf8b9f4f3f0bf3621d8a1ad0d78c07ed71635119ea00de829c23a65e781",
+  "task": "S16",
+  "time": "2026-12-14T14:16:46.364128+00:00"
+}

@@ -1,0 +1,90 @@
+{
+  "accuracy_repeat": "warm-1",
+  "allocations": [
+    {
+      "faults_sha256": "d1a063652950d6c0ca13ef47d8e6ed3bc0e0d7e5e020b4f805820b3eb8195fc8",
+      "groups": 24,
+      "groups_per_cell": 2,
+      "groups_sha256": "99c69bb92ab2af3d97ad0db2bacab93bf1aaf3dd5fe4afe78065ae42adbc488b",
+      "method_groups": 192,
+      "order_sha256": "9c12e096d0734ef0b29eb8003a94025149ce9c4669e689012f2c1a7e74625ffb",
+      "primary_groups_by_method": 24,
+      "purpose": "integration",
+      "stress": 36
+    },
+    {
+      "faults_sha256": "297fb3f8330dcc3d0d7c3b6e8aaea8e0e0ed70263c9dd2cf43068b6028e42e50",
+      "groups": 768,
+      "groups_per_cell": 64,
+      "groups_sha256": "ceb6f59c432b80ca4edee219e1fa008068d58f6b40f8a85484510e6d144c8c63",
+      "method_groups": 6144,
+      "order_sha256": "3ea921ea5593f18194de947d1fb8a5a045e8bb0f865f7e1c0e87efe6d56704a9",
+      "primary_groups_by_method": 768,
+      "purpose": "rehearsal",
+      "stress": 36
+    }
+  ],
+  "attainment": "hybrid",
+  "bootstrap_seed": 20261218,
+  "definition_method_alias": {
+    "full_hybrid": "hybrid"
+  },
+  "design": "independent-development-v1",
+  "families": [
+    "poisson",
+    "heat",
+    "transport"
+  ],
+  "final_access": false,
+  "groups_per_profile": 64,
+  "hybrid_policy_sha256": "a6464e1481865de707e0dfdc393390b20a5dc4697094dd51080680bd516a608f",
+  "peak_worker_bytes": 2147483648,
+  "primary": [
+    "classical",
+    "neural",
+    "corrected",
+    "hybrid"
+  ],
+  "primary_cells": 48,
+  "primary_queries": 3072,
+  "profiles": [
+    "id",
+    "ood_parameter",
+    "ood_condition",
+    "ood_geometry"
+  ],
+  "profiles_per_family": 4,
+  "repeats": [
+    "cold",
+    "warm-1",
+    "warm-2",
+    "warm-3"
+  ],
+  "resamples": 2000,
+  "retry": "No silent reruns. Preserve partial attempts. Never replace a failed group.",
+  "seconds_per_query": 30,
+  "seed": 20261217,
+  "status": "UNSIGNED_DEVELOPMENT_ONLY",
+  "stress": [
+    "reject",
+    "recover",
+    "exhaust",
+    "cancel",
+    "timeout"
+  ],
+  "stress_ablation": [
+    "no_fallback",
+    "recover"
+  ],
+  "target": {
+    "id": 0.05,
+    "ood": 0.1
+  },
+  "test_definition_sha256": "6f2af11ef381722324e6a6ea51a70cd4c117f9288741e0e6008604a52d2a3da6",
+  "variants": [
+    "no_partition",
+    "no_gate",
+    "no_correction",
+    "cold_correction"
+  ]
+}

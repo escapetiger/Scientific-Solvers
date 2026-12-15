@@ -1,0 +1,32 @@
+{
+  "action": "start",
+  "authority": null,
+  "budget": "2026-12-14 CPU only. One validation input and controlled faults. At most one correction of 256 iterations and one fallback of 1000 per query. 30 s cooperative and 180 s process limit for the suite. No evaluation labels.",
+  "by": "codex",
+  "inputs": [
+    "src/scientific_solvers/hybrid.py",
+    "src/scientific_solvers/poisson_indicators.py",
+    "src/scientific_solvers/poisson_runtime.py",
+    "src/scientific_solvers/_spectral_torch.py",
+    "src/scientific_solvers/p1.py",
+    "src/scientific_solvers/poisson.py",
+    "src/scientific_solvers/splits.py",
+    "src/scientific_solvers/validation.py",
+    "src/scientific_solvers/contracts.py",
+    "src/scientific_solvers/dataset.py",
+    "research/contracts/stage1-models.json",
+    "research/contracts/poisson-calibration.json",
+    "pyproject.toml"
+  ],
+  "outputs": [
+    "src/scientific_solvers/poisson_recovery.py",
+    "scripts/poisson_recovery.py",
+    "tests/test_poisson_recovery.py",
+    "docs/development/poisson-recovery.md",
+    "research/contracts/poisson-recovery.json"
+  ],
+  "previous": "fc04be2c26bd2e42aae436864e9c558fef8ce404bbbcbdd7f80d80a50d6e5da9",
+  "sha256": "58624379ef4480c969c4ec14d8a93b9fe73cbac3a76abd74c8cc36c5232ed016",
+  "task": "S18",
+  "time": "2026-12-14T14:20:25.375754+00:00"
+}

@@ -1,0 +1,29 @@
+{
+  "action": "start",
+  "authority": null,
+  "budget": "2 developer days maximum. Local serial CPU checks under 5 min per suite. Development fixtures only, no training or production data.",
+  "by": "codex",
+  "inputs": [
+    "docs/benchmarks/poisson.md",
+    "docs/benchmarks/heat.md",
+    "docs/benchmarks/transport.md",
+    "docs/benchmarks/dataset-protocol.md",
+    "src/scientific_solvers/dataset.py",
+    "src/scientific_solvers/p1.py",
+    "src/scientific_solvers/assessment.py",
+    "src/scientific_solvers/stub.py",
+    "src/scientific_solvers/contracts.py",
+    "src/scientific_solvers/poisson.py",
+    "pyproject.toml"
+  ],
+  "outputs": [
+    "docs/project/benchmark-cards.md",
+    "tests/test_benchmark_design.py",
+    "scripts/t004_reference_solvers.py",
+    "src/scientific_solvers/transient_partition.py"
+  ],
+  "previous": "2a5f28926983fda83b0344ef45782ed520cdc9ff2064f7f6f0a8581651cb05e3",
+  "sha256": "d5c2456c1cc2d5d2be270e40dedbb15771693d050e6125b0036878e49f3e8b30",
+  "task": "S02",
+  "time": "2026-12-14T13:27:56.580335+00:00"
+}

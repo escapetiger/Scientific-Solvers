@@ -1,0 +1,20 @@
+{
+  "accepted": 64,
+  "allocation_sha256": "a0399a486b95f6eda229809a6438d414c5b371637547cbcc71962eacf8ca39c7",
+  "count": 64,
+  "cutoff": 0.0481000119441168,
+  "dataset_sha256": "416deba9c5d93471fde9bb175d50e089dc3bf420a30de34ae0cf920ebec2d6ac",
+  "false_accepts": 0,
+  "family": "heat",
+  "highest_score": 0.0011848228287054741,
+  "margin": 0.0018999880558832043,
+  "model_sha256": "db20661691edb54ff2cf467c52b9d53a1b83e09b788178cb2b700280d5c33676",
+  "offline_seconds": 2.544073669007048,
+  "policy": "p1-32-be64-energy-defect-v1",
+  "query_seconds": 4.371912254879135,
+  "rank": 62,
+  "record_sha256": "112ba737e8a7ed8844f13ae8aefd6d15f664a2681d72b8349b149cc858400cdb",
+  "source_sha256": "2c0dc8d08dfacf4c05b5d6fc0ec548b151cc1ed5b3f0190623842320d3715769",
+  "target": 0.05,
+  "worst_error": 0.0023164506753216357
+}

@@ -1,0 +1,8 @@
+{
+  "action": "note",
+  "previous": "2f8f8f917a1a39ffef3eb4918d5352c087566db37d2bfeecf3d8603d6f31a728",
+  "reason": "Uncommitted main ed9c229 with prior planning edits. Published poisson-v1.json. About 1 min of local work. No label pool generated. Next inspect S07. Evidence and self-review under research/evidence/S05/.",
+  "sha256": "701586d6d312486bdb5650a8d6407f1319682fdc71128b6e05f4296cd7f5d12d",
+  "task": "S05",
+  "time": "2026-12-14T13:39:42.153086+00:00"
+}
