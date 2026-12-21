@@ -57,11 +57,13 @@ def test_stages_match_dense_equations(wave: bool, line: bool) -> None:
 
 
 @pytest.mark.parametrize("kind", ["H1", "L2"])
-@pytest.mark.parametrize("wave", [False, True])
-def test_time_convergence_with_static_lifting(kind: str, wave: bool) -> None:
+@pytest.mark.parametrize(("wave", "index"), [(False, 0), (True, 0), (True, 1)])
+def test_time_convergence_with_static_lifting(
+    kind: str, wave: bool, index: int
+) -> None:
     m = make_mesh([(0.0, 1.0)], 4, kind="unstructured", seed=27)
     v = fem.Space(m, kind, 3)
-    # The first discrete eigenmode is an exact solution of the spatial ODE.
+    # Each discrete eigenmode gives an exact solution of the spatial ODE.
     mass = fem.mass(v).assemble().toarray()
     if kind == "L2":
         stiffness = fem.dg_diffusion(v)[0].toarray()
@@ -74,13 +76,13 @@ def test_time_convergence_with_static_lifting(kind: str, wave: bool) -> None:
     select = np.ix_(free, free)
     ev, vec = eigh(stiffness[select], mass[select])
     mode = np.zeros(v.ndofs)
-    mode[free] = vec[:, 0]
+    mode[free] = vec[:, index]
     start = fem.Field(v, mode + 0.7)
     duration = 0.375 if wave else 0.18
     exact_mode = (
-        expm(np.array([[0, 1], [-ev[0], 0]]) * duration) @ np.array([1.0, 0.4])
+        expm(np.array([[0, 1], [-ev[index], 0]]) * duration) @ np.array([1.0, 0.4])
         if wave
-        else np.array([np.exp(-ev[0] * duration)])
+        else np.array([np.exp(-ev[index] * duration)])
     )
     errors = []
     for intervals in (16, 32, 64) if wave else (4, 8, 16):
@@ -105,6 +107,11 @@ def test_time_convergence_with_static_lifting(kind: str, wave: bool) -> None:
         errors.append(
             error + np.linalg.norm(u.coefficients[-1] - 0.7 - mode * exact_mode[0])
         )
+    if wave and index == 0:
+        # At 64 steps the first wave mode has only ~5e-12 truncation error.
+        # Check its absolute error there. The second mode resolves both slopes.
+        assert errors[-1] < 1e-11
+        errors = errors[:2]
     rates = np.log2(np.array(errors[:-1]) / errors[1:])
     assert np.all((rates > 4.65) & (rates < 5.35)), (errors, rates)
 
