@@ -8,6 +8,7 @@ from collections.abc import Iterator
 from http.client import HTTPConnection
 from pathlib import Path
 from threading import Thread
+from typing import Any
 from zipfile import ZipFile
 
 import numpy as np
@@ -509,7 +510,33 @@ def test_comparison_sweep_and_native_exports(app: Workbench, tmp_path: Path) -> 
         request(app, folder + suffix, status=404)
 
 
-def test_combined_neural_and_fem_settings(app: Workbench) -> None:
+def _hold_dg_in_worker(*worker_args: Any) -> None:
+    """Run both solvers but keep the DG result unpublished until cancellation."""
+    from threading import Barrier, Event
+
+    from scientific_solvers import solve
+    from scientific_solvers.studies import worker
+
+    solved = Barrier(2, timeout=15)
+
+    def before_save(*args: Any, **kwargs: Any) -> Solution:
+        result = solve(*args, **kwargs)
+        solved.wait()
+        if kwargs["method"] == "dg":
+            Event().wait(timeout=30)
+            raise TimeoutError("Expected cancellation before publishing DG.")
+        return result
+
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(worker, "solve", before_save)
+        worker.execute(*worker_args)
+
+
+def test_combined_neural_and_fem_settings(
+    app: Workbench, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from scientific_solvers.studies import jobs
+
     pytest.importorskip("torch")
     plan: Record = {
         "problem": {"family": "advection", "end": 0.01},
@@ -566,9 +593,11 @@ def test_combined_neural_and_fem_settings(app: Workbench) -> None:
             "case-01-neural.npz",
         }
 
-    slow = {**plan, "methods": ["dg", "neural"], "dt": 0.01 / 40000}
-    del slow["elements"]
-    key = json.loads(request(app, "/api/jobs", slow, status=202))["id"]
+    # A large step count cannot guarantee that polling sees only one result.
+    monkeypatch.setattr(jobs, "execute", _hold_dg_in_worker)
+    partial = {**plan, "methods": ["dg", "neural"]}
+    del partial["elements"]
+    key = json.loads(request(app, "/api/jobs", partial, status=202))["id"]
     route = f"/api/jobs/{key}"
     deadline = time.monotonic() + 15
     fraction = 0.0
@@ -618,7 +647,6 @@ def test_method_threads_share_one_query(
     """A barrier excludes serial dispatch even with a very fast solver."""
     from multiprocessing import Pipe
     from threading import Barrier, get_ident
-    from typing import Any
 
     from scientific_solvers import solve
     from scientific_solvers.studies import worker
