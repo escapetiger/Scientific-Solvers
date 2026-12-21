@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'"
+    />
+    <title>Heat flow around insulated openings · Scientific Solvers</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color: #162137;
+        background: #f4f6fa;
+        font:
+          14px/1.5 system-ui,
+          sans-serif;
+        --muted: #546881;
+        --line: #dce4ef;
+        --blue: #2456d7;
+        color-scheme: light;
+      }
+      body,
+      h1,
+      h2,
+      p,
+      dl,
+      dd {
+        margin: 0;
+      }
+      header {
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+      }
+      header div,
+      main {
+        max-width: 1072px;
+        margin: auto;
+        padding: 0 24px;
+      }
+      header div,
+      header strong,
+      .tools,
+      .options,
+      .tabs,
+      label,
+      .tag,
+      .values {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header div {
+        min-height: 60px;
+        justify-content: space-between;
+      }
+      header strong {
+        font-size: 18px;
+        letter-spacing: -0.7px;
+      }
+      svg {
+        color: var(--blue);
+      }
+      main {
+        padding-block: 26px;
+      }
+      h1 {
+        font-size: clamp(22px, 3.8vw, 30px);
+        letter-spacing: -1px;
+        font-weight: 650;
+        margin-bottom: 4px;
+        line-height: 1.28;
+      }
+      p,
+      .tag,
+      label,
+      dt,
+      .values {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      main > p {
+        font-size: 14px;
+        margin-bottom: 22px;
+      }
+      .tag {
+        color: #214eb6;
+        font-weight: 580;
+        gap: 7px;
+      }
+      section,
+      aside {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        min-width: 0;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.9fr) minmax(298px, 1fr);
+        gap: 22px;
+        align-items: start;
+      }
+      .tools {
+        justify-content: space-between;
+        padding: 15px 20px;
+        border-bottom: 1px solid var(--line);
+        flex-wrap: wrap;
+      }
+      .tabs {
+        background: #f2f5fa;
+        border-radius: 8px;
+        gap: 2px;
+        padding: 4px;
+      }
+      button {
+        color: #4a5d77;
+        border: 0;
+        background: transparent;
+        font: inherit;
+        font-weight: 530;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 7px 12px;
+        border-radius: 5px;
+      }
+      button[aria-pressed="true"] {
+        color: var(--blue);
+        background: #fff;
+        box-shadow: 0 1px 5px #11295221;
+      }
+      button:focus-visible,
+      canvas:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 3px;
+      }
+      .options {
+        gap: 15px;
+      }
+      label {
+        cursor: pointer;
+        gap: 6px;
+      }
+      input {
+        accent-color: var(--blue);
+        margin: 0;
+        width: 15px;
+        height: 15px;
+      }
+      .figure {
+        max-width: min(100%, max(400px, 58vh));
+        margin: auto;
+        padding: 24px 24px 18px 43px;
+      }
+      .plot {
+        position: relative;
+        line-height: 0;
+      }
+      canvas {
+        width: 100%;
+        aspect-ratio: 1;
+        cursor: crosshair;
+        outline: 1px solid #c9d2dc;
+        background: #fff;
+        touch-action: pan-y;
+      }
+      .axis {
+        position: absolute;
+        color: var(--muted);
+        font: 12px system-ui;
+      }
+      #top {
+        right: calc(100% + 9px);
+        top: -7px;
+      }
+      #bottom {
+        right: calc(100% + 9px);
+        bottom: -7px;
+      }
+      #right {
+        bottom: -22px;
+        right: -5px;
+      }
+      .x {
+        bottom: -23px;
+        left: 48%;
+      }
+      .y {
+        top: 48%;
+        right: calc(100% + 12px);
+      }
+      #legend {
+        margin-top: 37px;
+        border-radius: 3px;
+        height: 9px;
+      }
+      .values {
+        justify-content: space-between;
+        font-size: 12px;
+        margin: 6px 0 0;
+        font-variant-numeric: tabular-nums;
+      }
+      #caption {
+        font-size: 12px;
+        text-align: center;
+        margin-top: 8px;
+      }
+      h2 {
+        font-size: 16px;
+        letter-spacing: -0.3px;
+        font-weight: 630;
+      }
+      .info {
+        padding: 18px 22px;
+      }
+      .info + .info {
+        border-top: 1px solid var(--line);
+      }
+      dl {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 9px 14px;
+        margin: 14px 0;
+      }
+      dd {
+        text-align: right;
+        font-size: 13px;
+        font-weight: 550;
+        font-variant-numeric: tabular-nums;
+      }
+      #where {
+        margin-top: 4px;
+      }
+      .numbers {
+        margin: 6px 0 0;
+        font-weight: 650;
+        font-size: 26px;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -1px;
+        color: #1e4ec2;
+      }
+      .numbers span {
+        font-size: 15px;
+        color: var(--muted);
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+      #bar {
+        height: 8px;
+        background: #dce6fa;
+        border-radius: 6px;
+        margin: 10px 0 12px;
+      }
+      #bar span {
+        display: block;
+        background: var(--blue);
+        height: 100%;
+        border-radius: 6px;
+      }
+      #probe {
+        position: absolute;
+        width: 11px;
+        height: 11px;
+        border: 2px solid white;
+        box-shadow: 0 0 0 1px #182f4b;
+        border-radius: 50%;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        background: #162137;
+      }
+      @media (max-width: 840px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        aside {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        }
+        .tools {
+          justify-content: center;
+        }
+        .info + .info {
+          border-top: 0;
+        }
+      }
+      @media (max-width: 500px) {
+        header div,
+        main {
+          padding-inline: 12px;
+        }
+        .tag {
+          font-size: 11px;
+        }
+        header strong {
+          font-size: 15px;
+          gap: 7px;
+        }
+        button {
+          padding: 6px;
+          font-size: 12px;
+        }
+        .tools {
+          padding: 12px 6px;
+        }
+        .figure {
+          padding: 20px 14px 14px 35px;
+        }
+        .info + .info {
+          border-top: 1px solid var(--line);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <strong
+          ><svg
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M2 13Q5 13 9 6T19 6T26 8M2 19Q5 19 9 12T19 12T26 14M2 25Q5 25 9 18T19 18T26 20" /></svg
+          >Scientific Solvers</strong
+        ><span class="tag">NOEM · Plate study</span>
+      </div>
+    </header>
+    <main>
+      <h1>Heat flow around insulated openings</h1>
+      <p>
+        Steady conduction with unit conductivity. The left wall is held at +1 and the right at −1. All other
+        boundaries are insulated.
+      </p>
+      <div class="layout">
+        <section>
+          <div class="tools">
+            <div class="tabs" role="group" aria-label="Quantity">
+              <button data-key="0" aria-pressed="true">Temperature</button>
+              <button data-key="1" aria-pressed="false">Heat flux</button>
+              <button data-key="2" aria-pressed="false">NOEM − P1</button>
+            </div>
+            <div class="options">
+              <label><input id="rings" type="checkbox" checked />Elements</label>
+              <label><input id="mesh" type="checkbox" />Mesh</label>
+            </div>
+          </div>
+          <div class="figure">
+            <div class="plot">
+              <canvas
+                id="field"
+                tabindex="0"
+                aria-label="Temperature. Move the pointer or use the arrow keys to inspect."
+              ></canvas>
+              <span id="probe"></span>
+              <span class="axis" id="top"></span><span class="axis" id="bottom">0</span
+              ><span class="axis y">y</span> <span class="axis x">x</span
+              ><span class="axis" id="right"></span>
+            </div>
+            <div id="legend"></div>
+            <div class="values">
+              <span id="minimum"></span><strong id="quantity"></strong><span id="maximum"></span>
+            </div>
+            <p id="caption"></p>
+          </div>
+        </section>
+        <aside>
+          <div class="info">
+            <h2>Field probe</h2>
+            <p id="where"></p>
+            <dl>
+              <dt>Position (x, y)</dt>
+              <dd id="coords"></dd>
+              <dt>Temperature</dt>
+              <dd id="temp"></dd>
+              <dt>Heat flux qₓ</dt>
+              <dd id="qx"></dd>
+              <dt>Heat flux qᵧ</dt>
+              <dd id="qy"></dd>
+              <dt>NOEM − P1</dt>
+              <dd id="diff"></dd>
+            </dl>
+            <p>
+              Hover, tap or use the arrow keys to inspect the field. The heat flux is constant on each
+              triangle.
+            </p>
+          </div>
+          <div class="info">
+            <h2>Free unknowns</h2>
+            <p class="numbers" id="nr"></p>
+            <div id="bar"><span></span></div>
+            <p id="saved"></p>
+            <dl>
+              <dt>Neural elements</dt>
+              <dd id="count"></dd>
+              <dt>Output nodes</dt>
+              <dd id="nodes"></dd>
+              <dt>Full P1 defect</dt>
+              <dd id="defect"></dd>
+            </dl>
+          </div>
+          <div class="info">
+            <h2>Reading this comparison</h2>
+            <p style="margin-top: 10px">
+              Each outlined square uses the same trained operator. The white openings have no field values.
+              The P1 control resolves the identical polygonal geometry. Their difference measures agreement
+              on that mesh.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <script type="application/json" id="data">
+      __PLATE_DATA__
+    </script>
+    <script>
+      "use strict";
+      const el = (s) => document.getElementById(s);
+      const { size, points, cells, values, reference, outer, holes, original, reduced, defect } =
+        JSON.parse(el("data").textContent);
+      const field = el("field"),
+        ctx = field.getContext("2d");
+      const n = Math.sqrt(holes),
+        pitch = size / n;
+      const show = (s, t) => (el(s).textContent = t);
+      const fmt = (v) => (Math.abs(v) < 1e-4 && v !== 0 ? v.toExponential(3) : v.toFixed(5));
+      const num = (v) => v.toLocaleString("en-US");
+      const delta = values.map((v, i) => v - reference[i]);
+      const thermal = [
+        "#1a3984",
+        "#206bb1",
+        "#61adde",
+        "#c5e1ed",
+        "#f3f5ef",
+        "#fbd3a0",
+        "#f79b54",
+        "#dc532d",
+        "#942026",
+      ];
+      const flux = ["#152b60", "#164b74", "#006e85", "#148e88", "#42aa79", "#89c65f", "#d4db58", "#ffee8f"];
+      show("top", size);
+      show("right", size);
+      show("nr", num(reduced) + " ");
+      el("nr").append(
+        Object.assign(document.createElement("span"), { textContent: "of " + num(original) + " in P1" }),
+      );
+      el("bar").firstElementChild.style.width = (100 * reduced) / original + "%";
+      show("saved", ((1 - reduced / original) * 100).toFixed(1) + "% fewer unknowns in the global solve.");
+      show("count", num(holes));
+      show("nodes", num(values.length));
+      show("defect", defect.toExponential(2));
+      const directions = cells.map(([i, j, k]) => {
+        const [x, y] = points[i],
+          [a, b] = points[j],
+          [c, d] = points[k];
+        const det = (a - x) * (d - y) - (c - x) * (b - y);
+        const u = values[j] - values[i],
+          v = values[k] - values[i];
+        return [(v * (b - y) - u * (d - y)) / det, (u * (c - x) - v * (a - x)) / det];
+      });
+      const strength = directions.map(([x, y]) => Math.hypot(x, y));
+      const peak = (arr) => arr.reduce((v, x) => Math.max(v, Math.abs(x)), 0);
+      const ranges = [
+        [-peak(values), peak(values)],
+        [0, peak(strength)],
+        [-peak(delta), peak(delta)],
+      ];
+      const titles = ["Temperature · u", "Flux magnitude · |q|", "Temperature difference · Δu"];
+      const captions = [
+        "Continuous P1 interpolation of the reconstructed field.",
+        "Magnitude of the piecewise constant heat flux q = −∇u.",
+        "Signed difference on the same triangles. The scale changes to show small values.",
+      ];
+      let selected = 0,
+        px = 0.198,
+        py = 0.63;
+      const sample = (t, w, v) => t[cells[w][0]] * v[0] + t[cells[w][1]] * v[1] + t[cells[w][2]] * v[2];
+      function barycentric(i, x, y) {
+        const [a, b, c] = cells[i].map((j) => points[j]);
+        const det = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]);
+        const v = ((x - a[0]) * (c[1] - a[1]) - (y - a[1]) * (c[0] - a[0])) / det;
+        const w = ((y - a[1]) * (b[0] - a[0]) - (x - a[0]) * (b[1] - a[1])) / det;
+        return [1 - v - w, v, w];
+      }
+      const bins = 64;
+      const candidates = Array.from({ length: bins ** 2 }, () => []);
+      const bucket = (x) => Math.min(bins - 1, Math.max(0, Math.floor((bins * x) / size)));
+      for (const [i, t] of cells.entries()) {
+        const x = t.map((j) => bucket(points[j][0])),
+          y = t.map((j) => bucket(points[j][1]));
+        for (let row = Math.min(...y); row <= Math.max(...y); row++)
+          for (let col = Math.min(...x); col <= Math.max(...x); col++) candidates[row * bins + col].push(i);
+      }
+      function probe() {
+        const x = px * size,
+          y = py * size;
+        el("probe").style.left = 100 * px + "%";
+        el("probe").style.top = 100 * (1 - py) + "%";
+        show("coords", "(" + x.toFixed(3) + ", " + y.toFixed(3) + ")");
+        for (const i of candidates[bucket(y) * bins + bucket(x)]) {
+          const abc = barycentric(i, x, y);
+          if (Math.min(...abc) < -1e-10) continue;
+          show(
+            "where",
+            i < outer
+              ? "Conventional P1 triangle"
+              : "Neural element " + (1 + Math.floor(((i - outer) * holes) / (cells.length - outer))),
+          );
+          show("temp", fmt(sample(values, i, abc)));
+          show("qx", fmt(directions[i][0]));
+          show("qy", fmt(directions[i][1]));
+          show("diff", fmt(sample(delta, i, abc)));
+          return;
+        }
+        show("where", "Insulated opening");
+        for (const id of ["temp", "qx", "qy", "diff"]) show(id, "—");
+      }
+      function palette(colors) {
+        const rgb = colors.map((x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)));
+        return Array.from({ length: 512 }, (_, i) => {
+          const f = (i / 511) * (rgb.length - 1),
+            k = Math.min(rgb.length - 2, Math.floor(f));
+          return rgb[k].map((v, j) => Math.round(v + (rgb[k + 1][j] - v) * (f - k)));
+        });
+      }
+      function render() {
+        const dimension = Math.min(
+          1450,
+          Math.max(400, Math.round(field.clientWidth * devicePixelRatio * 1.5)),
+        );
+        field.width = field.height = dimension;
+        const rgb = selected === 1 ? flux : thermal;
+        const colors = palette(rgb);
+        const [low, high] = ranges[selected];
+        show("minimum", fmt(low));
+        show("maximum", fmt(high));
+        show("quantity", titles[selected]);
+        show("caption", captions[selected]);
+        el("legend").style.background = "linear-gradient(to right," + rgb.join() + ")";
+        const image = ctx.createImageData(dimension, dimension),
+          pixels = image.data;
+        pixels.fill(255);
+        const scale = dimension / size;
+        const xy = points.map(([x, y]) => [x * scale, dimension - y * scale]);
+        const vector = selected === 0 ? values : delta;
+        for (let i = 0; i < cells.length; i++) {
+          const [ia, ib, ic] = cells[i];
+          const [x, y] = xy[ia],
+            [a, b] = xy[ib],
+            [c, d] = xy[ic];
+          const den = (a - x) * (d - y) - (b - y) * (c - x);
+          const x0 = Math.max(0, Math.ceil(Math.min(x, a, c) - 0.500001)),
+            x1 = Math.min(dimension - 1, Math.floor(Math.max(x, a, c) - 0.499999));
+          const y0 = Math.max(0, Math.ceil(Math.min(y, b, d) - 0.500001)),
+            y1 = Math.min(dimension - 1, Math.floor(Math.max(y, b, d) - 0.499999));
+          for (let row = y0; row <= y1; row++) {
+            for (let col = x0; col <= x1; col++) {
+              const s = ((col + 0.5 - x) * (d - y) - (row + 0.5 - y) * (c - x)) / den;
+              const t = ((row + 0.5 - y) * (a - x) - (col + 0.5 - x) * (b - y)) / den;
+              if (s < -1e-10 || t < -1e-10 || s + t > 1 + 1e-10) continue;
+              const value =
+                selected === 1 ? strength[i] : (1 - s - t) * vector[ia] + s * vector[ib] + t * vector[ic];
+              const shade =
+                high === low
+                  ? 256
+                  : Math.max(0, Math.min(511, Math.round((511 * (value - low)) / (high - low))));
+              const at = 4 * (row * dimension + col);
+              pixels[at] = colors[shade][0];
+              pixels[at + 1] = colors[shade][1];
+              pixels[at + 2] = colors[shade][2];
+            }
+          }
+        }
+        ctx.putImageData(image, 0, 0);
+        const ratio = dimension / field.clientWidth;
+        if (el("mesh").checked) {
+          ctx.strokeStyle = "#10213a4a";
+          ctx.lineWidth = 0.42 * ratio;
+          for (let p = 0; p < cells.length; p += 2048) {
+            ctx.beginPath();
+            for (const [i, j, k] of cells.slice(p, p + 2048)) {
+              ctx.moveTo(...xy[i]);
+              ctx.lineTo(...xy[j]);
+              ctx.lineTo(...xy[k]);
+              ctx.closePath();
+            }
+            ctx.stroke();
+          }
+        }
+        if (el("rings").checked) {
+          ctx.setLineDash([4 * ratio, 3 * ratio]);
+          ctx.lineWidth = 1.2 * ratio;
+          ctx.strokeStyle = "#102041cc";
+          for (let j = 0; j < n; j++)
+            for (let i = 0; i < n; i++)
+              ctx.strokeRect(
+                ((i + 0.5) * pitch - 0.4) * scale,
+                ((j + 0.5) * pitch - 0.4) * scale,
+                0.8 * scale,
+                0.8 * scale,
+              );
+          ctx.setLineDash([]);
+        }
+        probe();
+      }
+      for (const button of document.querySelectorAll("button"))
+        button.onclick = () => {
+          selected = Number(button.dataset.key);
+          for (const b of document.querySelectorAll("button"))
+            b.setAttribute("aria-pressed", String(b === button));
+          field.setAttribute(
+            "aria-label",
+            titles[selected] + ". Move the pointer or use the arrow keys to inspect.",
+          );
+          render();
+        };
+      for (const id of ["rings", "mesh"]) el(id).onchange = render;
+      const clamp = (t) => Math.max(0, Math.min(1, t));
+      field.onpointermove = field.onpointerdown = (event) => {
+        const rect = field.getBoundingClientRect();
+        px = clamp((event.clientX - rect.x) / rect.width);
+        py = clamp(1 - (event.clientY - rect.y) / rect.height);
+        probe();
+      };
+      field.onkeydown = (e) => {
+        const move = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+        if (!move) return;
+        e.preventDefault();
+        px = clamp(px + 0.01 * move[0]);
+        py = clamp(py + 0.01 * move[1]);
+        probe();
+      };
+      new ResizeObserver(render).observe(field);
+      render();
+    </script>
+  </body>
+</html>

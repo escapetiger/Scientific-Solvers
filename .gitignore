@@ -1,5 +1,6 @@
 # Local environments and private configuration
 /Project_1_Scientific_Solvers.docx
+/2026_Ouyang_et_al_NOEM_efficient_and_scalable_finite_element_method_enabled_by_reusable_neural_operators.pdf
 .venv/
 .env
 .env.*
@@ -27,6 +28,12 @@ htmlcov/
 outputs/
 checkpoints/
 data/generated/
+*.h5
+*.hdf5
+*.npz
+!tests/fixtures/**/*.h5
+!tests/fixtures/**/*.hdf5
+!tests/fixtures/**/*.npz
 
 # Operating-system/editor local state
 .DS_Store

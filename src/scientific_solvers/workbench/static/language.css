@@ -1,0 +1,154 @@
+/* The two native language names stay visible in every workspace. */
+.language {
+  order: -1;
+  flex-shrink: 0;
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.tools .language button > span {
+  display: inline;
+}
+.tools .language button {
+  min-height: 30px;
+  padding: 4px 8px;
+  min-width: 36px;
+  border-radius: 6px;
+  color: #52637d;
+  font-size: 12px;
+  font-weight: 620;
+  line-height: 1.25;
+}
+.tools .language [aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--paper);
+  box-shadow: 0 1px 4px #17243c21;
+}
+html:lang(zh),
+.language [lang="zh-Hans"] {
+  font-family:
+    "Inter", "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC",
+    sans-serif;
+  letter-spacing: normal;
+}
+html:lang(zh) :is(h1, h2, h3, h4, .micro, .overline) {
+  letter-spacing: normal;
+}
+html:lang(zh) :is(.hint, small, .micro) {
+  overflow-wrap: anywhere;
+}
+html:lang(zh) :is(#zoomFit, #opZoomFit) {
+  width: 70px;
+}
+@media (max-width: 390px) {
+  html:lang(zh) :is(#zoomFit, #opZoomFit) {
+    width: 63px;
+    font-size: 11px;
+  }
+}
+header .bar {
+  gap: clamp(10px, 1vw, 14px);
+}
+.bar .topnav {
+  gap: clamp(9px, 1vw, 14px);
+}
+.bar #engine {
+  margin-right: 4px;
+}
+header .bar :is(.tools, .secondary, .topnav, .topnav button) {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.bar .tools {
+  gap: 6px;
+}
+.bar .tools .secondary {
+  padding: 6px 8px;
+  gap: 6px;
+}
+:is(#steps, #opSteps) button > span:first-child {
+  flex-shrink: 0;
+}
+@media (max-width: 1415px) {
+  .bar #engine {
+    display: none;
+  }
+}
+@media (max-width: 1279px) {
+  .bar .tools .secondary > span {
+    display: none;
+  }
+}
+@media (min-width: 741px) and (max-width: 1050px) {
+  .bar .brand {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .bar .topnav button {
+    font-size: 13px;
+  }
+  .bar .topnav .icon {
+    display: none;
+  }
+  .bar .tools .secondary {
+    padding: 6px;
+  }
+}
+@media (min-width: 741px) and (max-width: 887px) {
+  .bar .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .bar .brand img {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (max-width: 990px) {
+  .tools .language button {
+    min-width: 30px;
+    min-height: 28px;
+    padding: 4px;
+  }
+}
+@media (max-width: 740px) {
+  header .bar {
+    gap: 5px;
+  }
+}
+@media (max-width: 430px) {
+  header .bar .brand {
+    font-size: 14px;
+  }
+  .bar .brand img {
+    width: 24px;
+    height: 24px;
+  }
+  .bar .tools {
+    gap: 4px;
+  }
+}
+@media (max-width: 389px) {
+  header .bar .brand {
+    font-size: 12px;
+  }
+  .bar .brand img {
+    display: none;
+  }
+  .bar .tools .secondary {
+    padding-inline: 4px;
+  }
+  header .bar .topnav {
+    gap: 2px;
+  }
+  header .bar .topnav button {
+    padding-inline: 0;
+  }
+}
+
+.scoreboard td code {
+  color: var(--muted);
+  font-size: 0.9em;
+}

@@ -60,7 +60,7 @@ The historical hybrid example read a calibration record that also carried offlin
 reference-error observations. Its controller used only the selected criterion,
 but the example discarded some declared criterion fields on load. The example
 now validates the schema, diagnostic version, mesh and tolerances and can run
-using the [compact frozen settings](../../examples/poisson_criterion.json).
+using the [compact frozen settings](https://github.com/escapetiger/Scientific-Solvers/blob/6714fa890f4155ee7f06198ca721a00a4b18d903/examples/poisson_criterion.json).
 These settings retain the calibrated values and identities with no per-case
 observations. The compact settings and historical record reproduced the same
 field and actions (PREDICT, ACCEPT). Execution was SUCCESS, runtime validation
@@ -83,7 +83,7 @@ lists CECILL-C, and the matching `libscotch` package carries the referenced
 CeCILL-C text. The 20 standard-directory gaps count only that location.
 Path presence and metadata declarations alone do not settle redistribution
 obligations. The full machine-readable dependency inventory is private and can
-be recreated with the [notice inventory script](../../scripts/reconstruction_notices.py).
+be recreated with the [notice inventory script](https://github.com/escapetiger/Scientific-Solvers/blob/6714fa890f4155ee7f06198ca721a00a4b18d903/scripts/reconstruction_notices.py).
 Its SHA256 for this reconstruction is
 `475131284826075e9e0e8a41a5206ddcdb853662cb22a7b3f50eb05ac40b122e`.
 

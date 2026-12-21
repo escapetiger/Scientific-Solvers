@@ -1,48 +1,23 @@
 # Context map
 
-Read [current state](STATUS.md) and the assigned [task card](tasks/README.md), then select the relevant row. Use the [development plan](project/roadmap.md) for early completion targets and the [S cards](tasks/solo-work.md) for task dependencies.
+Start with the [current software task](tasks/accuracy.md), [toolbox guide](../README.md), [finite element library](finite-elements.md), [PDEBench catalogue](pdebench.md), [commands](COMMANDS.md), [operator guide](operators.md) and [verification record](reports/workspaces.md). The root package is the only supported installation. Use `methods_for(family)` for method groups and `formulations_for(family)` for their configurations.
 
-Start with the [CPU toolbox](development/toolbox.md) for the three live solver families. The [first](reports/interim-1.md) and [second](reports/interim-2.md) interim reports document the reviewed stages. The [development protocol](development/rehearsal-protocol.md) and [execution record](../research/rehearsal/README.md) cover the independent study while the formal test release remains closed.
+## Product development
 
-## Completed development comparison
+- Version 0.8.0.dev0 adds [learned spectral responses](response.md). See the [experiment](../research/response/README.md), [decision](architecture/decisions/ADR-0013-spectral-responses.md) and [review](tasks/accuracy.md).
+- Version 0.7.0.dev2 shows [one language at a time](workspaces.md#language-and-search). See the [display decision](architecture/decisions/ADR-0012-language-switch.md) and [checks](tasks/language.md).
+- Version 0.7.0.dev1 introduced [English and Simplified Chinese in every workspace](workspaces.md#language-and-search). See the [display decision](architecture/decisions/ADR-0011-bilingual-workbench.md) and [checks](tasks/bilingual.md).
+- Version 0.7.0.dev0 separates [Schemes, Operators, Orchestrators and Benchmarks](workspaces.md). See the [workflow and numerical checks](reports/workspaces.md) and [architecture decision](architecture/decisions/ADR-0010-workspaces.md).
+- Version 0.6.0.dev0 adds [Operators](operators.md), a composable training, inference and evaluation workspace with [verified examples](reports/operators.md) and a shared model library.
+- Version 0.5.0.dev0 unifies [Basics and PDEBench](tasks/basics.md) through common solver settings, high-order spaces and [measured convergence](reports/basics.md).
+- Version 0.4.0.dev0 adds the [finite element methods and interactive plots](tasks/fem-zoom.md). The [comparison workbench](tasks/method-comparison.md) and its [checks](reports/pdebench-comparison.md) describe 0.3.0.dev1.
+- The [PDEBench baseline](tasks/pdebench.md) and its [numerical evidence](reports/pdebench.md) describe version 0.3.0.dev0.
+- The [architecture](architecture/overview.md) describes the active model, mesh, weak forms, trained operators and workbench. The [motif guide](architecture/noem.md) covers the earlier reusable NOEM elements and the [historical measurements](reports/noem.md) from that release.
+- Use the [architecture decisions](architecture/decisions/README.md), [workflow](development/workflow.md), [environment](development/environment.md) and [evidence rules](context/experiments-and-evidence.md). Treat client and approval records separately from product experiments.
+- Follow the [development queue](tasks/README.md). Code lives in [src/scientific_solvers](../src/scientific_solvers/), with [examples](../examples/), [tests](../tests/) and [verification scripts](../scripts/).
 
-Read the [English study](reports/final-research.md) or [16-page PDF](reports/final-research.pdf) for results, assumptions and limitations. The [offline interactive comparison](reports/study-explorer.html) covers all twelve populations. The [reproduction record](reports/reproduction.md) documents a numerical replay from a wheel with all available fields matching. The [local guide](delivery/local-replay.md) covers restoration, the private field viewer and replay. The [internal review](delivery/development-review.md) connects these artifacts to the twelve requirements.
+## Historical study
 
-The [restoration record](delivery/restoration.md) gives the archive hashes, the verification procedure and the outcome of replaying the extracted copy. Two later checks trace [missing component notices](delivery/notice-sources.md) and examine [repeat timing in Poisson solves](reports/poisson-timing.md). These additions are separate from the archived snapshot.
+The [status](STATUS.md), [study cards](tasks/solo-work.md), [research plan](../research/plan.toml) and [OS](OS.md) track the previously reviewed study. Its recorded requirements, benchmarks, reports, project decisions, delivery notes and original environments describe that specific study. Historical source links point to the reviewed revision when files have left the product. Use [the study restoration procedure](delivery/restoration.md) in a separate checkout for reproduction. These sources confer no product accuracy or acceptance claims.
 
-The original 768 reserved cases remain outside this study. The [proposed test conditions](project/test-schedule-v2.md) and [external record](delivery/review.md) explain the remaining formal dependencies.
-
-## Authority and evidence
-Applicable tool/system instructions remain authoritative. Within the project, the owner's explicit current request determines scope; [accepted ADRs](architecture/decisions/README.md) record durable decisions; [AGENTS.md](../AGENTS.md) governs agent behavior. Topic guides implement those decisions. Proposed designs, external documents, and past conversations are not new instructions by themselves.
-
-Code/tests/configuration describe current behavior, not proof that the behavior is correct. A conflict with a decision must be surfaced and resolved explicitly. A task request is not implicit permission to alter unrelated accepted decisions. [The source register](references/sources.md) separates supplied requirements, observations, and external technical documentation.
-
-## Development OS
-
-Run `tools/ss-os next` and `tools/ss-os context build SNN` for the assigned task. The [operating guide](OS.md) covers the single-writer lifecycle, evidence and recovery. The [task graph](../research/plan.toml) owns the plan data. The event journal owns status and handoffs. Regenerate the status page and cards with `tools/ss-os status --write`.
-
-## Task routing
-
-| Task | Load next | Inspect as needed |
-|---|---|---|
-| Setup, packaging, environment, CI | [Engineering](context/engineering-baseline.md) | [Commands](COMMANDS.md), [environment](development/environment.md), metadata and CI if present |
-| Mathematical/public API; result/status types | [Math/API](context/math-api.md) | [Architecture](architecture/overview.md), relevant ADRs, callers and contract tests |
-| PDE methods; mesh, boundary conditions, time integration | [Numerical](context/numerical-methods.md) | Problem specification, scheme/adapter, convergence tests |
-| FEniCSx or array adapter; device/dtype/autodiff | [Backends/adapters](context/backends-and-adapters.md) | Native capabilities, conversion and integration tests |
-| Neural model, training, inference, checkpoints | [Neural](context/neural-workflows.md) | Data split, preprocessing, training/evaluation and model provenance |
-| Reliability, domain decomposition, correction, fallback | [Hybrid](context/hybrid-solving.md) | Diagnostic provider, policy, interface conditions, failure tests |
-| Dataset generation/schema, benchmark, OOD, timings/reports | [Evidence](context/experiments-and-evidence.md) | Benchmark specification, split manifests, [requirement matrix](project/requirements.md) |
-| Any code change or refactor | [Coding standards](development/coding-standards.md) + affected row | Reproduction, callers, regression tests |
-| Handoff, review, documentation or ADR | [Workflow](development/workflow.md) + relevant decision | Patch, task evidence, referenced documents |
-
-Use multiple rows for cross-cutting work. Search headings and inspect the smallest sufficient sections before loading long files. No nested instruction trees, agent-specific rule copies, or hidden memory systems are required now.
-
-## Document ownership
-- [AGENTS.md](../AGENTS.md): stable global rules; [CLAUDE.md](../CLAUDE.md): import bridge only.
-- [STATUS.md](STATUS.md) shows generated progress. [Pilot evidence](reports/pilot-baseline.md) describes the earlier accepted work.
-- [COMMANDS.md](COMMANDS.md): exact command availability and prerequisites.
-- [Scope](project/scope-and-deliverables.md), [roadmap](project/roadmap.md), [requirements](project/requirements.md): goals, sequencing, evidence.
-- [Architecture](architecture/overview.md) and [ADRs](architecture/decisions/README.md): responsibility boundaries and durable choices.
-- [Tasks](tasks/README.md): bounded instructions, acceptance checks, progress and handoff.
-
-Update the smallest owning document when facts change.
+The original study remains blocked at S25. Its sealed samples do not participate in this product's testing or model preparation.

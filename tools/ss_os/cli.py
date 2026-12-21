@@ -88,6 +88,10 @@ def execute(root: Path, args: argparse.Namespace) -> int:
         require(not db.stale, f"stale evidence: {db.stale}")
         db.validate_history()
         reports(db, False)
+        if db.archived:
+            from .study import REVISION
+
+            print(f"Study software at {REVISION}. Current product excluded.")
         print(
             f"PASS: {len(db.work)} tasks, {len(db.plan.gates)} stages, "
             f"{len(db.plan.interfaces)} interfaces, {len(db.events)} events, "

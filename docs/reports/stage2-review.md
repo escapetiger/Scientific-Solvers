@@ -2,7 +2,7 @@
 
 14 December 2026 UTC · Internal self-review · External review open
 
-Review scope covers [the second interim report](interim-2.md), [demonstrator](../development/stage2-demo.md), [design](../development/research-matrix.md) and [evidence index](../../research/contracts/interim-2.json). The supplied [brief and schedule record](../references/sources.md) and [requirements](../project/requirements.md) govern the technical checks. The status below records work completed locally. No client representative participated.
+Review scope covers [the second interim report](interim-2.md), [demonstrator](https://github.com/escapetiger/Scientific-Solvers/blob/6714fa890f4155ee7f06198ca721a00a4b18d903/docs/development/stage2-demo.md), [design](https://github.com/escapetiger/Scientific-Solvers/blob/6714fa890f4155ee7f06198ca721a00a4b18d903/docs/development/research-matrix.md) and [evidence index](../../research/contracts/interim-2.json). The supplied [brief and schedule record](../references/sources.md) and [requirements](../project/requirements.md) govern the technical checks. The status below records work completed locally. No client representative participated.
 
 | Review topic | Technical disposition | Further evidence required |
 |---|---|---|

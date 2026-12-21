@@ -1,0 +1,53 @@
+{
+  "problem": {
+    "family": "advection_1d",
+    "preset": null,
+    "profile": "sine",
+    "boundary": "periodic",
+    "parameters": {
+      "vx": 1.0,
+      "amplitude": 1.0,
+      "phase": 0.7853981633974483
+    },
+    "bounds": [
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "end": 0.25,
+    "seed": 0
+  },
+  "methods": [
+    "cg@2",
+    "cg@3",
+    "dg@1",
+    "dg@3"
+  ],
+  "mesh": {
+    "kind": "structured",
+    "resolution": 4,
+    "seed": 0
+  },
+  "frames": 11,
+  "convergence": 4,
+  "format": "scientific-solvers/study/1",
+  "fem": {
+    "cg@2": {
+      "degree": 2,
+      "integrator": "taylor"
+    },
+    "cg@3": {
+      "degree": 3,
+      "integrator": "taylor"
+    },
+    "dg@1": {
+      "degree": 1,
+      "integrator": "taylor"
+    },
+    "dg@3": {
+      "degree": 3,
+      "integrator": "taylor"
+    }
+  }
+}

@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
+from . import study
 from .plan import (
     Plan,
     Record,
@@ -86,6 +87,12 @@ class Ledger:
                     f"broken event chain at {i}",
                 )
                 self.apply(event)
+        self.archived = (
+            study.source_hashes(plan.root)
+            if len(self.events) >= study.LAST_EVENT
+            and digest(self.events[study.LAST_EVENT - 1]) == study.JOURNAL
+            else {}
+        )
         self.refresh()
 
     @property
@@ -195,7 +202,14 @@ class Ledger:
                     f"{name}: {key} mismatch with {group[0]}",
                 )
         files = task["reads"] + w.start["inputs"] + w.start["outputs"]
-        hashes = {f: file_hash(content_path(self.plan.root, f)) for f in files}
+        # Reopened submissions and new tasks always bind current files.
+        archived = (
+            self.archived if w.accepted in self.events[: study.LAST_EVENT] else {}
+        )
+        hashes = {}
+        for f in files:
+            source = content_path(self.plan.root, f)
+            hashes[f] = archived[f] if f in archived else file_hash(source)
         return digest(
             {
                 "task": task,

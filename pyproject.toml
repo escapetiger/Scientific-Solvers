@@ -5,13 +5,19 @@ build-backend = "hatchling.build"
 [project]
 name = "scientific-solvers"
 dynamic = ["version"]
-description = "Scientific computing toolbox for classical and hybrid PDE solving"
+description = "PDE toolbox with finite element schemes, trainable neural operators, orchestration and benchmarks"
 readme = "README.md"
 requires-python = ">=3.14,<3.15"
-dependencies = []
+dependencies = ["numpy>=2.3", "scipy>=1.16"]
+
+[project.scripts]
+scientific-solvers = "scientific_solvers.__main__:main"
 
 [project.optional-dependencies]
-dev = ["pytest>=9.1", "ruff>=0.17.1", "mypy>=2.4"]
+data = ["h5py>=3.15"]
+mesh = ["meshio>=5.3"]
+train = ["torch>=2.10"]
+dev = ["pytest>=9.1", "ruff>=0.17.1", "mypy>=2.4", "h5py>=3.15", "meshio>=5.3"]
 
 [tool.hatch.version]
 path = "src/scientific_solvers/__init__.py"
@@ -20,42 +26,39 @@ path = "src/scientific_solvers/__init__.py"
 packages = ["src/scientific_solvers"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/examples", "/pyproject.toml", "/README.md"]
+include = [
+    "/src", "/tests", "/examples", "/scripts", "/pyproject.toml", "/README.md",
+    "/docs/pdebench.md", "/docs/architecture/overview.md", "/docs/architecture/noem.md",
+    "/docs/COMMANDS.md", "/docs/reports/pdebench*", "/docs/tasks/pdebench.md",
+    "/docs/tasks/method-comparison.md", "/docs/finite-elements.md",
+    "/docs/tasks/fem-zoom.md", "/docs/reports/fem-*",
+    "/docs/tasks/basics.md", "/docs/reports/basics*",
+    "/docs/operators.md", "/docs/tasks/operators.md", "/docs/reports/operators*",
+    "/docs/response.md", "/docs/reports/response.png",
+    "/docs/tasks/bilingual.md", "/docs/tasks/language.md",
+    "/docs/workspaces.md", "/docs/tasks/workspaces.md", "/docs/reports/workspaces*",
+]
+exclude = ["/scripts/check_context.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
-addopts = "-ra --strict-config --strict-markers -m 'not integration and not numerical'"
-markers = [
-  "core: fast tests requiring no optional scientific backends",
-  "integration: tests requiring an optional backend",
-  "numerical: numerical accuracy or convergence checks",
-]
+pythonpath = ["src", "."]
+addopts = "-ra --strict-config --strict-markers"
+markers = ["numerical: accuracy, coverage and convergence checks"]
 
 [tool.ruff]
 target-version = "py314"
 line-length = 88
 src = ["src"]
-include = ["pyproject.toml", "src/**/*.py", "tests/**/*.py", "examples/**/*.py"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]
 
 [tool.mypy]
 python_version = "3.14"
-files = ["src", "tests", "examples"]
+files = ["src", "tests", "examples", "tools/ss_os", "tools/test_ss_os.py", "scripts"]
 strict = true
 
 [[tool.mypy.overrides]]
-module = ["numpy.*", "dolfinx.*", "ufl.*", "mpi4py.*", "petsc4py.*"]
-follow_imports = "skip"
+module = ["h5py.*", "meshio.*", "scipy.*", "torch.*"]
 ignore_missing_imports = true
-
-# Neural implementations remain optional in core-only CI/type-check environments.
-[[tool.mypy.overrides]]
-module = ["torch", "torch.*"]
-ignore_missing_imports = true
-
-[[tool.mypy.overrides]]
-module = "scientific_solvers._deeponet_torch"
-disallow_subclassing_any = false

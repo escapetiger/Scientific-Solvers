@@ -1,6 +1,8 @@
 # Scientific Solvers development OS
 
-Use the repository-local `tools/ss-os` command from the root with Python 3.14. It uses the standard library and local files. The [owner-approved plan](project/roadmap.md) defines the schedule, [AGENTS.md](../AGENTS.md) governs work and [accepted decisions](architecture/decisions/README.md) govern scientific boundaries. The OS coordinates one writer. It runs no agents, scientific commands, Git operations or network requests.
+Use the repository-local `tools/ss-os` command with Python 3.14 and a full Git checkout for the [historical study](STATUS.md). The [current toolbox](../README.md) has its own [engineering handoff](tasks/README.md).
+
+The original submission chain ends at event 145 in commit `6714fa890f4155ee7f06198ca721a00a4b18d903`. For those specific accepted submissions, the [source reader](../tools/ss_os/study.py) hashes displaced source, tests, scripts, examples and guides directly from a local Git archive. It requires the exact original journal prefix and does not execute, restore or import historical code. The live plan, task read sets, receipts, journal, interfaces and undisturbed files still undergo the original integrity checks. Reopened and new submissions bind current files. A clean historical check does not validate the current product. A shallow checkout missing the study commit cannot verify this history.
 
 ## Start a session
 

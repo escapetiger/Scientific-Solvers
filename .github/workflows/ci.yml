@@ -1,4 +1,4 @@
-name: Core checks
+name: Toolbox checks
 
 on:
   push:
@@ -8,35 +8,48 @@ permissions:
   contents: read
 
 jobs:
-  core:
+  toolbox:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14.8"
-      - name: Install package and development tools
-        run: python -m pip install ".[dev]"
-      - name: Check formatting
-        run: ruff format --check .
-      - name: Lint
-        run: ruff check .
-      - name: Check types
+      - name: Install distribution and test dependencies
         run: |
-          # Only mypy needs NumPy's ndarray declarations in this core-only job.
-          python -m pip install --only-binary=:all: --target "$RUNNER_TEMP/numpy-types" "numpy==2.5.4"
-          PYTHONPATH="$RUNNER_TEMP/numpy-types" python -m mypy
-      - name: Test installed package
-        run: python -m pytest -o pythonpath=
-      - name: Check local development OS
+          python -m pip install ".[dev]"
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.10"
+      - name: Check formatting, lint and type contracts
         run: |
-          ruff format --check tools/ss-os tools/ss_os/*.py tools/test_ss_os.py scripts/check_context.py
-          ruff check tools/ss-os tools/ss_os/*.py tools/test_ss_os.py scripts/check_context.py
-          python -m mypy --strict tools/ss_os tools/test_ss_os.py scripts/check_context.py
+          ruff format --check . tools/ss-os
+          ruff check . tools/ss-os
+          python -B -m mypy
+          for file in src/scientific_solvers/workbench/static/*.js scripts/browser*.js; do
+            node --input-type=module --check < "$file"
+          done
+          python -B -c "import json; from scientific_solvers.studies import catalog; print(json.dumps(catalog(None)))" | node scripts/check_language.mjs
+      - name: Test installed package and embedded web assets
+        env:
+          OMP_NUM_THREADS: "1"
+          OPENBLAS_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        run: |
+          python -B -m pytest -o pythonpath=.
+          scientific-solvers list
+          scientific-solvers operator examples/operator-advection.json --preview
+          scientific-solvers operator examples/scheme-data.json --preview
+          scientific-solvers study examples/benchmark-advection.json --output "$RUNNER_TEMP/benchmark.zip"
+          python -B examples/workspaces.py
+          python -B scripts/check_operator_lab.py > "$RUNNER_TEMP/operator-checks.json"
+          python -B scripts/refinement.py
+          python -B examples/finite_elements.py
+          python -B scripts/check_fem.py
+      - name: Verify the historical study and documentation
+        run: |
           python -B -m unittest discover -s tools -v
           python -B tools/ss-os validate
-      - name: Check context links
-        run: python scripts/check_context.py
+          python -B scripts/check_context.py

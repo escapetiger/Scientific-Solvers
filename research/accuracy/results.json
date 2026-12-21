@@ -1,0 +1,326 @@
+{
+  "poisson/id/neural": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.030827319014763856,
+    "median_ms": 2.327542519196868,
+    "corrections": 0,
+    "direct": 0,
+    "fallback": 0
+  },
+  "poisson/id/hybrid": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.030827319014763894,
+    "median_ms": 45.23769952356815,
+    "corrections": 0,
+    "direct": 64,
+    "fallback": 0
+  },
+  "poisson/id/strict": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.00962993131392688,
+    "median_ms": 45.422367489663884,
+    "corrections": 1,
+    "direct": 63,
+    "fallback": 0
+  },
+  "poisson/ood_parameter/neural": {
+    "passed": 32,
+    "measured": 64,
+    "maximum": 0.3966755709496086,
+    "median_ms": 2.583750494522974,
+    "corrections": 0,
+    "direct": 0,
+    "fallback": 0
+  },
+  "poisson/ood_parameter/hybrid": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.0030006741325586655,
+    "median_ms": 89.30441300617531,
+    "corrections": 64,
+    "direct": 0,
+    "fallback": 0
+  },
+  "poisson/ood_parameter/strict": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.0030006741325586655,
+    "median_ms": 89.42966297036037,
+    "corrections": 64,
+    "direct": 0,
+    "fallback": 0
+  },
+  "poisson/ood_condition/neural": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.021889884168794876,
+    "median_ms": 2.454049972584471,
+    "corrections": 0,
+    "direct": 0,
+    "fallback": 0
+  },
+  "poisson/ood_condition/hybrid": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.002270038698584872,
+    "median_ms": 89.68503898358904,
+    "corrections": 64,
+    "direct": 0,
+    "fallback": 0
+  },
+  "poisson/ood_condition/strict": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.002270038698584872,
+    "median_ms": 89.9387284880504,
+    "corrections": 64,
+    "direct": 0,
+    "fallback": 0
+  },
+  "poisson/ood_geometry/neural": {
+    "passed": 59,
+    "measured": 64,
+    "maximum": 0.18838829576903882,
+    "median_ms": 2.529617981053889,
+    "corrections": 0,
+    "direct": 0,
+    "fallback": 0
+  },
+  "poisson/ood_geometry/hybrid": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.0030335786937993733,
+    "median_ms": 91.26853200723417,
+    "corrections": 64,
+    "direct": 0,
+    "fallback": 0
+  },
+  "poisson/ood_geometry/strict": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.0030335786937993733,
+    "median_ms": 94.35260450118221,
+    "corrections": 64,
+    "direct": 0,
+    "fallback": 0
+  },
+  "heat/id/neural": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.0024801409730892763,
+    "median_ms": 3.004427475389093,
+    "corrections": 0,
+    "direct": 0,
+    "fallback": 0
+  },
+  "heat/id/hybrid": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.0022924330127227365,
+    "median_ms": 29.857672023354098,
+    "corrections": 0,
+    "direct": 64,
+    "fallback": 0
+  },
+  "heat/id/strict": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.0022924330127227365,
+    "median_ms": 29.756058007478714,
+    "corrections": 0,
+    "direct": 64,
+    "fallback": 0
+  },
+  "heat/ood_parameter/neural": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.006832801255724566,
+    "median_ms": 3.4416834823787212,
+    "corrections": 0,
+    "direct": 0,
+    "fallback": 0
+  },
+  "heat/ood_parameter/hybrid": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.003977453262013771,
+    "median_ms": 69.60274497396313,
+    "corrections": 64,
+    "direct": 0,
+    "fallback": 0
+  },
+  "heat/ood_parameter/strict": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.003977453262013771,
+    "median_ms": 71.82720850687474,
+    "corrections": 64,
+    "direct": 0,
+    "fallback": 0
+  },
+  "heat/ood_condition/neural": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.0016606177225928981,
+    "median_ms": 3.370763501152396,
+    "corrections": 0,
+    "direct": 0,
+    "fallback": 0
+  },
+  "heat/ood_condition/hybrid": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.0015775313624187878,
+    "median_ms": 61.98073551058769,
+    "corrections": 64,
+    "direct": 0,
+    "fallback": 0
+  },
+  "heat/ood_condition/strict": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.0015775313624187878,
+    "median_ms": 61.067986011039466,
+    "corrections": 64,
+    "direct": 0,
+    "fallback": 0
+  },
+  "heat/ood_geometry/neural": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.0024973996815297233,
+    "median_ms": 3.4001534804701805,
+    "corrections": 0,
+    "direct": 0,
+    "fallback": 0
+  },
+  "heat/ood_geometry/hybrid": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.0024216372565170406,
+    "median_ms": 57.849122502375394,
+    "corrections": 64,
+    "direct": 0,
+    "fallback": 0
+  },
+  "heat/ood_geometry/strict": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.0024216372565170406,
+    "median_ms": 57.89380052010529,
+    "corrections": 64,
+    "direct": 0,
+    "fallback": 0
+  },
+  "transport/id/neural": {
+    "passed": 54,
+    "measured": 64,
+    "maximum": 0.17884122721796006,
+    "median_ms": 1.4042359835002571,
+    "corrections": 0,
+    "direct": 0,
+    "fallback": 0
+  },
+  "transport/id/hybrid": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.03546912840009908,
+    "median_ms": 29.167261003749445,
+    "corrections": 2,
+    "direct": 62,
+    "fallback": 0
+  },
+  "transport/id/strict": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.007156773301376096,
+    "median_ms": 30.32393948524259,
+    "corrections": 39,
+    "direct": 25,
+    "fallback": 0
+  },
+  "transport/ood_parameter/neural": {
+    "passed": 0,
+    "measured": 64,
+    "maximum": 0.8304343699936084,
+    "median_ms": 1.434481528121978,
+    "corrections": 0,
+    "direct": 0,
+    "fallback": 0
+  },
+  "transport/ood_parameter/hybrid": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.0050262955952217,
+    "median_ms": 65.75000402517617,
+    "corrections": 64,
+    "direct": 0,
+    "fallback": 0
+  },
+  "transport/ood_parameter/strict": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.0050262955952217,
+    "median_ms": 64.00916600250639,
+    "corrections": 64,
+    "direct": 0,
+    "fallback": 0
+  },
+  "transport/ood_condition/neural": {
+    "passed": 11,
+    "measured": 64,
+    "maximum": 1.9548528371703064,
+    "median_ms": 1.3229379837866873,
+    "corrections": 0,
+    "direct": 0,
+    "fallback": 0
+  },
+  "transport/ood_condition/hybrid": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.008775414515236972,
+    "median_ms": 33.90800149645656,
+    "corrections": 64,
+    "direct": 0,
+    "fallback": 0
+  },
+  "transport/ood_condition/strict": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.008775414515236972,
+    "median_ms": 33.63625251222402,
+    "corrections": 64,
+    "direct": 0,
+    "fallback": 0
+  },
+  "transport/ood_geometry/neural": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.04004669669178324,
+    "median_ms": 1.2079224979970604,
+    "corrections": 0,
+    "direct": 0,
+    "fallback": 0
+  },
+  "transport/ood_geometry/hybrid": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.004105999765797073,
+    "median_ms": 21.88059251056984,
+    "corrections": 64,
+    "direct": 0,
+    "fallback": 0
+  },
+  "transport/ood_geometry/strict": {
+    "passed": 64,
+    "measured": 64,
+    "maximum": 0.004105999765797073,
+    "median_ms": 22.86307598114945,
+    "corrections": 64,
+    "direct": 0,
+    "fallback": 0
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "format": "scientific-solvers/study/1",
+  "workspace": "benchmarks",
+  "problem": { "family": "advection", "preset": "1D_Advection_Sols_beta0.1.hdf5" },
+  "mesh": { "kind": "structured", "resolution": [32] },
+  "frames": 6,
+  "methods": ["cg", "dg", "noem"],
+  "fem": { "cg": { "degree": 2 }, "dg": { "degree": 2 } },
+  "seeds": [11, 19],
+  "benchmark": { "reference": "cg", "metric": "relative_l2" }
+}

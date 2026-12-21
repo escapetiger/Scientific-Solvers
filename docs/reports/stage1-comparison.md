@@ -1,6 +1,6 @@
 # Stage 1 paired validation and forced correction
 
-14 December 2026 · S13 · [Per-case manifest](../../research/contracts/validation-results.json) · [Data](../development/stage1-datasets.md) · [Models](../development/stage1-models.md)
+14 December 2026 · S13 · [Per-case manifest](../../research/contracts/validation-results.json) · [Data](https://github.com/escapetiger/Scientific-Solvers/blob/6714fa890f4155ee7f06198ca721a00a4b18d903/docs/development/stage1-datasets.md) · [Models](https://github.com/escapetiger/Scientific-Solvers/blob/6714fa890f4155ee7f06198ca721a00a4b18d903/docs/development/stage1-models.md)
 
 ## Result
 
@@ -23,7 +23,7 @@ On the first Poisson validation input the runtime deliberately refused its neura
 
 ## Protocol and reconstruction
 
-The [query worker](../../scripts/stage1_execute.py) runs in a separate namespace with only the validation parameters, selected checkpoints, software and an empty private output directory. It has no reference store or offline evaluation step. Checkpoint loading uses the selected weights and verified metadata. The [launcher](../../scripts/stage1_compare.py) waits for process exit and hashes the unscored outputs. The [offline assessment](../../src/scientific_solvers/validation.py) checks for matching job and output inventories before integrating the analytic solution. Use the existing scientific environment from the repository root with Bubblewrap and a fresh destination.
+The [query worker](https://github.com/escapetiger/Scientific-Solvers/blob/6714fa890f4155ee7f06198ca721a00a4b18d903/scripts/stage1_execute.py) runs in a separate namespace with only the validation parameters, selected checkpoints, software and an empty private output directory. It has no reference store or offline evaluation step. Checkpoint loading uses the selected weights and verified metadata. The [launcher](https://github.com/escapetiger/Scientific-Solvers/blob/6714fa890f4155ee7f06198ca721a00a4b18d903/scripts/stage1_compare.py) waits for process exit and hashes the unscored outputs. The [offline assessment](https://github.com/escapetiger/Scientific-Solvers/blob/6714fa890f4155ee7f06198ca721a00a4b18d903/src/scientific_solvers/validation.py) checks for matching job and output inventories before integrating the analytic solution. Use the existing scientific environment from the repository root with Bubblewrap and a fresh destination.
 
 ```sh
 PYTHONPATH=src /usr/bin/time -v timeout 600s python -B scripts/stage1_compare.py execute .local/s13-replay

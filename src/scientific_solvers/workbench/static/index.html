@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="Build finite element schemes, train neural operators, compose strategies and evaluate them on shared benchmarks."
+    />
+    <title>Scientific Solvers · Schemes</title>
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/operators.css" />
+    <link rel="stylesheet" href="/workspaces.css" />
+    <link rel="stylesheet" href="/language.css" />
+    <link rel="modulepreload" href="/zh-Hans.js" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#schemes"
+          ><img src="/mark.svg" width="38" height="38" alt="" />Scientific Solvers</a
+        >
+        <nav class="topnav" aria-label="Workspaces">
+          <button id="schemes" aria-current="page" data-workspace="schemes">
+            <svg class="icon"><use href="icons.svg#elements" /></svg>Schemes
+          </button>
+          <button id="operators" data-workspace="operators">
+            <svg class="icon"><use href="icons.svg#network" /></svg>Operators
+          </button>
+          <button id="orchestrators" data-workspace="orchestrators">
+            <svg class="icon"><use href="icons.svg#routes" /></svg>Orchestrators
+          </button>
+          <button id="benchmarks" data-workspace="benchmarks">
+            <svg class="icon"><use href="icons.svg#scores" /></svg>Benchmarks
+          </button>
+        </nav>
+        <div class="tools">
+          <div class="language" role="group" aria-label="Language">
+            <button type="button" data-language="zh" translate="no">
+              <span lang="zh-Hans">Chinese</span>
+            </button>
+            <button type="button" data-language="en" translate="no"><span lang="en">EN</span></button>
+          </div>
+          <button id="history" class="secondary" aria-label="Run history">
+            <svg class="icon"><use href="icons.svg#history" /></svg><span>Runs</span
+            ><span id="runCount"></span>
+          </button>
+          <div id="engine"><i></i><span>Connecting</span></div>
+          <button
+            id="openPlan"
+            class="secondary"
+            title="Open operator plan JSON"
+            aria-label="Open operator plan JSON"
+            hidden
+          >
+            <svg class="icon"><use href="icons.svg#file" /></svg><span>Open</span>
+          </button>
+          <button
+            id="savePlan"
+            class="secondary"
+            title="Save operator plan JSON"
+            aria-label="Save operator plan JSON"
+            disabled
+            hidden
+          >
+            <svg class="icon"><use href="icons.svg#download" /></svg><span>Save plan</span>
+          </button>
+          <button
+            id="loadConfig"
+            class="secondary"
+            title="Open setup or result JSON"
+            aria-label="Open setup or result JSON"
+          >
+            <svg class="icon"><use href="icons.svg#file" /></svg><span>Open</span>
+          </button>
+          <button id="saveConfig" class="secondary" title="Save setup JSON">
+            <svg class="icon"><use href="icons.svg#download" /></svg><span>Save setup</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="solverMain">
+      <nav id="steps" aria-label="Simulation workflow"></nav>
+      <div id="notice" role="alert" hidden></div>
+      <div id="stage">
+        <div class="loading">Connecting to the local solver… <a class="link" href="/">Reload</a></div>
+      </div>
+    </main>
+    <main class="wrap" id="operatorMain" hidden>
+      <nav id="opSteps" aria-label="Operator workflow"></nav>
+      <div id="opNotice" role="alert" hidden></div>
+      <div id="opStage"><div class="loading">Opening the operator workspace…</div></div>
+      <dialog id="opDialog" aria-labelledby="opDialogTitle"></dialog>
+      <input type="file" id="opPlanFile" hidden accept=".json,application/json" />
+      <input type="file" id="opInputFile" hidden accept=".json,application/json" />
+    </main>
+    <dialog id="recipes" aria-labelledby="recipesTitle"></dialog>
+    <dialog id="runs" aria-labelledby="historyTitle">
+      <div class="row">
+        <h2 id="historyTitle">Run history</h2>
+        <button class="plain" id="closeRuns" aria-label="Close history">
+          <svg class="icon"><use href="icons.svg#close" /></svg>
+        </button>
+      </div>
+      <p>Up to 20 local jobs stay available until the server closes. Download results to keep them.</p>
+      <div id="records"></div>
+    </dialog>
+    <input type="file" id="configFile" hidden accept=".json,application/json" />
+    <input type="file" id="meshFile" hidden accept=".json,application/json" />
+    <noscript>Enable JavaScript to configure and run a simulation.</noscript>
+  </body>
+</html>

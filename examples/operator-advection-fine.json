@@ -1,0 +1,29 @@
+{
+  "format": "scientific-solvers/operator-plan/1",
+  "operation": "train",
+  "name": "Periodic advection - linear Fourier",
+  "problem": { "family": "advection", "end": 0.5 },
+  "architecture": {
+    "width": 16,
+    "radius": 15,
+    "blocks": [{ "kind": "fourier", "activation": "linear", "skip": 0.0 }]
+  },
+  "data": {
+    "source": "translation",
+    "grid": { "resolution": 64, "frames": 6, "kind": "structured" },
+    "seed": 812
+  },
+  "samples": 32,
+  "validation": 8,
+  "training": {
+    "optimizer": "adamw",
+    "schedule": "cosine",
+    "objective": "mse",
+    "rate": 0.003,
+    "batch": 8,
+    "patience": 0,
+    "epochs": 80,
+    "device": "cpu",
+    "seed": 1702
+  }
+}

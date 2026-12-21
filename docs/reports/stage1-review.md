@@ -2,17 +2,17 @@
 
 14 December 2026 · Private preparation · **UNSIGNED**
 
-The [first interim report](interim-1.md), [draft test conditions](../project/test-schedule-v2.md), [local demonstration](../development/stage1-demo.md) and [evidence index](../../research/contracts/interim-1.json) form the internal review package. No material has been sent to an external party. The [source register](../references/sources.md) and [open decision register](../project/decision-log.md) establish the scope of this record.
+The [first interim report](interim-1.md), [draft test conditions](../project/test-schedule-v2.md), [local demonstration](https://github.com/escapetiger/Scientific-Solvers/blob/6714fa890f4155ee7f06198ca721a00a4b18d903/docs/development/stage1-demo.md) and [evidence index](../../research/contracts/interim-1.json) form the internal review package. No material has been sent to an external party. The [source register](../references/sources.md) and [open decision register](../project/decision-log.md) establish the scope of this record.
 
 ## Coverage check
 
 | Stage 1 item | Evidence | Disposition and limit |
 |---|---|---|
-| R01–R03 · S01–S07 | [Interfaces](../architecture/solver-boundaries.md), [equations](../project/benchmark-cards.md), [host](../development/runtime-checklist.md), reference contracts in the index | Three classical families on the stated domains. Local real float64, single rank. |
-| R04–R05 · S08–S11 | [Data](../development/stage1-datasets.md), [models](../development/stage1-models.md), [pilot failure](../../research/evidence/S08/check-01.md) | Three qualified allocations and three trained models. Private artifacts. Shifts proposed. Final evaluation pending. |
+| R01–R03 · S01–S07 | [Interfaces](https://github.com/escapetiger/Scientific-Solvers/blob/6714fa890f4155ee7f06198ca721a00a4b18d903/docs/architecture/solver-boundaries.md), [equations](../project/benchmark-cards.md), [host](https://github.com/escapetiger/Scientific-Solvers/blob/6714fa890f4155ee7f06198ca721a00a4b18d903/docs/development/runtime-checklist.md), reference contracts in the index | Three classical families on the stated domains. Local real float64, single rank. |
+| R04–R05 · S08–S11 | [Data](https://github.com/escapetiger/Scientific-Solvers/blob/6714fa890f4155ee7f06198ca721a00a4b18d903/docs/development/stage1-datasets.md), [models](https://github.com/escapetiger/Scientific-Solvers/blob/6714fa890f4155ee7f06198ca721a00a4b18d903/docs/development/stage1-models.md), [pilot failure](../../research/evidence/S08/check-01.md) | Three qualified allocations and three trained models. Private artifacts. Shifts proposed. Final evaluation pending. |
 | R06–R07 · S03, S13 | [Forced correction](stage1-comparison.md) | Preliminary Poisson path only. Calibration, failure handling and the integrated policy continue in Stage 2. |
 | R08 · subsequent scope | [Requirements matrix](../project/requirements.md) | Full decomposition and scheduling due in Stage 2. No completion claimed here. |
-| R09–R10 · S08–S15 | [Paired measurement](../development/paired-comparisons.md), [scores and timings](stage1-comparison.md) | Two methods compared on validation. Single attempts and one separate intervention. Four methods, repeated runs, tuning and amortization remain open. |
+| R09–R10 · S08–S15 | [Paired measurement](https://github.com/escapetiger/Scientific-Solvers/blob/6714fa890f4155ee7f06198ca721a00a4b18d903/docs/development/paired-comparisons.md), [scores and timings](stage1-comparison.md) | Two methods compared on validation. Single attempts and one separate intervention. Four methods, repeated runs, tuning and amortization remain open. |
 | R11–R12 · S01, S04, S10, S14–S16 | [Replay evidence](../../research/evidence/S15/check-01.md), [schedule](../project/test-schedule-v2.md), [interim report](interim-1.md) | Local replay and report prepared. Clean reconstruction of this version, rights review and witnessed operation remain open. |
 
 ## Matters to record at formal review

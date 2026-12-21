@@ -1,0 +1,33 @@
+{
+  "format": "scientific-solvers/operator-plan/1",
+  "operation": "train",
+  "name": "Transport · Fourier and graph",
+  "problem": { "family": "advection", "end": 0.5 },
+  "architecture": {
+    "width": 16,
+    "radius": 5,
+    "blocks": [
+      { "kind": "fourier", "activation": "silu", "skip": 0.5 },
+      { "kind": "graph", "activation": "tanh", "skip": 0.5 },
+      { "kind": "fourier", "activation": "silu", "skip": 0.5 }
+    ]
+  },
+  "data": {
+    "source": "translation",
+    "grid": { "resolution": 32, "frames": 6, "kind": "structured" },
+    "seed": 811
+  },
+  "samples": 32,
+  "validation": 8,
+  "training": {
+    "optimizer": "adamw",
+    "schedule": "cosine",
+    "objective": "mse",
+    "rate": 0.003,
+    "batch": 8,
+    "patience": 12,
+    "epochs": 60,
+    "device": "cpu",
+    "seed": 1702
+  }
+}

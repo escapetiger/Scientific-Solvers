@@ -10,9 +10,10 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
+from ss_os import study
 from ss_os.cli import execute, parser
 from ss_os.ledger import Ledger
-from ss_os.plan import CARDS, PLAN, STATUS, Plan
+from ss_os.plan import CARDS, PLAN, STATUS, Plan, file_hash
 from ss_os.views import brief, cover, reports, status
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -220,6 +221,29 @@ class WorkflowTests(unittest.TestCase):
         self.put(PLAN, original)
         self.put("docs/references/sources.md", "changed")
         self.assertIn("S01", Ledger(Plan(self.root)).stale)
+
+    def test_archived_snapshots_only_apply_to_the_reviewed_journal(self) -> None:
+        self.complete("S01")
+        original = self.root / "S01.txt"
+        archived = {"S01.txt": file_hash(original)}
+        original.write_text("changed", encoding="utf-8")
+        self.assertIn("S01", Ledger(self.db.plan).stale)
+        # Simulate the recorded prefix only inside this disposable fixture.
+        from unittest.mock import patch
+
+        with (
+            patch.object(study, "LAST_EVENT", len(self.db.events)),
+            patch.object(study, "JOURNAL", self.db.head),
+            patch.object(study, "source_hashes", return_value=archived),
+        ):
+            db = Ledger(self.db.plan)
+            self.assertNotIn("S01", db.stale)
+            db.record("S01", "reopen", reason="Reproduce under current inputs")
+            self.db = Ledger(self.db.plan)
+            self.start("S01")
+            before = self.db.snapshot("S01")
+            original.write_text("latest", encoding="utf-8")
+            self.assertNotEqual(before, self.db.snapshot("S01"))
 
     def test_interface_agreement_and_authority(self) -> None:
         for i in range(1, 10):

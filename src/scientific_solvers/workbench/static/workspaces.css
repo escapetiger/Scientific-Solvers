@@ -1,0 +1,609 @@
+/* Four peer workspaces. History and file actions stay outside the navigation. */
+header .bar {
+  gap: clamp(22px, 2.4vw, 42px);
+}
+.bar .topnav {
+  gap: clamp(13px, 1.65vw, 26px);
+}
+.bar .topnav button {
+  gap: 6px;
+  white-space: nowrap;
+  justify-content: center;
+}
+.bar .tools {
+  gap: 8px;
+}
+.bar #history {
+  gap: 6px;
+}
+.bar #runCount:empty {
+  display: none;
+}
+#stage .step-title {
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+#stage .step-title h1 {
+  margin: 0;
+}
+.library-open {
+  font-size: 13px;
+  white-space: nowrap;
+}
+#stage .strategy-list,
+.scheme-editor,
+.components,
+.case-panel,
+.recipe-list,
+#saveRecipe,
+.protocol,
+.scoreboard,
+.decisions,
+.handoffs,
+.component-model {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.strategy-list button {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 16px;
+  gap: 12px;
+  text-align: left;
+  align-items: start;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+.strategy-list button[aria-pressed="true"] {
+  background: #f5f8ff;
+  border-color: var(--blue);
+  box-shadow: inset 0 0 0 0.5px var(--blue);
+}
+.strategy-list button:hover {
+  border-color: var(--blue);
+}
+.strategy-list button b {
+  font-size: 16px;
+  font-weight: 650;
+}
+.strategy-list small,
+.recipe-list small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+.strategy-list .radio {
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  margin-top: 3px;
+  border: 1px solid #afbed0;
+}
+.strategy-list button[aria-pressed="true"] .radio {
+  border: 5px solid var(--blue);
+  background: white;
+}
+.strategy-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: var(--blue);
+  background: var(--wash);
+  border-radius: 10px;
+}
+.strategy-icon .icon {
+  width: 22px;
+  height: 22px;
+}
+.route-inline,
+.nodes {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #3e5473;
+  font-size: 12px;
+  font-weight: 550;
+}
+.route-inline {
+  margin-top: 10px;
+}
+.nodes {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.nodes > span {
+  color: #244599;
+  border-radius: 7px;
+  padding: 9px;
+  background: var(--wash);
+  flex: 1;
+  text-align: center;
+}
+.components,
+.protocol,
+.case-panel,
+.handoffs {
+  margin-top: 18px;
+}
+.components .hint,
+.component-model .hint,
+.case-panel .hint,
+.scoreboard .hint,
+.decisions .hint,
+.handoffs .hint,
+.protocol .hint {
+  margin: 0;
+}
+.component-model {
+  gap: 8px;
+  border-block: 1px solid var(--line);
+  padding: 14px 0;
+}
+.component-model .link {
+  justify-self: start;
+}
+.scheme-editor > .section {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+.scheme-editor .section h3 {
+  font-size: 14px;
+}
+.case-panel {
+  background: white;
+  border-radius: 11px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  margin: 14px 0;
+}
+.case-panel .micro {
+  white-space: nowrap;
+}
+.needed,
+#recipeError {
+  color: #a34217;
+}
+#recipes {
+  width: min(535px, 94%);
+  max-height: 85vh;
+}
+#recipes h2 {
+  font-size: 20px;
+}
+#recipes .buttons,
+.handoffs .buttons {
+  flex-wrap: wrap;
+}
+#recipeBody {
+  padding-top: 12px;
+}
+#recipeBody > p {
+  margin-bottom: 12px;
+}
+.recipe-list article {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.recipe-list article > div:first-child {
+  overflow-wrap: anywhere;
+}
+.recipe-list article .buttons {
+  flex-shrink: 0;
+}
+.handoffs {
+  padding: 16px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.handoffs .micro {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.handoffs .secondary {
+  font-size: 13px;
+  padding-inline: 11px;
+}
+.scoreboard,
+.decisions {
+  margin: 0 0 18px;
+  padding: 20px;
+}
+.scoreboard .row,
+.decision .row,
+.case-panel .row {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.scoreboard .matrix {
+  overflow: auto;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+}
+.scoreboard table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.scoreboard th,
+.scoreboard td {
+  padding: 9px 13px;
+  text-align: right;
+  border: 0;
+  border-bottom: 1px solid #e7edf4;
+}
+.scoreboard tr:last-child td {
+  border: 0;
+}
+.scoreboard th {
+  background: var(--bg);
+  color: #41526b;
+  font-weight: 600;
+}
+.scoreboard :is(th, td):first-child {
+  text-align: left;
+}
+.scoreboard summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--blue);
+  font-size: 13px;
+}
+.scoreboard details[open] summary,
+.scoreboard details .matrix {
+  margin-bottom: 9px;
+}
+.decision .row b {
+  color: #06715c;
+  font-size: 14px;
+}
+.decision .facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(212px, 1fr));
+  gap: 0 26px;
+  margin: 10px 0 4px;
+}
+.decision + .decision {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+#groupObservations .link {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 1290px) {
+  .bar #engine {
+    display: none;
+  }
+  .bar .tools .secondary {
+    padding: 7px 10px;
+  }
+  .bar .topnav .icon {
+    width: 15px;
+    height: 15px;
+  }
+}
+@media (max-width: 1155px) {
+  .bar .tools .secondary span {
+    display: none;
+  }
+  .bar .topnav {
+    gap: 18px;
+  }
+}
+@media (min-width: 741px) and (max-width: 989px) {
+  .bar .topnav .icon {
+    display: none;
+  }
+  .bar .brand {
+    font-size: 16px;
+    gap: 5px;
+  }
+  .bar .brand img {
+    width: 28px;
+  }
+  header .bar {
+    gap: 14px;
+  }
+  .bar .topnav {
+    gap: 14px;
+  }
+  .bar .topnav button {
+    font-size: 13px;
+  }
+  .bar .tools .secondary {
+    padding: 7px;
+  }
+  .bar .tools {
+    gap: 5px;
+  }
+}
+@media (max-width: 740px) {
+  header .bar {
+    gap: 4px 8px;
+  }
+  header .bar .topnav {
+    gap: 6px;
+  }
+  header .bar .topnav button {
+    flex: auto;
+    font-size: 13px;
+  }
+  .bar .tools .secondary {
+    padding: 6px;
+  }
+  .bar .tools {
+    gap: 5px;
+  }
+  .scoreboard,
+  .decisions {
+    padding: 15px;
+  }
+}
+@media (max-width: 520px) {
+  header .bar .topnav .icon {
+    display: none;
+  }
+  header .bar .topnav button {
+    font-size: 12px;
+  }
+  .recipe-list article {
+    flex-wrap: wrap;
+  }
+  #stage .step-title {
+    gap: 6px 10px;
+  }
+  .strategy-list button {
+    grid-template-columns: 28px minmax(0, 1fr) 16px;
+    gap: 8px;
+    padding: 14px;
+  }
+  .strategy-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .strategy-icon .icon {
+    width: 18px;
+    height: 18px;
+  }
+  .route-inline {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .nodes {
+    display: grid;
+    grid-template-columns: 1fr 12px 1fr 12px 1fr;
+    gap: 5px;
+    font-size: 11px;
+  }
+  .nodes > span {
+    padding: 7px 4px;
+  }
+}
+@media (max-width: 390px) {
+  header .bar .topnav {
+    gap: 3px;
+  }
+  header .bar .topnav button {
+    font-size: clamp(10.5px, 3.2vw, 12px);
+    padding: 0 1px;
+  }
+  .bar .brand {
+    font-size: 15px;
+  }
+  .bar .tools .secondary {
+    padding: 5px;
+  }
+}
+
+.bar #history {
+  order: 0;
+}
+.bar #engine {
+  order: -1;
+}
+.components h4 {
+  margin: 0;
+}
+.components .link,
+.library-open {
+  gap: 6px;
+}
+#next {
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.3;
+}
+#next .icon {
+  flex-shrink: 0;
+}
+@media (max-width: 940px) {
+  .nextbar #next {
+    padding: 8px 9px;
+    gap: 5px;
+  }
+}
+@media (max-width: 490px) {
+  #steps button {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+    min-width: 0;
+  }
+  #steps {
+    gap: 6px;
+  }
+}
+
+.op-teacher {
+  margin-top: 15px;
+  display: grid;
+  gap: 12px;
+}
+.op-teacher .scheme-editor {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.op-teacher .op-band {
+  flex-wrap: wrap;
+}
+.op-teacher .op-band > span {
+  flex: 1 1 170px;
+}
+.op-card.generation {
+  margin-bottom: 15px;
+}
+
+.scoreboard .buttons {
+  flex-wrap: wrap;
+}
+.scoreboard table {
+  margin: 0;
+}
+.scoreboard td:first-child {
+  font-weight: 550;
+}
+.decision-panel {
+  padding: 16px 20px;
+  margin-bottom: 18px;
+}
+.decision-panel summary {
+  color: var(--blue);
+  font-weight: 600;
+  cursor: pointer;
+}
+.decision-panel .decisions {
+  padding: 12px 0 0;
+  margin: 0;
+}
+#methodResults,
+.results {
+  scroll-margin-top: 12px;
+}
+
+#fileHits {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 745px) {
+  .scoreboard table,
+  .scoreboard tbody {
+    display: block;
+    width: 100%;
+  }
+  .scoreboard thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .scoreboard tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 10px 13px;
+    gap: 7px 10px;
+  }
+  .scoreboard tbody tr + tr {
+    border-top: 1px solid var(--line);
+  }
+  .scoreboard tbody td {
+    padding: 0;
+    text-align: left;
+    border: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .scoreboard tbody td:first-child {
+    grid-column: 1/-1;
+    color: #244599;
+    font-weight: 650;
+  }
+  .scoreboard tbody td:not(:first-child)::before {
+    content: attr(data-heading);
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+  }
+}
+
+.case-chart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  border-top: 1px solid var(--line);
+  padding: 16px 0 4px;
+}
+.case-chart .buttons {
+  align-items: center;
+}
+.case-chart .inline {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.case-chart .inline select {
+  width: auto;
+}
+.case-plot {
+  min-width: 0;
+  overflow-x: auto;
+}
+.case-plot svg {
+  display: block;
+}
+.case-plot g[data-case-group] {
+  cursor: pointer;
+  outline: none;
+}
+.case-plot g[data-case-group]:is(:hover, :focus-visible) .case-highlight {
+  fill: var(--blue);
+  fill-opacity: 0.08;
+  stroke: var(--blue);
+  stroke-width: 1.5px;
+}
+#caseReading {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+#caseLog[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--wash);
+  border-color: var(--blue);
+}
+
+#observeGroup {
+  display: flex;
+  flex-wrap: wrap;
+}
+#observeGroup label {
+  flex: 1 1 180px;
+}
+#observeGroup .buttons,
+#groupObservations .buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+#groupObservations .hint {
+  overflow-wrap: anywhere;
+}

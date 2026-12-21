@@ -1,0 +1,15 @@
+{
+  "format": "scientific-solvers/operator-plan/1",
+  "operation": "generate",
+  "dataset": "transport-dg2",
+  "problem": { "family": "advection", "end": 0.25 },
+  "data": {
+    "source": "scheme",
+    "scheme": { "method": "dg", "options": { "degree": 2 } },
+    "grid": { "resolution": 16, "frames": 5, "kind": "structured" },
+    "seed": 811
+  },
+  "samples": 8,
+  "validation": 2,
+  "development": 2
+}

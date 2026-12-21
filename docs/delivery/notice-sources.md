@@ -26,7 +26,7 @@ This check identifies actual bytes. It makes no decision about the license for t
 
 ## Repeat the source check
 
-The [reader](../../scripts/trace_notice_sources.py) uses CPython 3.14 and the standard library. Run from the originating project with the local read-only reconstruction archives, installed headers and original notice store. These dependencies are deliberately outside the kit. The script checks the original inventory hash, original component map, archive hashes and recorded notice bytes before comparing selected package members and recipes. For six headers it also verifies the installed bytes against both the archive and its embedded path manifest.
+The [reader](https://github.com/escapetiger/Scientific-Solvers/blob/6714fa890f4155ee7f06198ca721a00a4b18d903/scripts/trace_notice_sources.py) uses CPython 3.14 and the standard library. Run from the originating project with the local read-only reconstruction archives, installed headers and original notice store. These dependencies are deliberately outside the kit. The script checks the original inventory hash, original component map, archive hashes and recorded notice bytes before comparing selected package members and recipes. For six headers it also verifies the installed bytes against both the archive and its embedded path manifest.
 
 ```sh
 set -eo pipefail

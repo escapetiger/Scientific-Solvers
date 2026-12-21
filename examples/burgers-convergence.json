@@ -1,0 +1,54 @@
+{
+  "problem": {
+    "family": "burgers_1d",
+    "preset": null,
+    "profile": "cole_hopf",
+    "boundary": "periodic",
+    "parameters": {
+      "nu": 0.02,
+      "mean": 0.3,
+      "contrast": 0.45,
+      "phase": 0.0
+    },
+    "bounds": [
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "end": 0.1,
+    "seed": 0
+  },
+  "methods": [
+    "cg@2",
+    "cg@4",
+    "dg@2",
+    "dg@4"
+  ],
+  "mesh": {
+    "kind": "structured",
+    "resolution": 4,
+    "seed": 0
+  },
+  "frames": 5,
+  "convergence": 4,
+  "format": "scientific-solvers/study/1",
+  "fem": {
+    "cg@2": {
+      "degree": 2,
+      "scheme": "galerkin"
+    },
+    "cg@4": {
+      "degree": 4,
+      "scheme": "galerkin"
+    },
+    "dg@2": {
+      "degree": 2,
+      "scheme": "galerkin"
+    },
+    "dg@4": {
+      "degree": 4,
+      "scheme": "galerkin"
+    }
+  }
+}

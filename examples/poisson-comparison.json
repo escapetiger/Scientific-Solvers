@@ -1,0 +1,61 @@
+{
+  "problem": {
+    "family": "poisson_2d",
+    "preset": null,
+    "profile": "sine",
+    "boundary": "fixed_value",
+    "parameters": {
+      "conductivity": 1.0,
+      "source": 1.0,
+      "boundary_value": 0.0
+    },
+    "bounds": [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "end": 0.0,
+    "seed": 0
+  },
+  "methods": [
+    "cg",
+    "dg",
+    "mixed",
+    "iga"
+  ],
+  "mesh": {
+    "kind": "structured",
+    "resolution": [
+      8,
+      8
+    ],
+    "seed": 0
+  },
+  "fem": {
+    "cg": {
+      "degree": 3,
+      "assembly": "partial",
+      "solver": "cg"
+    },
+    "dg": {
+      "degree": 2,
+      "solver": "direct",
+      "penalty": 6.0
+    },
+    "mixed": {
+      "degree": 2,
+      "solver": "direct"
+    },
+    "iga": {
+      "degree": 2,
+      "solver": "cg"
+    }
+  },
+  "format": "scientific-solvers/study/1",
+  "frames": 1
+}

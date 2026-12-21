@@ -37,15 +37,15 @@ The core suite passed 183 tests. The numerical suite passed 83 and **skipped one
 | Heat | 0.21699% | 0.24100% | 0.21699% | 0.20818% | ACCEPT |
 | Transport | 0.55355% | 1.26496% | 0.37783% | 0.40800% | ACCEPT |
 
-The [24-query demonstration](../development/stage2-demo.md) included 18 successful requests and six expected exhaustions. Its independent trace check passed. The demonstration uses separate fixtures from the 36 injected events in the study.
+The [24-query demonstration](https://github.com/escapetiger/Scientific-Solvers/blob/6714fa890f4155ee7f06198ca721a00a4b18d903/docs/development/stage2-demo.md) included 18 successful requests and six expected exhaustions. Its independent trace check passed. The demonstration uses separate fixtures from the 36 injected events in the study.
 
 For each family the reference worker regenerated 128 training, 32 validation and 64 calibration fields from the input descriptors. Comparison happened after generation. All 672 development fields were identical. The largest field, scalar and saved model probe differences were zero. Reload included the selected checkpoint, optimizer state, training specification and validation criterion. This checks checkpoint reuse. No additional training or model selection was performed.
 
 ## How to interpret a match
 
-The [replay launcher](../../tools/study/replay.py) isolates the classical and trained routes in six workers. Each sees only the permitted runtime, inputs, small manifests and its model when required. An outer process reads original development observations, checks identity and request digests, and measures the detached result offline. It compares field hashes first. Any changed field must have identical geometry and observation times and each value must differ by at most 1e-10 + 1e-8 times the original magnitude. A primary error may differ by at most 1e-8. Execution, action sequence, runtime and reference grades, acceptance and fallback must match exactly. A changed grade always fails the check.
+The [replay launcher](https://github.com/escapetiger/Scientific-Solvers/blob/6714fa890f4155ee7f06198ca721a00a4b18d903/tools/study/replay.py) isolates the classical and trained routes in six workers. Each sees only the permitted runtime, inputs, small manifests and its model when required. An outer process reads original development observations, checks identity and request digests, and measures the detached result offline. It compares field hashes first. Any changed field must have identical geometry and observation times and each value must differ by at most 1e-10 + 1e-8 times the original magnitude. A primary error may differ by at most 1e-8. Execution, action sequence, runtime and reference grades, acceptance and fallback must match exactly. A changed grade always fails the check.
 
-The [reconciliation utility](../../tools/study/reconcile.py) reads the ordered differences, checks the original receipts and reconstructs the scheduled count, measured count, grades, mean, median, 95th percentile and maximum error for every cell. An accuracy miss that recurs is a reproduced limitation. An intervention can correctly yield a timeout, cancellation or exhausted recovery.
+The [reconciliation utility](https://github.com/escapetiger/Scientific-Solvers/blob/6714fa890f4155ee7f06198ca721a00a4b18d903/tools/study/reconcile.py) reads the ordered differences, checks the original receipts and reconstructs the scheduled count, measured count, grades, mean, median, 95th percentile and maximum error for every cell. An accuracy miss that recurs is a reproduced limitation. An intervention can correctly yield a timeout, cancellation or exhausted recovery.
 
 ### Discrepancy register
 

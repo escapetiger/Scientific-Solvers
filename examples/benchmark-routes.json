@@ -1,0 +1,21 @@
+{
+  "format": "scientific-solvers/study/1",
+  "workspace": "benchmarks",
+  "problem": { "family": "advection", "preset": "1D_Advection_Sols_beta0.1.hdf5" },
+  "mesh": { "kind": "unstructured", "resolution": [32], "seed": 4501 },
+  "frames": 5,
+  "seeds": [11, 12, 13, 14, 15, 16],
+  "methods": ["dg", "neural", "input_gate", "agreement_gate"],
+  "fem": { "dg": { "degree": 1 } },
+  "routes": {
+    "input_gate": {
+      "scheme": { "method": "dg", "options": { "degree": 1 } },
+      "limit": 1.0
+    },
+    "agreement_gate": {
+      "scheme": { "method": "dg", "options": { "degree": 1 } },
+      "limit": 0.1
+    }
+  },
+  "benchmark": { "reference": "cg", "metric": "relative_l2" }
+}

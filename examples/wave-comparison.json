@@ -1,0 +1,45 @@
+{
+  "problem": {
+    "family": "wave_1d",
+    "preset": null,
+    "profile": "second_mode",
+    "boundary": "zero_value",
+    "parameters": {
+      "speed": 1.0,
+      "amplitude": 1.0,
+      "source": 0.0
+    },
+    "bounds": [
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "end": 1.0,
+    "seed": 0
+  },
+  "methods": [
+    "cg",
+    "dg"
+  ],
+  "mesh": {
+    "kind": "unstructured",
+    "resolution": [
+      20
+    ],
+    "seed": 3
+  },
+  "fem": {
+    "cg": {
+      "degree": 1,
+      "integrator": "newmark"
+    },
+    "dg": {
+      "degree": 2,
+      "integrator": "newmark",
+      "penalty": 4.0
+    }
+  },
+  "frames": 41,
+  "format": "scientific-solvers/study/1"
+}

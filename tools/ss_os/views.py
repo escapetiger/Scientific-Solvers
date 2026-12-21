@@ -153,7 +153,9 @@ def status(db: Ledger) -> str:
     remaining = total - days
     lines = [
         MARKER,
-        "# Scientific Solvers · Development status",
+        "# Scientific Solvers · Historical study status",
+        "",
+        "Current product development follows the [PDEBench task](tasks/pdebench.md). This dashboard covers the separate reviewed study.",
         "",
         "[Operating guide](OS.md) · [Plan](project/roadmap.md) · [Cards](tasks/solo-work.md) · [Coverage](project/requirements.md) · [Pilot evidence](reports/pilot-baseline.md)",
         "",
