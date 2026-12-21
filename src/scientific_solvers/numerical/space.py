@@ -272,7 +272,10 @@ class Space:
 
     def graph(self) -> tuple[Indices, Indices, Array]:
         """Undirected graph from transport integrals, retaining both orientations."""
-        square = sum(c.multiply(c) for c in self.derivative)
+        first, *remaining = self.derivative
+        square = first.multiply(first)
+        for component in remaining:
+            square = square + component.multiply(component)
         lengths = square.sqrt()
         pairs = sparse.triu(lengths.maximum(lengths.T), k=1, format="coo")
         return (

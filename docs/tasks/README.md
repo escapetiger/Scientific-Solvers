@@ -1,6 +1,7 @@
 # Development queue
 
-Start with [the 21 December accuracy task](accuracy.md) for 0.8.0.dev0 and the [parameterized study](../../research/response/README.md).
+Start with the [repository and private delivery handoff](delivery-080.md) for 0.8.0.dev0.
+See the [21 December accuracy task](accuracy.md) and the [parameterized study](../../research/response/README.md) for the frozen numerical results.
 
 See the [accuracy experiment and handoff](../../research/accuracy/README.md)
 for the 18 December development checks, training plans and limits.

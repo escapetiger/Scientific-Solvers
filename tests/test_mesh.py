@@ -59,6 +59,21 @@ def test_periodic_forms_conserve_constants(dg: bool, d: int) -> None:
         assert abs(eig[0]) < 1e-11 and eig[1] > 1e-6
 
 
+@pytest.mark.parametrize("dg", [False, True])
+@pytest.mark.parametrize("d", [1, 2, 3])
+def test_graph_uses_both_directions_of_the_derivative(dg: bool, d: int) -> None:
+    mesh = make_mesh(((0.0, 1.0),) * d, 2, kind="unstructured")
+    space = Space(mesh, dg=dg)
+    derivatives = np.stack([c.toarray() for c in space.derivative])
+    lengths = np.linalg.norm(derivatives, axis=0)
+    expected = np.triu(np.maximum(lengths, lengths.T), k=1)
+    i, j, weights = space.graph()
+    assert np.all(i < j)
+    actual = np.zeros_like(expected)
+    np.add.at(actual, (i, j), weights)
+    np.testing.assert_allclose(actual, expected, rtol=1e-14)
+
+
 def test_import_mixed_orientation_and_copy_semantics(tmp_path: Path) -> None:
     pytest.importorskip("meshio")
     x: Array = np.array([[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]])
