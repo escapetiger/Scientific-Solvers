@@ -155,7 +155,7 @@ def status(db: Ledger) -> str:
         MARKER,
         "# Scientific Solvers · Historical study status",
         "",
-        "Current product development follows the [PDEBench task](tasks/pdebench.md). This dashboard covers the separate reviewed study.",
+        "See the [development queue](tasks/README.md) for current toolbox work. This dashboard covers the separate reviewed study.",
         "",
         "[Operating guide](OS.md) · [Plan](project/roadmap.md) · [Cards](tasks/solo-work.md) · [Coverage](project/requirements.md) · [Pilot evidence](reports/pilot-baseline.md)",
         "",

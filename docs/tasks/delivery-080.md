@@ -23,3 +23,25 @@ The [third hosted run](https://github.com/escapetiger/Scientific-Solvers/actions
 - Preserve the generated local supervision and weights for the default two-node element, two line laws, rectangular patch and perforated plate. Both line networks, the patch and the ring reproduced the [NOEM experiments](../reports/noem.md) with the original weight digests. The default element matched a separate fit from its saved arrays.
 - Preserve the development fields and decisions separately from training. The [analysis](../../research/response/summarize.py) checked 21,450 recorded calls and regenerated five CSV tables and the JSON summary byte for byte. The calls include deliberately unsuccessful interventions.
 - Verify the private package offline with a separately retained SHA256 digest, a clean extraction, model and data checks, retraining and a Git restore. Record the final revision, artifact digests, exact commands and observed results alongside the local archive. Exclude private user trials, client documents and reserved final labels. Any off-host transfer requires an authorized destination and scope.
+
+## Local cleanup on 25 December 2026
+
+Codex removed superseded builds, test checkouts, generated staging data, installer caches and unreferenced logs. Historical task notes describe the files present at review time. Use the retained 0.8.0.dev0 handoff for recovery, including the original 0.3.0.dev0 training generator. Keep the four elapsed-time inputs used by `research/response/summarize.py` and the complete restored study checked by the [historical verifier](../delivery/restoration.md). For the archived dependency notice check, recover the package metadata and licenses from the retained Conda archives in a temporary directory. Search both the `info` and `pkg` streams of each `.conda` file.
+
+All 894 protected files, including the ten handoff files, live models, training blocks and private runs, matched their pre-cleanup digests. The historical verifier checked 100,869 restored members and 177 additional files. The experiment manifests matched commit `e449c334` and the retained private inputs. Replaying the analysis matched 21,450 calls, five CSV tables and the JSON summary. The workspace check covered 375 presets, 85 model configurations and 22 queries. Codex reviewed the cleanup against the inventory and the working tree. Product tests passed 1,254 cases and the development tools passed 15.
+
+Run these checks from the checkout with the existing Python environment. Set `OUT` to an existing scratch directory with no `tables` subdirectory.
+
+```sh
+set -eu
+export PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -B -m pytest -q -p no:cacheprovider
+python -B -m unittest discover -s tools -v
+python -B scripts/check_workspaces.py --models .local/scientific-solvers/models
+python -B research/response/review.py .local/accuracy-05 .local/accuracy-03
+python -B research/response/summarize.py .local/accuracy-05 "$OUT/tables"
+for file in cells.csv references.csv spectra.csv stages.csv times.csv results.json; do
+    cmp "$OUT/tables/$file" "research/response/$file"
+done
+(cd .local/delivery-0.8.0.dev0 && sha256sum --strict --check SHA256SUMS)
+```
